@@ -1,0 +1,1018 @@
+---
+// Homepage hero in its three states (_design/descartado/DESIGN-poster.md, sections 5 and 6):
+// upcoming (paper), live (red) and result (ink). All three are rendered at
+// build time; hero-state.ts shows the one that fits the current time and
+// keeps the countdowns and local times up to date.
+import { getImage } from 'astro:assets';
+import { useI18n } from '../../i18n';
+import type { HomeHero } from '../../lib/home';
+import { href } from '../../lib/paths';
+import TeamMark from '../TeamMark.astro';
+
+/** A row of the live top 10: position, driver, team, gap. */
+export type TowerRow = {
+    pos: number;
+    firstName: string;
+    lastName: string;
+    team: string;
+    teamColor: string | null;
+    teamLogo: string | null;
+    gap: string;
+};
+
+interface Props {
+    hero: HomeHero;
+    /** Preview pages only: accept ?now= to simulate another moment. */
+    preview?: boolean;
+    /**
+     * Rows to show in the live top 10. Preview only: on the real page the live
+     * feed fills them (the relay's top-10 endpoint, phase 4); until then they
+     * read "—".
+     */
+    tower?: TowerRow[] | undefined;
+    /**
+     * Preview only: a race's total laps, to show an estimated "Lap 32 / 62"
+     * from the elapsed time. On the real page the lap and the qualifying
+     * part and clock come from the live feed (phase 4) through data
+     * attributes on the root (see hero-state.ts).
+     */
+    previewLaps?: number | undefined;
+}
+
+const { hero, preview = false, tower, previewLaps } = Astro.props;
+const { next, last, rounds } = hero;
+const { t, fill, intl, heroWords } = useI18n(Astro.currentLocale);
+const h = t.hero;
+const tb = t.table;
+// The live state's giant line: "LIVE RACE" in English, "CARRERA EN VIVO" in Spanish
+const liveFirst = h.liveLine.indexOf('{live}') < h.liveLine.indexOf('{session}');
+// "4.928" in English, "4,928" in Spanish
+const kmFormat = new Intl.NumberFormat(intl, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const race = next?.sessions.find((s) => s.key === 'race');
+const towerRows: (TowerRow | null)[] = Array.from({ length: 10 }, (_, i) => tower?.[i] ?? null);
+
+// What the browser script needs: the timetable of the next Grand Prix and
+// when the last race ended.
+const state = {
+    sessions: next?.sessions ?? [],
+    lastRaceEnd: last?.raceEnd ?? null,
+    preview,
+    previewLaps: preview ? previewLaps ?? null : null,
+    gpName: next?.name ?? '',
+    words: heroWords(),
+    intl,
+};
+
+// The winner's photo, resized at build time: the source files are 1920×1080
+// PNGs of 2–5 MB, the block shows ~440 px of them (DESIGN.md, Result).
+const covers = import.meta.glob<{ default: ImageMetadata }>('../../../../img/drivers/*-2.png');
+const coverLoader = last?.winnerPhoto ? covers[`../../../../${last.winnerPhoto}`] : undefined;
+const winnerPhoto = coverLoader
+    ? await getImage({ src: (await coverLoader()).default, width: 1000, format: 'webp', quality: 60 })
+    : null;
+
+const [podium1, podium2, podium3] = last?.rows ?? [];
+const rest = last?.rows.slice(3) ?? [];
+---
+
+<div class="hero-root" data-hero-root>
+    {next && (
+        <section class="hero hero--up" data-hero="upcoming" aria-labelledby="up-title">
+            <div class="wrap">
+                <div class="strip lbl">
+                    <span class="tag"><span data-up-tag>{h.nextRace}</span></span>
+                    <span>{fill(h.roundOf, { round: next.round, rounds })}</span>
+                    <span class="grow">{[next.circuit, next.place].filter(Boolean).join(' — ')}</span>
+                    {next.sessions[0] && race && (
+                        <span class="num" data-range data-start={next.sessions[0].start} data-end={race.start}></span>
+                    )}
+                </div>
+
+                <div class="up g12">
+                    <div class="up__head">
+                        <div class="roundel" aria-hidden="true">{next.round}</div>
+                        <div>
+                            <p class="up__kicker lbl">{fill(h.kicker, { round: next.round })}{next.sprint && ` · ${h.sprintWeekend}`}</p>
+                            <h1 class="up__title cond" id="up-title">{next.name}</h1>
+                        </div>
+                    </div>
+
+                    <div class="up__track">
+                        {next.layout && <div class="trk" style={`--src: url(${href(next.layout)})`} aria-hidden="true"></div>}
+                        {(next.length || next.turns || next.raceLaps || next.lapRecord) && (
+                            <div class="facts lbl">
+                                {next.length && <div><b>{kmFormat.format(next.length)}</b><span>{h.kmLap}</span></div>}
+                                {next.turns && <div><b>{next.turns}</b><span>{h.turns}</span></div>}
+                                {next.raceLaps && <div><b>{next.raceLaps}</b><span>{h.laps}</span></div>}
+                                {next.lapRecord && (
+                                    <div>
+                                        <b>{next.lapRecord.time}</b>
+                                        <span>{h.lapRecord}</span>
+                                        <span class="facts__by">{next.lapRecord.driver} {next.lapRecord.year}</span>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
+
+                    <div class="up__count" role="timer" aria-labelledby="next-lbl" data-countdown-block>
+                        <div class="head lbl">
+                            <span id="next-lbl">{h.nextSession} — <b data-next-name>—</b> {h.startsIn}</span>
+                            <span class="num" data-next-when></span>
+                        </div>
+                        <div class="digits num" aria-hidden="true">
+                            <span class="u"><span data-cd="d">00</span><small>{h.days}</small></span><span class="c">:</span>
+                            <span class="u"><span data-cd="h">00</span><small>{h.hours}</small></span><span class="c">:</span>
+                            <span class="u"><span data-cd="m">00</span><small>{h.minutes}</small></span><span class="c">:</span>
+                            <span class="u"><span data-cd="s">00</span><small>{h.seconds}</small></span>
+                        </div>
+                        <span class="sr" data-cd-sr></span>
+                    </div>
+
+                    <div class="up__count up__wait" data-waiting hidden>
+                        <p class="lbl">{h.weekendComplete}</p>
+                        <p class="cond up__wait-title" style={`--chars: ${h.resultsOnTheWay.length}`}>{h.resultsOnTheWay}</p>
+                    </div>
+
+                    <div class="sched">
+                        <h2 class="lbl"><b>{h.timetable}</b> <span>{h.yourTime} · <span data-tz>{h.local}</span></span></h2>
+                        <ol>
+                            {next.sessions.map((s) => (
+                                <li data-session={s.key} class={s.key === 'race' ? 'is-race' : undefined}>
+                                    <span class="day lbl" data-local="weekday" data-at={s.start}></span>
+                                    <span class="nm">{s.name}</span>
+                                    <span class="tm num" data-local="time" data-at={s.start}></span>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="band on-ink">
+                <div class="wrap band__in">
+                    <span class="band__k lbl">{h.race}</span>
+                    {race && <span class="band__v num" data-local="daytime" data-at={race.start}></span>}
+                    <span class="band__rule" aria-hidden="true"></span>
+                    <span class="band__k lbl">{h.lightsOutIn}</span>
+                    <span class="band__v" data-race-count>—</span>
+                    <a class="btn btn--red" href={href(`grandsprix/grandprix.html?gp=${next.id}`)}>{h.gpGuide} <span class="arrow">→</span></a>
+                </div>
+            </div>
+        </section>
+    )}
+
+    {next && (
+        <section class="hero hero--live" data-hero="live" aria-labelledby="live-title" hidden>
+            <div class="wrap">
+                <div class="strip lbl">
+                    <span class="tag"><span class="ldot ldot--on"></span>{h.liveNow}</span>
+                    <span>{fill(h.roundOf, { round: next.round, rounds })}</span>
+                    <span class="grow">{next.name}<span class="hide-m"> — {next.circuit}</span></span>
+                    {next.sprint && <span class="hide-m">{h.sprintWeekend}</span>}
+                </div>
+
+                <div class="live g12">
+                    <div class="live__main">
+                        <!-- The giant line: "LIVE" and the session, fitted to the
+                             column by hero-state.ts (on two lines when that's bigger) -->
+                        <div class="word" data-word aria-hidden="true">
+                            <p class="word__line" data-word-line>
+                                {liveFirst
+                                    ? <><span>{h.liveWord}</span><span class="word__gap"> </span><span class="word__sess" data-live-name></span></>
+                                    : <><span class="word__sess" data-live-name></span><span class="word__gap"> </span><span>{h.liveWord}</span></>}
+                            </p>
+                        </div>
+
+                        <!-- The session's progress: a readout over the bar (laps, the
+                             qualifying parts or the session clock) -->
+                        <div class="prog">
+                            <div class="prog__head lbl">
+                                <h1 id="live-title" data-live-title></h1>
+                                <span class="prog__zone" data-live-zone></span>
+                            </div>
+                            <div class="read">
+                                <div class="read__main">
+                                    <div>
+                                        <span class="read__k lbl" data-read-k></span>
+                                        <span class="read__v cond" data-read-v></span>
+                                    </div>
+                                    <span class="read__s lbl" data-read-s></span>
+                                </div>
+                                <div class="pair lbl"><span data-start-k></span><b class="num" data-start-v></b><span data-start-s></span></div>
+                                <div class="pair lbl"><span>{h.ends}</span><b class="num" data-end-v></b><span data-end-s></span></div>
+                            </div>
+                            <div class="segs" data-segs role="progressbar" aria-labelledby="live-title" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+
+                        <!-- The weekend's sessions on a line -->
+                        <div class="wk">
+                            <div class="wk__head lbl"><span>{h.weekend}</span>{next.sprint && <span>{h.sprintWeekend}</span>}</div>
+                            <ol class="tl">
+                                {next.sessions.map((s) => (
+                                    <li class="tl__cell" data-wk={s.key}>
+                                        <span class="tl__rail" aria-hidden="true"><span class="tl__fill" data-wk-fill></span></span>
+                                        <span class="tl__st lbl"><span class="ldot ldot--on"></span><span class="tl__next">{t.live.next}</span><span class="tl__txt" data-wk-txt></span></span>
+                                        <span class="tl__nm cond"><span class="l">{s.name}</span><span class="s" aria-hidden="true">{(h.sessionShort as Record<string, string>)[s.key] ?? s.name}</span></span>
+                                        <span class="tl__when">
+                                            <span class="tl__day lbl" data-local="daymonth" data-at={s.start}></span>
+                                            <span class="tl__tm num"><span data-local="time" data-at={s.start}></span>–<span data-local="time" data-at={s.end}></span></span>
+                                        </span>
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- The top 10, with the door to the Live page as its foot -->
+                    <div class="tower" data-tower>
+                        <h2 class="tower__hd lbl">
+                            <span><span class="ldot ldot--red" aria-hidden="true"></span>{h.top10}</span>
+                            <span class="tower__r" data-tower-label></span>
+                        </h2>
+                        <div class="top" role="table" aria-label={h.top10}>
+                            <div class="tr th lbl" role="row">
+                                <span role="columnheader">{tb.pos}</span>
+                                <span role="columnheader">{tb.driver}</span>
+                                <span role="columnheader" class="hide-m">{tb.team}</span>
+                                <span role="columnheader" class="r">{tb.gap}</span>
+                            </div>
+                            {towerRows.map((row, i) => (
+                                <div class="tr" role="row" data-tower-row>
+                                    <span class="p" role="cell" data-pos>{row?.pos ?? i + 1}</span>
+                                    <span class="d" role="cell">{row && <span class="d__mark"><TeamMark logo={row.teamLogo} color={row.teamColor} size={18} /></span>}<span class="f" data-first>{row?.firstName ?? ''}</span><span data-driver>{row?.lastName ?? '—'}</span></span>
+                                    <span class="t hide-m" role="cell">
+                                        {row && <TeamMark logo={row.teamLogo} color={row.teamColor} />}
+                                        <span class="mark-text" data-team>{row?.team ?? ''}</span>
+                                    </span>
+                                    <span class="g r num" role="cell" data-gap>{row?.gap ?? ''}</span>
+                                </div>
+                            ))}
+                        </div>
+                        <a class="door" href={href('live.html')}>
+                            <span class="lbl">{h.watchLiveText}</span>
+                            <b>{h.watchLive}</b>
+                            <span class="arrow" aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="band on-ink">
+                <div class="wrap band__in">
+                    <span class="band__k lbl">{h.upNext}</span>
+                    <span class="band__v" data-upnext-name>—</span>
+                    <span class="band__v num" data-upnext-when></span>
+                    <span class="band__k lbl" data-upnext-in></span>
+                    <span class="band__rule" aria-hidden="true"></span>
+                    <a class="btn btn--line" href={href(`grandsprix/grandprix.html?gp=${next.id}`)}>{h.timetableLink} <span class="arrow">→</span></a>
+                </div>
+            </div>
+        </section>
+    )}
+
+    {last && podium1 && (
+        <section class="hero hero--res on-ink" data-hero="result" aria-labelledby="res-title" hidden>
+            <div class="wrap">
+                <div class="strip lbl">
+                    <span class="tag">{h.raceResult}</span>
+                    <span>{fill(h.roundOf, { round: last.gp.round, rounds })}</span>
+                    <span class="grow">{last.gp.name} — {last.gp.circuit}</span>
+                    <span class="num" data-local="date" data-at={last.raceEnd}></span>
+                </div>
+
+                <div class="res g12">
+                    <p class="res__one" aria-hidden="true">1</p>
+
+                    <div class="res__win">
+                        <p class="lbl">{h.winner} · {last.gp.name}</p>
+                        <h1 class="res__name cond" id="res-title"><span class="first">{podium1.firstName}</span>{podium1.lastName}</h1>
+                        <dl class="res__meta">
+                            <div><dt class="lbl">{tb.team}</dt><dd><TeamMark logo={podium1.teamLogo} color={podium1.teamColor} size={22} /><span class="mark-text">{podium1.team}</span></dd></div>
+                            <div><dt class="lbl">{h.raceTime}</dt><dd class="num">{podium1.result}</dd></div>
+                            {podium1.grid && <div><dt class="lbl">{h.started}</dt><dd class="num">P{podium1.grid}</dd></div>}
+                        </dl>
+                    </div>
+
+                    <figure class:list={['res__mark', { 'res__mark--photo': winnerPhoto }]}>
+                        {winnerPhoto
+                            ? <img class="res__photo" src={winnerPhoto.src} width={winnerPhoto.attributes['width']} height={winnerPhoto.attributes['height']} alt="" loading="lazy" decoding="async" />
+                            : last.gp.layout && <div class="trk" style={`--src: url(${href(last.gp.layout)})`} aria-hidden="true"></div>}
+                        <figcaption class="lbl"><span>{last.gp.circuit}</span><span>R{last.gp.round}</span></figcaption>
+                    </figure>
+
+                    <div class="res__pod">
+                        {[podium2, podium3].map((row) => row && (
+                            <div class="pod">
+                                <span class="n">{row.pos}</span>
+                                <span class="who">
+                                    <b>{row.lastName}</b>
+                                    <span class="lbl"><TeamMark logo={row.teamLogo} color={row.teamColor} /><span class="mark-text">{row.team}{row.grid && ` · ${fill(h.fromGrid, { grid: row.grid })}`}</span></span>
+                                </span>
+                                <span class="gap num">{row.result}{row.fastestLap && <><br /><span class="fl lbl">{tb.fastestLap}</span></>}</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    {rest.length > 0 && (
+                        <div class="res__rest">
+                            <div class="hd">
+                                <h2 class="lbl">{fill(h.positions, { last: 3 + rest.length })}</h2>
+                                <a class="lbl" href={href('results.html')}>{h.fullClassification} <span class="arrow">→</span></a>
+                            </div>
+                            <table class="tbl">
+                                <thead class="lbl"><tr><th>{tb.pos}</th><th>{tb.driver}</th><th class="hide-m">{tb.team}</th><th class="r">{tb.gap}</th><th class="r hide-m">{tb.grid}</th><th class="r">{tb.gained}</th></tr></thead>
+                                <tbody>
+                                    {rest.map((row) => (
+                                        <tr>
+                                            <td class="p">{row.pos}</td>
+                                            <td class="d"><span>{row.firstName}</span>{row.lastName}{row.fastestLap && <span class="fl lbl">{tb.fastestLapShort}</span>}</td>
+                                            <td class="hide-m">
+                                                <span class="t">
+                                                    <TeamMark logo={row.teamLogo} color={row.teamColor} />
+                                                    <span class="mark-text">{row.team}</span>
+                                                </span>
+                                            </td>
+                                            <td class="r num">{row.result}</td>
+                                            <td class="r hide-m num">{row.grid ? `P${row.grid}` : '—'}</td>
+                                            <td class="r num">
+                                                {row.gained === null || row.gained === 0
+                                                    ? <span class="eq">—</span>
+                                                    : row.gained > 0
+                                                        ? <span class="gain">▲ {row.gained}</span>
+                                                        : <span class="loss">▼ {-row.gained}</span>}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            {next && (
+                <div class="band band--paper">
+                    <div class="wrap band__in">
+                        <span class="band__k lbl">{h.nextRace}</span>
+                        <span class="band__v">{next.name}</span>
+                        <span class="band__v num" data-next-race-in></span>
+                        <span class="band__rule" aria-hidden="true"></span>
+                        <a class="btn btn--ink" href={href('results.html')}>{h.allResults} <span class="arrow">→</span></a>
+                    </div>
+                </div>
+            )}
+        </section>
+    )}
+
+    <script type="application/json" data-hero-state set:html={JSON.stringify(state)} />
+</div>
+
+<script>
+    import { startHero } from '../../lib/hero-state';
+    startHero();
+</script>
+
+<style>
+    /* ---- Shared ------------------------------------------------------------ */
+    .hero {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100svh - var(--nav));
+        overflow: hidden;
+    }
+    .hero[hidden] { display: none; }
+    .hero:not([hidden]) { animation: wipe .7s ease both; }
+    @keyframes wipe {
+        from { clip-path: inset(0 100% 0 0); }
+        to { clip-path: inset(0); }
+    }
+    .hero > .wrap { flex: 1; display: flex; flex-direction: column; }
+
+    .strip {
+        display: flex;
+        flex-wrap: wrap;
+        border-bottom: 1px solid currentColor;
+    }
+    .strip > * { padding: 15px 18px; border-left: 1px solid currentColor; }
+    .strip > *:first-child { padding-left: 0; border-left: 0; }
+    .strip > .grow { flex: 1; }
+    .tag { display: inline-flex; align-items: center; gap: 8px; }
+
+    /* The circuit layout: its SVG file as a mask, painted in currentColor (the
+       same file the calendar loads, so it comes from the cache). Every layout
+       shares the 121 × 85 viewBox. */
+    .trk {
+        width: 100%;
+        aspect-ratio: 121 / 85;
+        background-color: currentColor;
+        -webkit-mask: var(--src) center / contain no-repeat;
+        mask: var(--src) center / contain no-repeat;
+    }
+
+    .digits {
+        display: flex;
+        align-items: flex-start;
+        font-weight: 900;
+        font-stretch: 62%;
+        line-height: .78;
+        letter-spacing: -.01em;
+        white-space: nowrap;
+    }
+    .digits .u { display: flex; flex-direction: column; }
+    .digits .u small {
+        margin-top: 14px;
+        font-size: 11px;
+        font-weight: 700;
+        font-stretch: 115%;
+        letter-spacing: .09em;
+        line-height: 1;
+        text-transform: uppercase;
+    }
+    .digits .c { padding: 0 .035em; }
+
+    .band { background: var(--ink); color: #fff; }
+    /* Paper band, on the result's ink field (it was red; red is for live) */
+    .band--paper { background: var(--paper); color: var(--ink); }
+    .band__in {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 28px;
+        min-height: 76px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+    .band__k { color: var(--mute-ink); }
+    .band--paper .band__k { color: var(--mute); }
+    .band__v {
+        font-size: 30px;
+        font-weight: 900;
+        font-stretch: 62%;
+        line-height: 1;
+        text-transform: uppercase;
+    }
+    .band__rule { flex: 1; min-width: 24px; height: 1px; background: #3a3a3a; }
+    .band--paper .band__rule { background: rgba(18, 18, 18, .3); }
+
+    .ldot--on { background: #fff; animation: beat 1.1s ease-in-out infinite; }
+    .ldot--red { background: var(--red); animation: beat 1.1s ease-in-out infinite; }
+
+    /* ---- Upcoming (paper) ---------------------------------------------------- */
+    .hero--up { background: var(--paper); color: var(--ink); }
+    .up {
+        flex: 1;
+        grid-template-rows: 1fr auto;
+        row-gap: 20px;
+        padding: 24px 0 28px;
+    }
+    .up__head {
+        grid-column: 1 / 8;
+        grid-row: 1;
+        align-self: center;
+        display: flex;
+        align-items: flex-start;
+        gap: 28px;
+    }
+    .roundel {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: clamp(60px, 8.4vw, 124px);
+        aspect-ratio: 1;
+        margin-top: .2em;
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--paper);
+        font-size: clamp(30px, 4.6vw, 68px);
+        font-weight: 900;
+        font-stretch: 62%;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+    }
+    .up__kicker { margin: 0 0 14px; color: var(--mute); }
+    .up__title { margin: 0; font-size: clamp(44px, 7.4vw, 118px); }
+    .up__track {
+        grid-column: 8 / 13;
+        grid-row: 1;
+        align-self: center;
+        color: var(--red);
+    }
+    .up__track .trk { max-height: min(36vh, 320px); }
+    /* Two by two: length and turns, then laps and the lap record (owner's
+       call, 13/10), each pair under a rule */
+    .facts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        row-gap: 10px;
+        margin-top: 14px;
+        color: var(--ink);
+    }
+    .facts > div { padding: 8px 0 0; border-top: 1px solid var(--ink); }
+    .facts > div:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--ink); }
+    /* The numbers sit inside a .lbl block: reset its wide letter-spacing */
+    .facts b { display: block; font-size: 28px; font-weight: 900; font-stretch: 62%; line-height: 1; letter-spacing: 0; }
+    .facts span { display: block; color: var(--mute); }
+    /* Who set the lap record and when, on a line of its own */
+    .facts__by { margin-top: 2px; }
+
+    .up__count {
+        grid-column: 1 / 9;
+        grid-row: 2;
+        padding-top: 14px;
+        border-top: 4px solid var(--ink);
+    }
+    .up__count[hidden] { display: none; }
+    .up__count .head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+    .up__count .head b { color: var(--red-ink); }
+    /* The digits follow the screen's height too, so a wide but short screen
+       (1920 × 1080 minus the browser's bars) fits the whole hero */
+    .up__count .digits { font-size: clamp(68px, min(12vw, 17vh), 190px); }
+    .up__count .digits .c { color: var(--red); }
+    .up__wait { container-type: inline-size; }
+    .up__wait p { margin: 0; }
+    /* Always on one line (owner's call, 13/10), in any language: the size
+       comes from the column's width (cqi) and the title's length (--chars,
+       set in the markup), at ~0.46 em per letter in this condensed face,
+       up to 110 px. */
+    .up__wait-title {
+        margin: 10px 0 0 !important;
+        font-size: min(110px, 12vh, calc(100cqi / (var(--chars, 18) * .46)));
+        white-space: nowrap;
+    }
+
+    .sched {
+        grid-column: 9 / 13;
+        grid-row: 2;
+        align-self: end;
+        padding-top: 14px;
+        border-top: 4px solid var(--ink);
+    }
+    .sched h2 { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 4px; }
+    .sched h2 > span { color: var(--mute); text-align: right; }
+    .sched ol { margin: 0; padding: 0; list-style: none; }
+    .sched li {
+        position: relative;
+        display: grid;
+        grid-template-columns: 52px 1fr auto;
+        gap: 10px;
+        /* Centered, not on the baseline: the big time would push the rest down */
+        align-items: center;
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(18, 18, 18, .22);
+    }
+    .sched .day { color: var(--mute); }
+    .sched .nm { font-size: 15px; font-weight: 600; }
+    .sched .tm { font-size: 26px; font-weight: 900; font-stretch: 62%; line-height: 1; }
+    .sched li.is-race .nm { font-size: 17px; font-weight: 900; font-stretch: 80%; text-transform: uppercase; }
+    .sched li.is-done { opacity: .45; }
+    .sched li.is-next .nm { color: var(--red-ink); font-weight: 800; }
+    .sched li.is-next .nm::after {
+        content: 'Next';
+        margin-left: 10px;
+        padding: 2px 6px;
+        background: var(--red);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        font-stretch: 115%;
+        letter-spacing: .09em;
+        text-transform: uppercase;
+        vertical-align: 2px;
+    }
+
+    /* ---- Live (red) ---------------------------------------------------------- */
+    /* Chosen on 16/10 (_design/live/e-mix): on the left, the giant "LIVE +
+       session", the session's progress and the weekend; on the right, the top
+       10 with the door to the Live page as its foot. Both columns share the
+       top and the bottom line. */
+    .hero--live { background: var(--red); color: #fff; }
+    .hero--live :focus-visible { outline-color: #fff; }
+    .live { flex: 1; grid-template-rows: minmax(0, 1fr); padding: 24px 0 28px; }
+    .live__main { grid-column: 1 / 8; display: flex; flex-direction: column; min-width: 0; }
+
+    /* The word takes the height the other two bands leave; hero-state.ts fits
+       the line to that box once per session and on resize: on one line, or on
+       two ("LIVE" / "QUALIFYING") when two lines make it bigger. */
+    .word { position: relative; flex: 1; min-height: 90px; }
+    .word__line {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: max-content;
+        margin: 0 0 calc(var(--desc, 0) * 1em - .035em);
+        font-size: var(--fs, 160px);
+        font-weight: 900;
+        font-stretch: 62%;
+        line-height: .78;
+        letter-spacing: -.012em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+    .word__sess { color: var(--ink); }
+    .word__line.is-2 > span { display: block; }
+    .word__line.is-2 .word__gap { display: none; }
+
+    /* The session's progress, across the whole column */
+    .prog { margin-top: 14px; padding-top: 12px; border-top: 4px solid #fff; }
+    .prog__head { display: flex; justify-content: space-between; gap: 16px; }
+    .prog__head h1 { margin: 0; font: inherit; }
+    .prog__zone { white-space: nowrap; }
+    .read { display: flex; align-items: flex-end; gap: 24px; margin: 10px 0 14px; }
+    .read__main { flex: 1; min-width: 0; display: flex; align-items: flex-end; gap: 16px; }
+    .read__k { display: block; margin-bottom: 6px; white-space: nowrap; }
+    .read__v { display: block; font-size: clamp(54px, min(5.6vw, 9vh), 92px); line-height: .78; white-space: nowrap; }
+    .read__s { padding-bottom: 2px; white-space: nowrap; }
+    .pair { padding-left: 18px; border-left: 1px solid rgba(255, 255, 255, .5); white-space: nowrap; }
+    .pair b { display: block; margin: 4px 0 6px; font-size: 32px; font-weight: 900; font-stretch: 62%; line-height: .8; letter-spacing: 0; }
+
+    /* The bar: one segment (laps or a clock), or three in qualifying (Q1, Q2,
+       Q3, each as long as its part; the breaks are only a gap). Built by
+       hero-state.ts when the session or what it measures changes; the tick
+       only writes --f. */
+    .segs { display: flex; gap: 8px; }
+    .segs :global(.seg) { flex: var(--w, 1) 1 0; min-width: 0; }
+    .segs :global(.bar-w) { position: relative; }
+    .segs :global(.bar) { position: relative; height: clamp(28px, 4.4vh, 44px); overflow: hidden; box-shadow: inset 0 0 0 1px #fff; }
+    .segs :global(.bar__fill) { position: absolute; inset: 0; background: var(--ink); transform: scaleX(var(--f, 0)); transform-origin: 0 50%; }
+    .segs :global(.bar__ticks) {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(to right, transparent calc(100% - 1px), rgba(255, 255, 255, .55) calc(100% - 1px));
+        background-size: calc(100% / var(--n, 1)) 100%;
+    }
+    .segs :global(.bar__now) { position: absolute; top: -7px; bottom: -7px; left: 0; width: 100%; transform: translateX(calc(var(--f, 0) * 100%)); pointer-events: none; }
+    .segs :global(.bar__now::before) { content: ''; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: #fff; }
+    .segs :global(.seg.is-idle .bar__now) { display: none; }
+    .segs :global(.scale) { position: relative; height: 14px; margin-top: 10px; }
+    .segs :global(.scale span) { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+    .segs :global(.scale span:first-child) { transform: none; }
+    .segs :global(.scale span:last-child:not(:first-child)) { transform: translateX(-100%); }
+    .segs :global(.seg__lbl) { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; white-space: nowrap; }
+
+    /* The weekend: its sessions on a line */
+    .wk { margin-top: 22px; padding-top: 10px; border-top: 4px solid #fff; }
+    .wk__head { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+    .tl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .tl__cell { display: flex; flex-direction: column; min-width: 0; }
+    .tl__rail { position: relative; height: 4px; }
+    .tl__rail::before { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: #fff; }
+    .tl__fill { position: absolute; inset: 0; background: #fff; transform: scaleX(var(--f, 0)); transform-origin: 0 50%; }
+    .tl__st { display: flex; align-items: center; gap: 6px; min-height: 18px; margin-top: 8px; white-space: nowrap; }
+    .tl__st .ldot, .tl__next { display: none; }
+    .tl__cell.is-live .ldot { display: inline-block; }
+    .tl__cell.is-next .tl__next { display: inline; padding: 2px 5px; background: #fff; color: var(--red-ink); }
+    .tl__nm { margin-top: auto; padding-top: 10px; font-size: clamp(20px, 1.75vw, 28px); line-height: .86; }
+    .tl__nm .s { display: none; }
+    .tl__when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding-top: 8px; }
+    .tl__tm { font-size: 14px; font-weight: 600; }
+    .tl__cell.is-live { padding: 0 10px 10px; background: var(--ink); color: var(--paper); }
+    .tl__cell.is-live .tl__rail { margin: 0 -10px; }
+    .tl__cell.is-live .tl__rail::before { background: rgba(239, 234, 224, .4); }
+    .tl__cell.is-live .tl__fill { background: var(--paper); }
+
+    /* The top 10: rows share the column's height, so nothing is left empty
+       under P10. No row hover: they aren't links. */
+    .tower {
+        grid-column: 8 / 13;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: 9px 20px 20px;
+        background: var(--ink);
+        color: var(--paper);
+    }
+    .tower__hd {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+        padding-bottom: 12px;
+        border-bottom: 4px solid var(--paper);
+        color: var(--mute-ink);
+    }
+    .tower__hd > span:first-child { display: inline-flex; align-items: center; gap: 8px; color: var(--paper); }
+    .tower__r { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .top { flex: 1; display: grid; grid-template-rows: auto repeat(10, minmax(30px, 1fr)); }
+    .top .tr {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1.25fr) minmax(0, 1fr) 86px;
+        align-items: center;
+        column-gap: 8px;
+        border-top: 1px solid rgba(239, 234, 224, .16);
+    }
+    .top .th { padding: 10px 0 8px; border-top: 0; color: var(--mute-ink); }
+    .top .tr:nth-child(2) { border-top: 0; }
+    .top .r { text-align: right; }
+    .top .p { font-size: 26px; font-weight: 900; font-stretch: 62%; line-height: 1; }
+    .top .d { min-width: 0; overflow: hidden; font-size: 16px; font-weight: 800; font-stretch: 90%; letter-spacing: .01em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+    .top .d .f { margin-right: 6px; color: var(--mute-ink); font-weight: 500; font-stretch: 100%; text-transform: none; }
+    /* The team logo next to the last name: mobile only, where the team
+       column is hidden (owner's call, 13/10) */
+    .top .d__mark { display: none; }
+    .top .t { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--mute-ink); font-size: 16px; font-weight: 500; white-space: nowrap; }
+    /* The ellipsis clips at the line box: padding gives descenders (g, j, p,
+       q, y: "Racing Bulls") room inside it, an equal negative margin keeps
+       the row's height (owner, 29/10) */
+    .top .t .mark-text { overflow: hidden; text-overflow: ellipsis; }
+    .top .d, .top .t .mark-text, .tower__r { padding-block: .2em; margin-block: -.2em; }
+    .top .g { font-size: 16px; font-weight: 600; }
+    .top .tr:nth-child(2) .g { color: var(--paper); font-weight: 800; }
+
+    /* The door: the panel's foot, the page's main action */
+    .door {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 6px 16px;
+        margin-top: 16px;
+        padding: 16px 18px 18px;
+        background-color: var(--red);
+        color: #fff;
+        text-decoration: none;
+        transition: all .2s ease;
+    }
+    .door:hover { background-color: var(--paper); color: var(--ink); }
+    .door .lbl { grid-column: 1 / 3; }
+    .door b { font-size: clamp(32px, 3vw, 48px); font-weight: 900; font-stretch: 62%; line-height: .86; text-transform: uppercase; }
+    .door .arrow { font-size: 40px; line-height: .7; }
+
+    @media (max-width: 1100px) {
+        .live { grid-template-rows: auto auto; row-gap: 28px; }
+        .live__main, .tower { grid-column: 1 / -1; }
+        .word { flex: none; min-height: 0; }
+        .word__line { position: static; }
+        .top { grid-template-rows: auto repeat(10, 42px); }
+    }
+
+    @media (max-width: 760px) {
+        .live { row-gap: 16px; padding: 16px 0 20px; }
+        /* The heading stays for screen readers only: the word and the strip
+           already say it (a phone gets ~1.2 screens of hero) */
+        .prog { margin-top: 12px; padding-top: 10px; }
+        .prog__head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+        .read { gap: 12px; margin: 0 0 12px; }
+        .read__k { font-size: 10px; }
+        .read__v { font-size: 48px; }
+        .read__s { display: none; }
+        .pair { padding-left: 10px; font-size: 10px; }
+        .pair b { margin: 2px 0 3px; font-size: 24px; }
+        .segs :global(.bar) { height: 26px; }
+        .segs :global(.scale span.mid), .segs :global(.seg__lbl span) { display: none; }
+        /* The weekend: five short cells */
+        .wk { margin-top: 18px; padding-top: 0; }
+        .wk__head { display: none; }
+        .tl { gap: 6px; }
+        .tl__st { min-height: 0; margin-top: 6px; }
+        .tl__txt { display: none; }
+        .tl__nm { padding-top: 6px; font-size: 18px; }
+        .tl__nm .l, .tl__day, .tl__tm { display: none; }
+        .tl__nm .s { display: inline; }
+        .tl__when { padding-top: 4px; }
+        .tl__cell.is-live { padding: 0 6px 6px; }
+        .tl__cell.is-live .tl__rail { margin: 0 -6px; }
+        /* The top 10: logo + last name, gap */
+        .tower { padding: 8px 14px 14px; }
+        .tower__r { display: none; }
+        .top { grid-template-rows: auto repeat(10, 28px); }
+        .top .th { padding: 6px 0 4px; }
+        .top .tr { grid-template-columns: 34px minmax(0, 1fr) auto; }
+        .top .hide-m, .top .d .f { display: none; }
+        .top .d__mark { display: inline-block; margin-right: 10px; vertical-align: -3px; }
+        .top .p { font-size: 22px; }
+        .top .d, .top .g { font-size: 15px; }
+        .door { margin-top: 12px; padding: 12px 14px 14px; }
+        .door .lbl { display: none; }
+        .door b, .door .arrow { font-size: 30px; }
+        .hero--live [data-upnext-in], .hero--live .strip .hide-m { display: none; }
+    }
+
+    /* ---- Result (ink) -------------------------------------------------------- */
+    .hero--res { background: var(--ink); color: var(--paper); }
+    .hero--res .strip,
+    .hero--res .strip > * { border-color: rgba(239, 234, 224, .5); }
+    .res { flex: 1; align-content: start; padding: 28px 0 40px; }
+    .res__one {
+        grid-column: 1 / 4;
+        grid-row: 1 / 3;
+        align-self: start;
+        margin: 0 0 0 -.06em;
+        color: var(--red);
+        font-size: clamp(240px, 44vw, 660px);
+        font-weight: 900;
+        font-stretch: 62%;
+        line-height: .73;
+        letter-spacing: -.04em;
+        user-select: none;
+    }
+    .res__win { grid-column: 4 / 9; grid-row: 1; align-self: start; }
+    .res__win > .lbl { margin: 0 0 14px; color: var(--red-hi); }
+    .res__name { margin: 0; font-size: clamp(52px, 7vw, 110px); }
+    .res__name .first {
+        display: block;
+        margin-bottom: .25em;
+        font-size: clamp(20px, 1.8vw, 28px);
+        font-weight: 500;
+        font-stretch: 100%;
+        line-height: 1;
+        letter-spacing: 0;
+        text-transform: none;
+    }
+    .res__meta {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        justify-content: start;
+        margin: 22px 0 0;
+        border-top: 1px solid rgba(239, 234, 224, .35);
+    }
+    .res__meta > div {
+        margin-right: 22px;
+        padding: 10px 22px 0 0;
+        border-right: 1px solid rgba(239, 234, 224, .35);
+    }
+    .res__meta > div:last-child { margin-right: 0; border-right: 0; }
+    .res__meta dt { color: var(--mute-ink); }
+    .res__meta dd {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 4px 0 0;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    /* Without a photo: a paper field with the circuit layout in ink (DESIGN.md
+       §7). It was red; red is kept for what's live. */
+    .res__mark {
+        position: relative;
+        grid-column: 9 / 13;
+        grid-row: 1 / 3;
+        align-self: start;
+        aspect-ratio: 4 / 5;
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+    }
+    /* The winner's photo, when there is one (owner's calls, 13/10), in a red
+       and black duotone like the mockup: grayscale with contrast, multiplied
+       on a red field, so dark goes to black and light to red. The caption
+       goes white, as in the mockup. */
+    .res__mark--photo { overflow: hidden; background: var(--red); }
+    .res__photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 55% 20%;
+        filter: grayscale(1) contrast(1.35) brightness(1.08);
+        mix-blend-mode: multiply;
+    }
+    /* Doubled class: it has to beat .res__mark figcaption, written below */
+    .res__mark.res__mark--photo figcaption { color: #fff; }
+    .res__mark .trk { position: absolute; inset: 14% 12% 22%; width: auto; aspect-ratio: auto; }
+    .res__mark figcaption {
+        position: absolute;
+        right: 16px;
+        bottom: 14px;
+        left: 16px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--ink);
+    }
+
+    .res__pod { grid-column: 4 / 9; grid-row: 2; align-self: end; margin-top: 36px; }
+    .pod {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: end;
+        gap: 22px;
+        padding: 14px 0;
+        border-top: 1px solid rgba(239, 234, 224, .35);
+    }
+    .pod .n { font-size: clamp(64px, 6.4vw, 104px); font-weight: 900; font-stretch: 62%; line-height: .76; }
+    .pod .who b {
+        display: block;
+        font-size: clamp(30px, 3vw, 46px);
+        font-weight: 900;
+        font-stretch: 62%;
+        line-height: .9;
+        text-transform: uppercase;
+    }
+    .pod .who > span { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--mute-ink); }
+    .pod .gap { font-size: 22px; font-weight: 800; line-height: 1.1; text-align: right; }
+    .fl {
+        display: inline-block;
+        margin-top: 6px;
+        padding: 3px 7px;
+        border: 1px solid var(--fl);
+        color: var(--fl);
+    }
+    .tbl .fl { margin: 0 0 0 8px; padding: 1px 5px; font-size: 9px; vertical-align: 2px; }
+
+    .res__rest { grid-column: 1 / 13; grid-row: 3; margin-top: 48px; }
+    .res__rest .hd {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding-top: 12px;
+        border-top: 4px solid var(--paper);
+    }
+    .res__rest .hd h2 { margin: 0; }
+    .res__rest .hd a { color: var(--paper); text-decoration: none; }
+    /* Classification table: the result's positions 4–10 */
+    .tbl { width: 100%; margin-top: 10px; border-collapse: collapse; }
+    .tbl th { padding: 10px 8px 8px 0; color: var(--mute-ink); font-weight: 700; text-align: left; vertical-align: middle; }
+    /* Centered, not on the baseline: the big position number would push the
+       rest of the row down. */
+    .tbl td { padding: 10px 8px 10px 0; border-top: 1px solid rgba(239, 234, 224, .18); vertical-align: middle; }
+    .tbl .p { width: 56px; font-size: 26px; font-weight: 900; font-stretch: 62%; line-height: 1; }
+    .tbl .d { font-size: 16px; font-weight: 800; font-stretch: 90%; letter-spacing: .01em; text-transform: uppercase; }
+    .tbl .d > span:first-child { margin-right: 6px; color: var(--mute-ink); font-weight: 500; font-stretch: 100%; text-transform: none; }
+    /* The team in the same type as the driver's first name (owner's call, 13/10) */
+    .tbl .t { display: flex; align-items: center; gap: 8px; color: var(--mute-ink); font-size: 16px; font-weight: 500; font-stretch: 100%; letter-spacing: .01em; }
+    .tbl .r { padding-right: 0; text-align: right; }
+    /* Places gained and lost both in paper: the arrow says which (owner's call,
+       13/10; red is kept for what's live) */
+    .gain, .loss { color: var(--paper); }
+    .eq { color: var(--mute-ink); }
+
+    /* ---- Responsive ---------------------------------------------------------- */
+    /* Desktop: the circuit facts go under the Grand Prix name, in one row,
+       filling the room the title left there, and the layout gets its column
+       to itself (owner's call, 13/10: on a 1920 × 1080 screen the hero
+       didn't fit). Done with the grid, so the mobile order (facts under the
+       layout, at the end) stays as it is. */
+    @media (min-width: 761px) {
+        .up { grid-template-rows: 1fr auto auto; }
+        .up__head { grid-row: 1; align-self: end; }
+        .up__track { display: contents; }
+        .up__track .trk { grid-column: 8 / 13; grid-row: 1 / 3; align-self: center; }
+        .facts {
+            grid-column: 1 / 8;
+            grid-row: 2;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin: 0 0 0 calc(clamp(60px, 8.4vw, 124px) + 28px);
+        }
+        .facts > div:nth-child(n + 2) { padding-left: 12px; border-left: 1px solid var(--ink); }
+        .up__count, .sched { grid-row: 3; }
+    }
+
+    @media (max-width: 1100px) {
+        .up__head { grid-column: 1 / 9; }
+        .up__track, .up__track .trk { grid-column: 9 / 13; }
+        .facts { grid-column: 1 / 9; }
+        .up__count { grid-column: 1 / 13; grid-row: 3; }
+        .sched { grid-column: 1 / 13; grid-row: 4; }
+        .res__win, .res__pod { grid-column: 4 / 13; }
+        .res__mark { display: none; }
+    }
+
+    @media (max-width: 760px) {
+        .hero { min-height: 0; }
+        .strip > * { padding: 11px 12px; }
+        .strip > .grow { flex-basis: 100%; order: 3; padding-left: 0; border-top: 1px solid currentColor; border-left: 0; }
+        .strip > :last-child:not(.grow) { display: none; }
+        .strip > :nth-child(2) { flex: 1; }
+
+        /* One screen: title, countdown, then the timetable; the layout gets small */
+        .up { grid-template-columns: minmax(0, 1fr); row-gap: 20px; padding: 18px 0 22px; }
+        .up__head, .up__track, .up__count, .sched { grid-column: 1; grid-row: auto; }
+        .up__head { gap: 14px; }
+        .up__title { font-size: clamp(40px, 12.4vw, 72px); }
+        .up__count { order: 2; }
+        .sched { order: 3; }
+        .up__track { order: 4; }
+        .up__track .trk { max-height: 110px; }
+        .up__count .digits { font-size: clamp(56px, 19vw, 120px); }
+        .digits .u small { margin-top: 10px; font-size: 10px; }
+        .band__in { gap: 8px 14px; padding-top: 16px; padding-bottom: 16px; }
+        .band__rule { display: none; }
+        .band .btn { justify-content: space-between; width: 100%; }
+
+
+        .res { grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; padding: 20px 0 28px; }
+        .res__one { grid-column: 1; grid-row: 2; margin-left: -.04em; font-size: clamp(150px, 46vw, 260px); }
+        .res__win { display: contents; }
+        .res__win > .lbl { grid-column: 1 / 3; grid-row: 1; margin: 4px 0 6px; }
+        .res__name { grid-column: 2; grid-row: 2; align-self: end; padding-bottom: 4px; font-size: clamp(38px, 11.6vw, 64px); }
+        .res__meta { grid-column: 1 / 3; grid-row: 3; margin-top: 14px; }
+        .res__meta > div { margin-right: 8px; padding-right: 8px; }
+        .res__meta dd { font-size: 15px; }
+        .res__pod { grid-column: 1 / 3; grid-row: 4; margin-top: 16px; }
+        .pod { gap: 14px; }
+        .pod .gap { font-size: 16px; }
+        .res__rest { grid-column: 1 / 3; grid-row: 5; margin-top: 32px; }
+        .tbl .hide-m { display: none; }
+        .tbl .d > span:first-child { display: none; }
+        .tbl td { padding-top: 9px; padding-bottom: 9px; }
+    }
+</style>

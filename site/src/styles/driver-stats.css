@@ -1,0 +1,50 @@
+/* The driver profile's career numbers (components/driver/DriverStats.astro).
+   The header (.sec-head) is f1.css's; the column header (.col-h) hero.css's. */
+
+.dstats { padding: 72px 0 80px; background: var(--base-700); }
+.dstats__col { border-top: 3px solid #fff; padding-top: 12px; }
+.dstats .col-h { margin-bottom: 8px; }
+.dstats .col-h .mine { color: #fff; }
+
+/* the titles: the champions' table as wide as the section (owner, 22/11), a
+   row each, every title a mark (that team's logo and the year), all the same
+   width so the years line up row to row; his row and years stand out */
+.dstats__titles { margin-top: 40px; }
+.tb {
+    display: grid; grid-template-columns: 30px 200px minmax(0, 1fr) 40px; align-items: center; gap: 12px;
+    min-height: 48px; padding: 0 4px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 15px; color: #fff;
+}
+.tb:last-child { border-bottom: 0; }
+.tb--me { background: rgba(225, 6, 0, .12); }
+.tb .br__v { font-size: 20px; }
+.tb__marks { display: flex; flex-wrap: wrap; row-gap: 6px; margin: 0; padding: 8px 0; list-style: none; }
+.tb__marks li { display: flex; flex: 0 0 104px; align-items: center; gap: 7px; padding: 0 14px; border-left: 1px solid var(--rule); font-weight: 700; font-size: 14px; color: var(--dim); }
+.tb__marks li:first-child { flex-basis: 90px; padding-left: 0; border-left: 0; }
+.tb__marks .team-mark { width: 18px; height: 18px; object-fit: contain; }
+.tb--me .tb__marks li { font-size: 16px; color: #fff; }
+
+/* the boards: the standings' tables, three a row */
+.dstats__boards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 20px; margin-top: 40px; }
+.br {
+    display: grid; grid-template-columns: 30px 22px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+    height: 38px; padding: 0 4px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 15px; color: #fff;
+    font-variant-numeric: tabular-nums;
+}
+.br:last-child { border-bottom: 0; }
+.br__pos, .br__v { text-align: right; }
+.br .team-mark { width: 22px; height: 22px; object-fit: contain; }
+.br__name { overflow: hidden; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+.br--me { background: rgba(225, 6, 0, .12); }
+.dstats__none { margin-top: 24px; font-size: 14px; color: var(--dim); }
+
+@media (max-width: 1100px) {
+    .dstats__boards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    .dstats { padding: 48px 0 56px; }
+    .dstats__boards { grid-template-columns: minmax(0, 1fr); }
+    .tb { grid-template-columns: 26px minmax(0, 1fr) 32px; padding: 8px 4px; }
+    .tb__marks { grid-column: 2 / -1; grid-row: 2; gap: 6px 14px; padding-top: 4px; } /* no dividers: a wrapped line must not start with one */
+    .tb__marks li, .tb__marks li:first-child { flex-basis: 70px; padding: 0; border-left: 0; font-size: 13px; }
+    .tb--me .tb__marks li { font-size: 14px; }
+}
