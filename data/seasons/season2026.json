@@ -7,8 +7,8 @@
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-03-05T23:30:00",
-        "endDate": "2026-03-06T00:30:00",
+        "date": "2026-03-06T01:30:00Z",
+        "endDate": "2026-03-06T02:30:00Z",
         "weather": {
           "air_temperature": 20.8,
           "track_temperature": 35.3,
@@ -189,8 +189,8 @@
         ]
       },
       "fp2": {
-        "date": "2026-03-06T03:00:00",
-        "endDate": "2026-03-06T04:00:00",
+        "date": "2026-03-06T05:00:00Z",
+        "endDate": "2026-03-06T06:00:00Z",
         "weather": {
           "air_temperature": 22.5,
           "track_temperature": 33.3,
@@ -379,8 +379,8 @@
         ]
       },
       "fp3": {
-        "date": "2026-03-06T23:30:00",
-        "endDate": "2026-03-07T00:30:00",
+        "date": "2026-03-07T01:30:00Z",
+        "endDate": "2026-03-07T02:30:00Z",
         "weather": {
           "air_temperature": 20.6,
           "track_temperature": 36.9,
@@ -561,8 +561,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-03-07T03:00:00",
-        "endDate": "2026-03-07T04:00:00",
+        "date": "2026-03-07T05:00:00Z",
+        "endDate": "2026-03-07T06:00:00Z",
         "weather": {
           "air_temperature": 20.5,
           "track_temperature": 34.3,
@@ -708,8 +708,8 @@
         ]
       },
       "race": {
-        "date": "2026-03-08T01:00:00",
-        "endDate": "2026-03-08T03:00:00",
+        "date": "2026-03-08T04:00:00Z",
+        "endDate": "2026-03-08T06:00:00Z",
         "weather": {
           "air_temperature": 24.2,
           "track_temperature": 36.1,
@@ -972,8 +972,8 @@
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-03-13T00:30:00",
-        "endDate": "2026-03-13T01:30:00",
+        "date": "2026-03-13T03:30:00Z",
+        "endDate": "2026-03-13T04:30:00Z",
         "weather": {
           "air_temperature": 13,
           "track_temperature": 21.3,
@@ -1162,8 +1162,8 @@
         ]
       },
       "sprintQualy": {
-        "date": "2026-03-13T04:30:00",
-        "endDate": "2026-03-13T05:15:00",
+        "date": "2026-03-13T07:30:00Z",
+        "endDate": "2026-03-13T08:14:00Z",
         "weather": {
           "air_temperature": 16.4,
           "track_temperature": 28.2,
@@ -1323,8 +1323,8 @@
         ]
       },
       "sprintRace": {
-        "date": "2026-03-14T00:00:00",
-        "endDate": "2026-03-14T01:00:00",
+        "date": "2026-03-14T03:00:00Z",
+        "endDate": "2026-03-14T04:00:00Z",
         "weather": {
           "air_temperature": 14.9,
           "track_temperature": 15.4,
@@ -1580,8 +1580,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-03-14T04:00:00",
-        "endDate": "2026-03-14T05:00:00",
+        "date": "2026-03-14T07:00:00Z",
+        "endDate": "2026-03-14T08:00:00Z",
         "weather": {
           "air_temperature": 17.8,
           "track_temperature": 31,
@@ -1748,8 +1748,8 @@
         ]
       },
       "race": {
-        "date": "2026-03-15T04:00:00",
-        "endDate": "2026-03-15T06:00:00",
+        "date": "2026-03-15T07:00:00Z",
+        "endDate": "2026-03-15T09:00:00Z",
         "weather": {
           "air_temperature": 15.6,
           "track_temperature": 22.6,
@@ -2010,8 +2010,8 @@
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-03-26T23:30:00",
-        "endDate": "2026-03-27T00:30:00",
+        "date": "2026-03-27T02:30:00Z",
+        "endDate": "2026-03-27T03:30:00Z",
         "weather": {
           "air_temperature": 16.4,
           "track_temperature": 36.9,
@@ -2200,8 +2200,8 @@
         ]
       },
       "fp2": {
-        "date": "2026-03-27T03:00:00",
-        "endDate": "2026-03-27T04:00:00",
+        "date": "2026-03-27T06:00:00Z",
+        "endDate": "2026-03-27T07:00:00Z",
         "weather": {
           "air_temperature": 17.2,
           "track_temperature": 28.6,
@@ -2390,8 +2390,8 @@
         ]
       },
       "fp3": {
-        "date": "2026-03-27T23:30:00",
-        "endDate": "2026-03-28T00:30:00",
+        "date": "2026-03-28T02:30:00Z",
+        "endDate": "2026-03-28T03:30:00Z",
         "weather": {
           "air_temperature": 16.1,
           "track_temperature": 36.7,
@@ -2580,8 +2580,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-03-28T03:00:00",
-        "endDate": "2026-03-28T04:00:00",
+        "date": "2026-03-28T06:00:00Z",
+        "endDate": "2026-03-28T07:00:00Z",
         "weather": {
           "air_temperature": 16.5,
           "track_temperature": 29.7,
@@ -2748,8 +2748,8 @@
         ]
       },
       "race": {
-        "date": "2026-03-29T02:00:00",
-        "endDate": "2026-03-29T04:00:00",
+        "date": "2026-03-29T05:00:00Z",
+        "endDate": "2026-03-29T07:00:00Z",
         "weather": {
           "air_temperature": 18.6,
           "track_temperature": 34.1,
@@ -3007,39 +3007,39 @@
     }
   },
   "bahrain-gp": {
-    "round": 4,
+    "round": null,
     "name": "Bahrain Grand Prix",
     "circuitId": "bahrain-international-circuit",
     "sprint": false,
     "cancelled": true,
     "sessions": {
       "fp1": {
-        "date": "2026-04-10T08:30:00",
-        "endDate": "2026-04-10T09:30:00",
+        "date": "2026-04-10T11:30:00Z",
+        "endDate": "2026-04-10T12:30:00Z",
         "weather": {},
         "results": []
       },
       "fp2": {
-        "date": "2026-04-10T12:00:00",
-        "endDate": "2026-04-10T13:00:00",
+        "date": "2026-04-10T15:00:00Z",
+        "endDate": "2026-04-10T16:00:00Z",
         "weather": {},
         "results": []
       },
       "fp3": {
-        "date": "2026-04-11T09:30:00",
-        "endDate": "2026-04-11T10:30:00",
+        "date": "2026-04-11T12:30:00Z",
+        "endDate": "2026-04-11T13:30:00Z",
         "weather": {},
         "results": []
       },
       "qualifying": {
-        "date": "2026-04-11T13:00:00",
-        "endDate": "2026-04-11T14:00:00",
+        "date": "2026-04-11T16:00:00Z",
+        "endDate": "2026-04-11T17:00:00Z",
         "weather": {},
         "results": []
       },
       "race": {
-        "date": "2026-04-12T12:00:00",
-        "endDate": "2026-04-12T14:00:00",
+        "date": "2026-04-12T15:00:00Z",
+        "endDate": "2026-04-12T17:00:00Z",
         "weather": {},
         "results": []
       }
@@ -3051,15 +3051,15 @@
     }
   },
   "saudi-arabian-gp": {
-    "round": 5,
+    "round": null,
     "name": "Saudi Arabian Grand Prix",
     "circuitId": "jeddah-corniche-circuit",
     "sprint": false,
     "cancelled": true,
     "sessions": {
       "fp1": {
-        "date": "2026-04-10T10:30:00",
-        "endDate": "2026-04-10T11:30:00",
+        "date": "2026-04-10T13:30:00Z",
+        "endDate": "2026-04-10T14:30:00Z",
         "weather": {
           "air_temperature": 28.8,
           "track_temperature": 35.5,
@@ -3070,8 +3070,8 @@
         "results": []
       },
       "fp2": {
-        "date": "2026-04-10T14:00:00",
-        "endDate": "2026-04-10T15:00:00",
+        "date": "2026-04-10T17:00:00Z",
+        "endDate": "2026-04-10T18:00:00Z",
         "weather": {
           "air_temperature": 31,
           "track_temperature": 40.1,
@@ -3082,8 +3082,8 @@
         "results": []
       },
       "fp3": {
-        "date": "2026-04-11T10:30:00",
-        "endDate": "2026-04-11T11:30:00",
+        "date": "2026-04-11T13:30:00Z",
+        "endDate": "2026-04-11T14:30:00Z",
         "weather": {
           "air_temperature": 28.5,
           "track_temperature": 35.6,
@@ -3094,8 +3094,8 @@
         "results": []
       },
       "qualifying": {
-        "date": "2026-04-11T14:00:00",
-        "endDate": "2026-04-11T15:00:00",
+        "date": "2026-04-11T17:00:00Z",
+        "endDate": "2026-04-11T18:00:00Z",
         "weather": {
           "air_temperature": 30.9,
           "track_temperature": 39.8,
@@ -3106,8 +3106,8 @@
         "results": []
       },
       "race": {
-        "date": "2026-04-12T14:00:00",
-        "endDate": "2026-04-12T16:00:00",
+        "date": "2026-04-12T17:00:00Z",
+        "endDate": "2026-04-12T19:00:00Z",
         "weather": {
           "air_temperature": 30.4,
           "track_temperature": 38.1,
@@ -3125,15 +3125,15 @@
     }
   },
   "miami-gp": {
-    "round": 6,
+    "round": 4,
     "name": "Miami Grand Prix",
     "circuitId": "miami-international-autodrome",
     "sprint": true,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-05-01T14:30:00",
-        "endDate": "2026-05-01T15:30:00",
+        "date": "2026-05-01T16:00:00Z",
+        "endDate": "2026-05-01T17:30:00Z",
         "weather": {
           "air_temperature": 31,
           "track_temperature": 53,
@@ -3322,8 +3322,8 @@
         ]
       },
       "sprintQualy": {
-        "date": "2026-05-01T18:30:00",
-        "endDate": "2026-05-01T19:15:00",
+        "date": "2026-05-01T20:30:00Z",
+        "endDate": "2026-05-01T21:14:00Z",
         "weather": {
           "air_temperature": 30.6,
           "track_temperature": 52.3,
@@ -3483,8 +3483,8 @@
         ]
       },
       "sprintRace": {
-        "date": "2026-05-02T14:00:00",
-        "endDate": "2026-05-02T15:00:00",
+        "date": "2026-05-02T16:00:00Z",
+        "endDate": "2026-05-02T17:00:00Z",
         "weather": {
           "air_temperature": 31.7,
           "track_temperature": 49,
@@ -3738,8 +3738,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-05-02T18:00:00",
-        "endDate": "2026-05-02T19:00:00",
+        "date": "2026-05-02T20:00:00Z",
+        "endDate": "2026-05-02T21:00:00Z",
         "weather": {
           "air_temperature": 33.9,
           "track_temperature": 51.9,
@@ -3906,8 +3906,8 @@
         ]
       },
       "race": {
-        "date": "2026-05-03T16:00:00",
-        "endDate": "2026-05-03T18:00:00",
+        "date": "2026-05-03T17:00:00Z",
+        "endDate": "2026-05-03T19:00:00Z",
         "weather": {
           "air_temperature": 27.1,
           "track_temperature": 37,
@@ -4165,15 +4165,15 @@
     }
   },
   "canadian-gp": {
-    "round": 7,
+    "round": 5,
     "name": "Canadian Grand Prix",
     "circuitId": "circuit-gilles-villeneuve",
     "sprint": true,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-05-22T13:30:00",
-        "endDate": "2026-05-22T14:30:00",
+        "date": "2026-05-22T16:30:00Z",
+        "endDate": "2026-05-22T17:30:00Z",
         "weather": {
           "air_temperature": 16.6,
           "track_temperature": 39.7,
@@ -4362,8 +4362,8 @@
         ]
       },
       "sprintQualy": {
-        "date": "2026-05-22T17:30:00",
-        "endDate": "2026-05-22T18:15:00",
+        "date": "2026-05-22T20:30:00Z",
+        "endDate": "2026-05-22T21:14:00Z",
         "weather": {
           "air_temperature": 20,
           "track_temperature": 41.3,
@@ -4516,8 +4516,8 @@
         ]
       },
       "sprintRace": {
-        "date": "2026-05-23T13:00:00",
-        "endDate": "2026-05-23T14:00:00",
+        "date": "2026-05-23T16:00:00Z",
+        "endDate": "2026-05-23T17:00:00Z",
         "weather": {
           "air_temperature": 20.1,
           "track_temperature": 31.7,
@@ -4773,8 +4773,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-05-23T17:00:00",
-        "endDate": "2026-05-23T18:00:00",
+        "date": "2026-05-23T20:00:00Z",
+        "endDate": "2026-05-23T21:00:00Z",
         "weather": {
           "air_temperature": 21.3,
           "track_temperature": 30.8,
@@ -4941,8 +4941,8 @@
         ]
       },
       "race": {
-        "date": "2026-05-24T17:00:00",
-        "endDate": "2026-05-24T19:00:00",
+        "date": "2026-05-24T20:00:00Z",
+        "endDate": "2026-05-24T22:00:00Z",
         "weather": {
           "air_temperature": 12.8,
           "track_temperature": 17.8,
@@ -5199,15 +5199,15 @@
     }
   },
   "monaco-gp": {
-    "round": 8,
+    "round": 6,
     "name": "Monaco Grand Prix",
     "circuitId": "circuit-de-monaco",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-06-05T08:30:00",
-        "endDate": "2026-06-05T09:30:00",
+        "date": "2026-06-05T11:30:00Z",
+        "endDate": "2026-06-05T12:30:00Z",
         "weather": {
           "air_temperature": 23.8,
           "track_temperature": 32.5,
@@ -5396,8 +5396,8 @@
         ]
       },
       "fp2": {
-        "date": "2026-06-05T12:00:00",
-        "endDate": "2026-06-05T13:00:00",
+        "date": "2026-06-05T15:00:00Z",
+        "endDate": "2026-06-05T16:00:00Z",
         "weather": {
           "air_temperature": 23.2,
           "track_temperature": 30.3,
@@ -5586,8 +5586,8 @@
         ]
       },
       "fp3": {
-        "date": "2026-06-06T07:30:00",
-        "endDate": "2026-06-06T08:30:00",
+        "date": "2026-06-06T10:30:00Z",
+        "endDate": "2026-06-06T11:30:00Z",
         "weather": {
           "air_temperature": 23,
           "track_temperature": 29.9,
@@ -5776,8 +5776,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-06-06T11:00:00",
-        "endDate": "2026-06-06T12:00:00",
+        "date": "2026-06-06T14:00:00Z",
+        "endDate": "2026-06-06T15:00:00Z",
         "weather": {
           "air_temperature": 23.7,
           "track_temperature": 38.5,
@@ -5944,8 +5944,8 @@
         ]
       },
       "race": {
-        "date": "2026-06-07T10:00:00",
-        "endDate": "2026-06-07T12:00:00",
+        "date": "2026-06-07T13:00:00Z",
+        "endDate": "2026-06-07T15:00:00Z",
         "weather": {
           "air_temperature": 23.7,
           "track_temperature": 38,
@@ -6202,15 +6202,15 @@
     }
   },
   "barcelona-gp": {
-    "round": 9,
+    "round": 7,
     "name": "Barcelona Grand Prix",
     "circuitId": "circuit-de-barcelona-catalunya",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-06-12T08:30:00",
-        "endDate": "2026-06-12T09:30:00",
+        "date": "2026-06-12T11:30:00Z",
+        "endDate": "2026-06-12T12:30:00Z",
         "weather": {
           "air_temperature": 29.3,
           "track_temperature": 48.7,
@@ -6391,8 +6391,8 @@
         ]
       },
       "fp2": {
-        "date": "2026-06-12T12:00:00",
-        "endDate": "2026-06-12T13:00:00",
+        "date": "2026-06-12T15:00:00Z",
+        "endDate": "2026-06-12T16:00:00Z",
         "weather": {
           "air_temperature": 29.5,
           "track_temperature": 47.3,
@@ -6581,8 +6581,8 @@
         ]
       },
       "fp3": {
-        "date": "2026-06-13T07:30:00",
-        "endDate": "2026-06-13T08:30:00",
+        "date": "2026-06-13T10:30:00Z",
+        "endDate": "2026-06-13T11:30:00Z",
         "weather": {
           "air_temperature": 31.5,
           "track_temperature": 48.2,
@@ -6771,8 +6771,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-06-13T11:00:00",
-        "endDate": "2026-06-13T12:00:00",
+        "date": "2026-06-13T14:00:00Z",
+        "endDate": "2026-06-13T15:00:00Z",
         "weather": {
           "air_temperature": 30.7,
           "track_temperature": 50.2,
@@ -6939,8 +6939,8 @@
         ]
       },
       "race": {
-        "date": "2026-06-14T10:00:00",
-        "endDate": "2026-06-14T12:00:00",
+        "date": "2026-06-14T13:00:00Z",
+        "endDate": "2026-06-14T15:00:00Z",
         "weather": {
           "air_temperature": 30.5,
           "track_temperature": 50.3,
@@ -7203,15 +7203,15 @@
     }
   },
   "austrian-gp": {
-    "round": 10,
+    "round": 8,
     "name": "Austrian Grand Prix",
     "circuitId": "red-bull-ring",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-06-26T08:30:00",
-        "endDate": "2026-06-26T09:30:00",
+        "date": "2026-06-26T11:30:00Z",
+        "endDate": "2026-06-26T12:30:00Z",
         "weather": {
           "air_temperature": 30.6,
           "track_temperature": 50.3,
@@ -7400,8 +7400,8 @@
         ]
       },
       "fp2": {
-        "date": "2026-06-26T12:30:00",
-        "endDate": "2026-06-26T13:15:00",
+        "date": "2026-06-26T15:00:00Z",
+        "endDate": "2026-06-26T16:00:00Z",
         "weather": {
           "air_temperature": 31.9,
           "track_temperature": 47.2,
@@ -7590,8 +7590,8 @@
         ]
       },
       "fp3": {
-        "date": "2026-06-27T08:00:00",
-        "endDate": "2026-06-27T09:00:00",
+        "date": "2026-06-27T10:30:00Z",
+        "endDate": "2026-06-27T11:30:00Z",
         "weather": {
           "air_temperature": 31.3,
           "track_temperature": 50.7,
@@ -7780,8 +7780,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-06-27T12:00:00",
-        "endDate": "2026-06-27T13:00:00",
+        "date": "2026-06-27T14:00:00Z",
+        "endDate": "2026-06-27T15:00:00Z",
         "weather": {
           "air_temperature": 33.3,
           "track_temperature": 51.9,
@@ -7948,8 +7948,8 @@
         ]
       },
       "race": {
-        "date": "2026-06-28T10:00:00",
-        "endDate": "2026-06-28T12:00:00",
+        "date": "2026-06-28T13:00:00Z",
+        "endDate": "2026-06-28T15:00:00Z",
         "weather": {
           "air_temperature": 34.5,
           "track_temperature": 50.2,
@@ -8207,15 +8207,15 @@
     }
   },
   "british-gp": {
-    "round": 11,
+    "round": 9,
     "name": "British Grand Prix",
     "circuitId": "silverstone-circuit",
     "sprint": true,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-07-03T08:30:00",
-        "endDate": "2026-07-03T09:30:00",
+        "date": "2026-07-03T11:30:00Z",
+        "endDate": "2026-07-03T12:30:00Z",
         "weather": {
           "air_temperature": 22,
           "track_temperature": 40.7,
@@ -8404,8 +8404,8 @@
         ]
       },
       "sprintQualy": {
-        "date": "2026-07-03T12:30:00",
-        "endDate": "2026-07-03T13:15:00",
+        "date": "2026-07-03T15:30:00Z",
+        "endDate": "2026-07-03T16:14:00Z",
         "weather": {
           "air_temperature": 25.1,
           "track_temperature": 40.9,
@@ -8572,8 +8572,8 @@
         ]
       },
       "sprintRace": {
-        "date": "2026-07-04T08:00:00",
-        "endDate": "2026-07-04T09:00:00",
+        "date": "2026-07-04T11:00:00Z",
+        "endDate": "2026-07-04T12:00:00Z",
         "weather": {
           "air_temperature": 22.6,
           "track_temperature": 37.4,
@@ -8829,8 +8829,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-07-04T12:00:00",
-        "endDate": "2026-07-04T13:00:00",
+        "date": "2026-07-04T15:00:00Z",
+        "endDate": "2026-07-04T16:00:00Z",
         "weather": {
           "air_temperature": 25.2,
           "track_temperature": 41.1,
@@ -8997,8 +8997,8 @@
         ]
       },
       "race": {
-        "date": "2026-07-05T11:00:00",
-        "endDate": "2026-07-05T13:00:00",
+        "date": "2026-07-05T14:00:00Z",
+        "endDate": "2026-07-05T16:00:00Z",
         "weather": {
           "air_temperature": 24.8,
           "track_temperature": 40,
@@ -9256,15 +9256,15 @@
     }
   },
   "belgian-gp": {
-    "round": 12,
+    "round": 10,
     "name": "Belgian Grand Prix",
     "circuitId": "circuit-de-spa-francorchamps",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-07-17T08:30:00",
-        "endDate": "2026-07-17T09:30:00",
+        "date": "2026-07-17T11:30:00Z",
+        "endDate": "2026-07-17T12:30:00Z",
         "weather": {
           "air_temperature": 24,
           "track_temperature": 39.5,
@@ -9453,8 +9453,8 @@
         ]
       },
       "fp2": {
-        "date": "2026-07-17T12:00:00",
-        "endDate": "2026-07-17T13:00:00",
+        "date": "2026-07-17T15:00:00Z",
+        "endDate": "2026-07-17T16:00:00Z",
         "weather": {
           "air_temperature": 24,
           "track_temperature": 33.1,
@@ -9643,8 +9643,8 @@
         ]
       },
       "fp3": {
-        "date": "2026-07-18T07:30:00",
-        "endDate": "2026-07-18T08:30:00",
+        "date": "2026-07-18T10:30:00Z",
+        "endDate": "2026-07-18T11:30:00Z",
         "weather": {
           "air_temperature": 20.3,
           "track_temperature": 34.2,
@@ -9833,8 +9833,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-07-18T11:00:00",
-        "endDate": "2026-07-18T12:00:00",
+        "date": "2026-07-18T14:00:00Z",
+        "endDate": "2026-07-18T15:00:00Z",
         "weather": {
           "air_temperature": 21.1,
           "track_temperature": 36.1,
@@ -10001,8 +10001,8 @@
         ]
       },
       "race": {
-        "date": "2026-07-19T10:00:00",
-        "endDate": "2026-07-19T12:00:00",
+        "date": "2026-07-19T13:00:00Z",
+        "endDate": "2026-07-19T15:00:00Z",
         "weather": {
           "air_temperature": 18,
           "track_temperature": 31,
@@ -10264,15 +10264,15 @@
     }
   },
   "hungarian-gp": {
-    "round": 13,
+    "round": 11,
     "name": "Hungarian Grand Prix",
     "circuitId": "hungaroring",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-07-24T08:30:00",
-        "endDate": "2026-07-24T09:30:00",
+        "date": "2026-07-24T11:30:00Z",
+        "endDate": "2026-07-24T12:30:00Z",
         "weather": {
           "air_temperature": 23.3,
           "track_temperature": 42.7,
@@ -10461,8 +10461,8 @@
         ]
       },
       "fp2": {
-        "date": "2026-07-24T12:00:00",
-        "endDate": "2026-07-24T13:00:00",
+        "date": "2026-07-24T15:00:00Z",
+        "endDate": "2026-07-24T16:00:00Z",
         "weather": {
           "air_temperature": 23.6,
           "track_temperature": 30.3,
@@ -10643,8 +10643,8 @@
         ]
       },
       "fp3": {
-        "date": "2026-07-25T07:30:00",
-        "endDate": "2026-07-25T08:30:00",
+        "date": "2026-07-25T10:30:00Z",
+        "endDate": "2026-07-25T11:30:00Z",
         "weather": {
           "air_temperature": 24.9,
           "track_temperature": 52.1,
@@ -10833,8 +10833,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-07-25T11:00:00",
-        "endDate": "2026-07-25T12:00:00",
+        "date": "2026-07-25T14:00:00Z",
+        "endDate": "2026-07-25T15:00:00Z",
         "weather": {
           "air_temperature": 26.8,
           "track_temperature": 46.4,
@@ -11001,8 +11001,8 @@
         ]
       },
       "race": {
-        "date": "2026-07-26T10:00:00",
-        "endDate": "2026-07-26T12:00:00",
+        "date": "2026-07-26T13:00:00Z",
+        "endDate": "2026-07-26T15:00:00Z",
         "weather": {
           "air_temperature": 30.8,
           "track_temperature": 50.5,
@@ -11260,15 +11260,15 @@
     }
   },
   "dutch-gp": {
-    "round": 14,
+    "round": 12,
     "name": "Dutch Grand Prix",
     "circuitId": "circuit-zandvoort",
     "sprint": true,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-08-21T07:30:00",
-        "endDate": "2026-08-21T08:30:00",
+        "date": "2026-08-21T10:30:00Z",
+        "endDate": "2026-08-21T11:30:00Z",
         "weather": {
           "air_temperature": 18.8,
           "track_temperature": 27,
@@ -11457,8 +11457,8 @@
         ]
       },
       "sprintQualy": {
-        "date": "2026-08-21T11:00:00",
-        "endDate": "2026-08-21T12:00:00",
+        "date": "2026-08-21T14:30:00Z",
+        "endDate": "2026-08-21T15:14:00Z",
         "weather": {
           "air_temperature": 19.4,
           "track_temperature": 33,
@@ -11625,8 +11625,8 @@
         ]
       },
       "sprintRace": {
-        "date": "2026-08-22T06:30:00",
-        "endDate": "2026-08-22T07:30:00",
+        "date": "2026-08-22T10:00:00Z",
+        "endDate": "2026-08-22T11:00:00Z",
         "weather": {
           "air_temperature": 17.8,
           "track_temperature": 25.4,
@@ -11882,8 +11882,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-08-22T10:00:00",
-        "endDate": "2026-08-22T11:00:00",
+        "date": "2026-08-22T14:00:00Z",
+        "endDate": "2026-08-22T15:00:00Z",
         "weather": {
           "air_temperature": 18.1,
           "track_temperature": 32.5,
@@ -12050,8 +12050,8 @@
         ]
       },
       "race": {
-        "date": "2026-08-23T10:00:00",
-        "endDate": "2026-08-23T12:00:00",
+        "date": "2026-08-23T13:00:00Z",
+        "endDate": "2026-08-23T15:00:00Z",
         "weather": {
           "air_temperature": 18.5,
           "track_temperature": 32.1,
@@ -12308,15 +12308,15 @@
     }
   },
   "italian-gp": {
-    "round": 15,
+    "round": 13,
     "name": "Italian Grand Prix",
     "circuitId": "autodromo-nazionale-di-monza",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-09-04T08:30:00",
-        "endDate": "2026-09-04T09:30:00",
+        "date": "2026-09-04T10:30:00Z",
+        "endDate": "2026-09-04T11:30:00Z",
         "weather": {
           "air_temperature": 31,
           "track_temperature": 51.3,
@@ -12505,8 +12505,8 @@
         ]
       },
       "fp2": {
-        "date": "2026-09-04T12:00:00",
-        "endDate": "2026-09-04T13:00:00",
+        "date": "2026-09-04T14:00:00Z",
+        "endDate": "2026-09-04T15:00:00Z",
         "weather": {
           "air_temperature": 33.7,
           "track_temperature": 54.9,
@@ -12695,8 +12695,8 @@
         ]
       },
       "fp3": {
-        "date": "2026-09-05T07:30:00",
-        "endDate": "2026-09-05T08:30:00",
+        "date": "2026-09-05T10:30:00Z",
+        "endDate": "2026-09-05T11:30:00Z",
         "weather": {
           "air_temperature": 31.3,
           "track_temperature": 51.5,
@@ -12885,8 +12885,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-09-05T11:00:00",
-        "endDate": "2026-09-05T12:00:00",
+        "date": "2026-09-05T14:00:00Z",
+        "endDate": "2026-09-05T15:00:00Z",
         "weather": {
           "air_temperature": 34,
           "track_temperature": 53.8,
@@ -13053,8 +13053,8 @@
         ]
       },
       "race": {
-        "date": "2026-09-06T10:00:00",
-        "endDate": "2026-09-06T12:00:00",
+        "date": "2026-09-06T13:00:00Z",
+        "endDate": "2026-09-06T15:00:00Z",
         "weather": {
           "air_temperature": 32.2,
           "track_temperature": 55,
@@ -13312,15 +13312,15 @@
     }
   },
   "spanish-gp": {
-    "round": 16,
+    "round": 14,
     "name": "Spanish Grand Prix",
     "circuitId": "madring",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-09-11T08:30:00",
-        "endDate": "2026-09-11T09:30:00",
+        "date": "2026-09-11T11:30:00Z",
+        "endDate": "2026-09-11T12:30:00Z",
         "weather": {
           "air_temperature": 27.2,
           "track_temperature": 49.8,
@@ -13509,8 +13509,8 @@
         ]
       },
       "fp2": {
-        "date": "2026-09-11T12:00:00",
-        "endDate": "2026-09-11T13:00:00",
+        "date": "2026-09-11T15:00:00Z",
+        "endDate": "2026-09-11T16:00:00Z",
         "weather": {
           "air_temperature": 30.2,
           "track_temperature": 50.9,
@@ -13699,8 +13699,8 @@
         ]
       },
       "fp3": {
-        "date": "2026-09-12T07:30:00",
-        "endDate": "2026-09-12T08:30:00",
+        "date": "2026-09-12T10:30:00Z",
+        "endDate": "2026-09-12T11:30:00Z",
         "weather": {
           "air_temperature": 25.4,
           "track_temperature": 46.8,
@@ -13889,8 +13889,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-09-12T11:00:00",
-        "endDate": "2026-09-12T12:00:00",
+        "date": "2026-09-12T14:00:00Z",
+        "endDate": "2026-09-12T15:00:00Z",
         "weather": {
           "air_temperature": 30.8,
           "track_temperature": 53.8,
@@ -14043,8 +14043,8 @@
         ]
       },
       "race": {
-        "date": "2026-09-13T10:00:00",
-        "endDate": "2026-09-13T12:00:00",
+        "date": "2026-09-13T13:00:00Z",
+        "endDate": "2026-09-13T15:00:00Z",
         "weather": {
           "air_temperature": 30.6,
           "track_temperature": 53.3,
@@ -14307,15 +14307,15 @@
     }
   },
   "azerbaijan-gp": {
-    "round": 17,
+    "round": 15,
     "name": "Azerbaijan Grand Prix",
     "circuitId": "baku-city-circuit",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-09-24T06:30:00",
-        "endDate": "2026-09-24T07:30:00",
+        "date": "2026-09-24T08:30:00Z",
+        "endDate": "2026-09-24T09:30:00Z",
         "weather": {
           "air_temperature": 29.1,
           "track_temperature": 50.4,
@@ -14504,8 +14504,8 @@
         ]
       },
       "fp2": {
-        "date": "2026-09-24T10:00:00",
-        "endDate": "2026-09-24T11:00:00",
+        "date": "2026-09-24T12:00:00Z",
+        "endDate": "2026-09-24T13:00:00Z",
         "weather": {
           "air_temperature": 29.3,
           "track_temperature": 44.9,
@@ -14694,8 +14694,8 @@
         ]
       },
       "fp3": {
-        "date": "2026-09-25T05:30:00",
-        "endDate": "2026-09-25T06:30:00",
+        "date": "2026-09-25T08:30:00Z",
+        "endDate": "2026-09-25T09:30:00Z",
         "weather": {
           "air_temperature": 25.4,
           "track_temperature": 43.5,
@@ -14884,8 +14884,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-09-25T09:00:00",
-        "endDate": "2026-09-25T10:00:00",
+        "date": "2026-09-25T12:00:00Z",
+        "endDate": "2026-09-25T13:00:00Z",
         "weather": {
           "air_temperature": 24.4,
           "track_temperature": 38.1,
@@ -15052,8 +15052,8 @@
         ]
       },
       "race": {
-        "date": "2026-09-26T08:00:00",
-        "endDate": "2026-09-26T10:00:00",
+        "date": "2026-09-26T11:00:00Z",
+        "endDate": "2026-09-26T13:00:00Z",
         "weather": {
           "air_temperature": 26.3,
           "track_temperature": 43.4,
@@ -15311,15 +15311,15 @@
     }
   },
   "bahrain-gp-in-malaysia": {
-    "round": 18,
+    "round": 16,
     "name": "Bahrain Grand Prix in Malaysia",
     "circuitId": "sepang-international-circuit",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-10-02T00:00:00",
-        "endDate": "2026-10-02T01:00:00",
+        "date": "2026-10-02T04:30:00Z",
+        "endDate": "2026-10-02T05:30:00Z",
         "weather": {
           "air_temperature": 32.6,
           "track_temperature": 54.1,
@@ -15508,8 +15508,8 @@
         ]
       },
       "fp2": {
-        "date": "2026-10-02T04:00:00",
-        "endDate": "2026-10-02T05:00:00",
+        "date": "2026-10-02T08:00:00Z",
+        "endDate": "2026-10-02T09:00:00Z",
         "weather": {
           "air_temperature": 33.3,
           "track_temperature": 54.8,
@@ -15698,8 +15698,8 @@
         ]
       },
       "fp3": {
-        "date": "2026-10-03T03:00:00",
-        "endDate": "2026-10-03T04:00:00",
+        "date": "2026-10-03T04:30:00Z",
+        "endDate": "2026-10-03T05:30:00Z",
         "weather": {
           "air_temperature": 32.6,
           "track_temperature": 54.8,
@@ -15888,8 +15888,8 @@
         ]
       },
       "qualifying": {
-        "date": "2026-10-03T06:00:00",
-        "endDate": "2026-10-03T07:00:00",
+        "date": "2026-10-03T08:00:00Z",
+        "endDate": "2026-10-03T09:00:00Z",
         "weather": {
           "air_temperature": 32.8,
           "track_temperature": 55.1,
@@ -16056,8 +16056,8 @@
         ]
       },
       "race": {
-        "date": "2026-10-04T04:00:00",
-        "endDate": "2026-10-04T06:00:00",
+        "date": "2026-10-04T07:00:00Z",
+        "endDate": "2026-10-04T09:00:00Z",
         "weather": {
           "air_temperature": 26.8,
           "track_temperature": 34.4,
@@ -16320,273 +16320,5919 @@
     }
   },
   "singapore-gp": {
-    "round": 19,
+    "round": 17,
     "name": "Singapore Grand Prix",
     "circuitId": "marina-bay-street-circuit",
     "sprint": true,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-10-09T06:30:00",
-        "endDate": "2026-10-09T07:30:00",
-        "weather": {},
-        "results": []
+        "date": "2026-10-09T08:30:00Z",
+        "endDate": "2026-10-09T09:30:00Z",
+        "weather": {
+          "air_temperature": 32.2,
+          "track_temperature": 49.3,
+          "humidity": 64,
+          "wind_speed": 1.9,
+          "wind_direction": 170,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:32.274",
+            "laps": "28",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 2,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:32.472",
+            "laps": "26",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 3,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:32.547",
+            "laps": "24",
+            "team": "McLaren"
+          },
+          {
+            "pos": 4,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:32.773",
+            "laps": "26",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 5,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:32.838",
+            "laps": "27",
+            "team": "McLaren"
+          },
+          {
+            "pos": 6,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:33.006",
+            "laps": "22",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 7,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:33.525",
+            "laps": "28",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 8,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:33.723",
+            "laps": "27",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 9,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:34.038",
+            "laps": "26",
+            "team": "Alpine"
+          },
+          {
+            "pos": 10,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:34.155",
+            "laps": "25",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 11,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:34.331",
+            "laps": "29",
+            "team": "Haas"
+          },
+          {
+            "pos": 12,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:34.476",
+            "laps": "27",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 13,
+            "driver": "esteban-ocon",
+            "number": 31,
+            "lapTime": "1:34.481",
+            "laps": "25",
+            "team": "Haas"
+          },
+          {
+            "pos": 14,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:34.495",
+            "laps": "27",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 15,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:34.651",
+            "laps": "31",
+            "team": "Williams"
+          },
+          {
+            "pos": 16,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:34.736",
+            "laps": "25",
+            "team": "Audi"
+          },
+          {
+            "pos": 17,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:34.805",
+            "laps": "30",
+            "team": "Williams"
+          },
+          {
+            "pos": 18,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:34.884",
+            "laps": "16",
+            "team": "Audi"
+          },
+          {
+            "pos": 19,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:34.983",
+            "laps": "27",
+            "team": "Alpine"
+          },
+          {
+            "pos": 20,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:35.268",
+            "laps": "26",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 21,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:35.299",
+            "laps": "21",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:35.620",
+            "laps": "25",
+            "team": "Cadillac"
+          }
+        ]
       },
       "sprintQualy": {
-        "date": "2026-10-09T10:00:00",
-        "endDate": "2026-10-09T11:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-10-09T12:30:00Z",
+        "endDate": "2026-10-09T13:14:00Z",
+        "weather": {
+          "air_temperature": 30.4,
+          "track_temperature": 42.6,
+          "humidity": 77,
+          "wind_speed": 1.4,
+          "wind_direction": 202,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:31.156",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 2,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:31.276",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 3,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:31.399",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 4,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:31.454",
+            "team": "McLaren"
+          },
+          {
+            "pos": 5,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:31.587",
+            "team": "McLaren"
+          },
+          {
+            "pos": 6,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:31.702",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 7,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:31.849",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 8,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:32.341",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 9,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:32.947",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 10,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:33.155",
+            "team": "Alpine"
+          },
+          {
+            "pos": 11,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:33.249",
+            "team": "Alpine"
+          },
+          {
+            "pos": 12,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:33.420",
+            "team": "Audi"
+          },
+          {
+            "pos": 13,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:33.423",
+            "team": "Haas"
+          },
+          {
+            "pos": 14,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:33.466",
+            "team": "Audi"
+          },
+          {
+            "pos": 15,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:33.734",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 16,
+            "driver": "esteban-ocon",
+            "number": 31,
+            "lapTime": "1:34.368",
+            "team": "Haas"
+          },
+          {
+            "pos": 17,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:35.136",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 18,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:35.662",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 19,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:36.130",
+            "team": "Williams"
+          },
+          {
+            "pos": 20,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:36.760",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 21,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:36.868",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:37.376",
+            "team": "Williams"
+          }
+        ]
       },
       "sprintRace": {
-        "date": "2026-10-10T06:30:00",
-        "endDate": "2026-10-10T07:30:00",
-        "weather": {},
-        "results": []
+        "date": "2026-10-10T09:00:00Z",
+        "endDate": "2026-10-10T09:30:00Z",
+        "weather": {
+          "air_temperature": 29.9,
+          "track_temperature": 43.4,
+          "humidity": 78,
+          "wind_speed": 2.1,
+          "wind_direction": 155,
+          "rainfall": 1
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "max-verstappen",
+            "number": 3,
+            "laps": "20",
+            "time": "39:48.162",
+            "pts": 8,
+            "team": "Red Bull",
+            "bestLap": "1:46.017",
+            "grid": 1
+          },
+          {
+            "pos": 2,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "laps": "20",
+            "time": "+2.591s",
+            "pts": 7,
+            "team": "Ferrari",
+            "bestLap": "1:45.457",
+            "fastestLap": true,
+            "grid": 6
+          },
+          {
+            "pos": 3,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "laps": "20",
+            "time": "+16.871s",
+            "pts": 6,
+            "team": "Ferrari",
+            "bestLap": "1:46.738",
+            "grid": 3
+          },
+          {
+            "pos": 4,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "laps": "20",
+            "time": "+17.238s",
+            "pts": 5,
+            "team": "Mercedes-AMG",
+            "bestLap": "1:46.862",
+            "grid": 7
+          },
+          {
+            "pos": 5,
+            "driver": "liam-lawson",
+            "number": 30,
+            "laps": "20",
+            "time": "+20.632s",
+            "pts": 4,
+            "team": "Racing Bulls",
+            "bestLap": "1:46.272",
+            "grid": 8
+          },
+          {
+            "pos": 6,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "laps": "20",
+            "time": "+24.321s",
+            "pts": 3,
+            "team": "Haas",
+            "bestLap": "1:46.627",
+            "grid": 13
+          },
+          {
+            "pos": 7,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "laps": "20",
+            "time": "+27.525s",
+            "pts": 2,
+            "team": "Audi",
+            "bestLap": "1:47.310",
+            "grid": 12
+          },
+          {
+            "pos": 8,
+            "driver": "lando-norris",
+            "number": 1,
+            "laps": "20",
+            "time": "+28.272s",
+            "pts": 1,
+            "team": "McLaren",
+            "bestLap": "1:46.892",
+            "grid": 5
+          },
+          {
+            "pos": 9,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "laps": "20",
+            "time": "+36.220s",
+            "pts": 0,
+            "team": "Alpine",
+            "bestLap": "1:47.776",
+            "grid": 10
+          },
+          {
+            "pos": 10,
+            "driver": "esteban-ocon",
+            "number": 31,
+            "laps": "20",
+            "time": "+37.640s",
+            "pts": 0,
+            "team": "Haas",
+            "bestLap": "1:48.012",
+            "grid": 16
+          },
+          {
+            "pos": 11,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "laps": "20",
+            "time": "+50.464s",
+            "pts": 0,
+            "team": "Aston Martin",
+            "bestLap": "1:48.596",
+            "grid": 15
+          },
+          {
+            "pos": 12,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "laps": "20",
+            "time": "+52.467s",
+            "pts": 0,
+            "team": "Williams",
+            "bestLap": "1:48.643",
+            "grid": 22
+          },
+          {
+            "pos": 13,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "laps": "20",
+            "time": "+55.792s",
+            "pts": 0,
+            "team": "Racing Bulls",
+            "bestLap": "1:48.684",
+            "grid": 17
+          },
+          {
+            "pos": 14,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "laps": "19",
+            "time": "DNF",
+            "pts": 0,
+            "team": "McLaren",
+            "bestLap": "1:47.088",
+            "grid": 4
+          },
+          {
+            "pos": 15,
+            "driver": "alexander-albon",
+            "number": 23,
+            "laps": "14",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Williams",
+            "bestLap": "1:50.860",
+            "grid": 19
+          },
+          {
+            "pos": 16,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "laps": "6",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Audi",
+            "bestLap": "2:03.871",
+            "grid": 14
+          },
+          {
+            "pos": 17,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "laps": "6",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Cadillac",
+            "bestLap": "2:07.821",
+            "grid": 21
+          },
+          {
+            "pos": 18,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "laps": "2",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Red Bull",
+            "bestLap": "2:00.379",
+            "grid": 9
+          },
+          {
+            "pos": 19,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "laps": "2",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Alpine",
+            "bestLap": "2:01.544",
+            "grid": 11
+          },
+          {
+            "pos": 20,
+            "driver": "george-russell",
+            "number": 63,
+            "laps": "1",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Mercedes-AMG",
+            "bestLap": "2:41.034",
+            "grid": 2
+          },
+          {
+            "pos": 21,
+            "driver": "sergio-perez",
+            "number": 11,
+            "laps": "1",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Cadillac",
+            "grid": 20
+          },
+          {
+            "pos": 22,
+            "driver": "lance-stroll",
+            "number": 18,
+            "laps": "0",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Aston Martin",
+            "grid": 18
+          }
+        ]
       },
       "qualifying": {
-        "date": "2026-10-10T10:00:00",
-        "endDate": "2026-10-10T11:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-10-10T13:00:00Z",
+        "endDate": "2026-10-10T14:00:00Z",
+        "weather": {
+          "air_temperature": 29.8,
+          "track_temperature": 39.4,
+          "humidity": 75,
+          "wind_speed": 1.6,
+          "wind_direction": 156,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:31.373",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 2,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:31.427",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 3,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:31.496",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 4,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:31.562",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 5,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:31.712",
+            "team": "McLaren"
+          },
+          {
+            "pos": 6,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:31.747",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 7,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:31.860",
+            "team": "McLaren"
+          },
+          {
+            "pos": 8,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:32.225",
+            "team": "Alpine"
+          },
+          {
+            "pos": 9,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:32.369",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 10,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:32.781",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 11,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:32.784",
+            "team": "Audi"
+          },
+          {
+            "pos": 12,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:32.908",
+            "team": "Haas"
+          },
+          {
+            "pos": 13,
+            "driver": "esteban-ocon",
+            "number": 31,
+            "lapTime": "1:33.323",
+            "team": "Haas"
+          },
+          {
+            "pos": 14,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:33.526",
+            "team": "Williams"
+          },
+          {
+            "pos": 15,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:33.658",
+            "team": "Audi"
+          },
+          {
+            "pos": 16,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:33.787",
+            "team": "Alpine"
+          },
+          {
+            "pos": 17,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:34.223",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 18,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:34.289",
+            "team": "Williams"
+          },
+          {
+            "pos": 19,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:34.946",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 20,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:35.123",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 21,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:35.984",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "No time",
+            "team": "Red Bull"
+          }
+        ]
       },
       "race": {
-        "date": "2026-10-11T09:00:00",
-        "endDate": "2026-10-11T11:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-10-11T12:00:00Z",
+        "endDate": "2026-10-11T14:00:00Z",
+        "weather": {
+          "air_temperature": 30.3,
+          "track_temperature": 42.5,
+          "humidity": 72,
+          "wind_speed": 1.2,
+          "wind_direction": 167,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "max-verstappen",
+            "number": 3,
+            "laps": "62",
+            "time": "1:42:00.785",
+            "pts": 25,
+            "team": "Red Bull",
+            "bestLap": "1:36.201",
+            "grid": 1
+          },
+          {
+            "pos": 2,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "laps": "62",
+            "time": "+7.335s",
+            "pts": 18,
+            "team": "Ferrari",
+            "bestLap": "1:35.202",
+            "fastestLap": true,
+            "grid": 2
+          },
+          {
+            "pos": 3,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "laps": "62",
+            "time": "+24.573s",
+            "pts": 15,
+            "team": "Mercedes-AMG",
+            "bestLap": "1:35.589",
+            "grid": 4
+          },
+          {
+            "pos": 4,
+            "driver": "lando-norris",
+            "number": 1,
+            "laps": "62",
+            "time": "+40.506s",
+            "pts": 12,
+            "team": "McLaren",
+            "bestLap": "1:36.282",
+            "grid": 5
+          },
+          {
+            "pos": 5,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "laps": "62",
+            "time": "+49.644s",
+            "pts": 10,
+            "team": "McLaren",
+            "bestLap": "1:35.665",
+            "grid": 6
+          },
+          {
+            "pos": 6,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "laps": "62",
+            "time": "+53.188s",
+            "pts": 8,
+            "team": "Ferrari",
+            "bestLap": "1:36.922",
+            "grid": 3
+          },
+          {
+            "pos": 7,
+            "driver": "liam-lawson",
+            "number": 30,
+            "laps": "62",
+            "time": "+81.666s",
+            "pts": 6,
+            "team": "Racing Bulls",
+            "bestLap": "1:37.193",
+            "grid": 8
+          },
+          {
+            "pos": 8,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "laps": "62",
+            "time": "+83.386s",
+            "pts": 4,
+            "team": "Audi",
+            "bestLap": "1:37.055",
+            "grid": 10
+          },
+          {
+            "pos": 9,
+            "driver": "george-russell",
+            "number": 63,
+            "laps": "62",
+            "time": "+84.677s",
+            "pts": 2,
+            "team": "Mercedes-AMG",
+            "bestLap": "1:36.722",
+            "grid": 19
+          },
+          {
+            "pos": 10,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "laps": "62",
+            "time": "+90.862s",
+            "pts": 1,
+            "team": "Red Bull",
+            "bestLap": "1:35.917",
+            "grid": 22
+          },
+          {
+            "pos": 11,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "laps": "61",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Alpine",
+            "bestLap": "1:37.390",
+            "grid": 7
+          },
+          {
+            "pos": 12,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "laps": "61",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Haas",
+            "bestLap": "1:37.556",
+            "grid": 11
+          },
+          {
+            "pos": 13,
+            "driver": "esteban-ocon",
+            "number": 31,
+            "laps": "61",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Haas",
+            "bestLap": "1:38.129",
+            "grid": 12
+          },
+          {
+            "pos": 14,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "laps": "61",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Williams",
+            "bestLap": "1:38.326",
+            "grid": 13
+          },
+          {
+            "pos": 15,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "laps": "61",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Racing Bulls",
+            "bestLap": "1:38.154",
+            "grid": 9
+          },
+          {
+            "pos": 16,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "laps": "61",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Aston Martin",
+            "bestLap": "1:38.032",
+            "grid": 20
+          },
+          {
+            "pos": 17,
+            "driver": "sergio-perez",
+            "number": 11,
+            "laps": "60",
+            "time": "+2 Laps",
+            "pts": 0,
+            "team": "Cadillac",
+            "bestLap": "1:38.574",
+            "grid": 17
+          },
+          {
+            "pos": 18,
+            "driver": "alexander-albon",
+            "number": 23,
+            "laps": "59",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Williams",
+            "bestLap": "1:37.436",
+            "grid": 16
+          },
+          {
+            "pos": 19,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "laps": "59",
+            "time": "+3 Laps",
+            "pts": 0,
+            "team": "Cadillac",
+            "bestLap": "1:40.171",
+            "grid": 18
+          },
+          {
+            "pos": 20,
+            "driver": "lance-stroll",
+            "number": 18,
+            "laps": "36",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Aston Martin",
+            "bestLap": "1:39.137",
+            "grid": 21
+          },
+          {
+            "pos": 21,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "laps": "29",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Alpine",
+            "bestLap": "1:39.265",
+            "grid": 15
+          },
+          {
+            "pos": 22,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "laps": "7",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Audi",
+            "bestLap": "1:40.486",
+            "grid": 14
+          }
+        ]
       }
     }
   },
   "united-states-gp": {
-    "round": 20,
+    "round": 18,
     "name": "US Grand Prix",
     "circuitId": "cota",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-10-23T14:30:00",
-        "endDate": "2026-10-23T15:30:00",
-        "weather": {},
-        "results": []
+        "date": "2026-10-23T17:30:00Z",
+        "endDate": "2026-10-23T18:30:00Z",
+        "weather": {
+          "air_temperature": 28,
+          "track_temperature": 41.1,
+          "humidity": 31,
+          "wind_speed": 2.1,
+          "wind_direction": 125,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:36.052",
+            "laps": "26",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 2,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:36.136",
+            "laps": "25",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 3,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:36.297",
+            "laps": "22",
+            "team": "McLaren"
+          },
+          {
+            "pos": 4,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:36.378",
+            "laps": "26",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 5,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:36.533",
+            "laps": "25",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 6,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:36.555",
+            "laps": "23",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 7,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:36.786",
+            "laps": "23",
+            "team": "McLaren"
+          },
+          {
+            "pos": 8,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:36.995",
+            "laps": "23",
+            "team": "Audi"
+          },
+          {
+            "pos": 9,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:37.063",
+            "laps": "26",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 10,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:37.309",
+            "laps": "22",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 11,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:37.665",
+            "laps": "23",
+            "team": "Haas"
+          },
+          {
+            "pos": 12,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:37.688",
+            "laps": "22",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 13,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:37.783",
+            "laps": "25",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 14,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:37.790",
+            "laps": "23",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 15,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:37.801",
+            "laps": "23",
+            "team": "Alpine"
+          },
+          {
+            "pos": 16,
+            "driver": "esteban-ocon",
+            "number": 31,
+            "lapTime": "1:37.896",
+            "laps": "26",
+            "team": "Haas"
+          },
+          {
+            "pos": 17,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:38.121",
+            "laps": "23",
+            "team": "Alpine"
+          },
+          {
+            "pos": 18,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:38.122",
+            "laps": "21",
+            "team": "Audi"
+          },
+          {
+            "pos": 19,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:38.846",
+            "laps": "19",
+            "team": "Williams"
+          },
+          {
+            "pos": 20,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:39.053",
+            "laps": "21",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 21,
+            "driver": "colton-herta",
+            "number": 25,
+            "lapTime": "1:39.979",
+            "laps": "21",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "2:16.468",
+            "laps": "19",
+            "team": "Williams"
+          }
+        ]
       },
       "fp2": {
-        "date": "2026-10-23T18:30:00",
-        "endDate": "2026-10-23T19:15:00",
-        "weather": {},
-        "results": []
+        "date": "2026-10-23T21:00:00Z",
+        "endDate": "2026-10-23T22:00:00Z",
+        "weather": {
+          "air_temperature": 29.6,
+          "track_temperature": 40.5,
+          "humidity": 25,
+          "wind_speed": 2.6,
+          "wind_direction": 141,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:35.291",
+            "laps": "30",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 2,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:35.333",
+            "laps": "25",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 3,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:35.480",
+            "laps": "24",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 4,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:35.906",
+            "laps": "26",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 5,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:36.035",
+            "laps": "27",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 6,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:36.331",
+            "laps": "27",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 7,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:36.373",
+            "laps": "27",
+            "team": "McLaren"
+          },
+          {
+            "pos": 8,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:36.387",
+            "laps": "27",
+            "team": "McLaren"
+          },
+          {
+            "pos": 9,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:36.411",
+            "laps": "24",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 10,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:36.536",
+            "laps": "28",
+            "team": "Haas"
+          },
+          {
+            "pos": 11,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:36.832",
+            "laps": "27",
+            "team": "Audi"
+          },
+          {
+            "pos": 12,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:36.840",
+            "laps": "27",
+            "team": "Alpine"
+          },
+          {
+            "pos": 13,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:36.959",
+            "laps": "29",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 14,
+            "driver": "esteban-ocon",
+            "number": 31,
+            "lapTime": "1:37.111",
+            "laps": "26",
+            "team": "Haas"
+          },
+          {
+            "pos": 15,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:37.201",
+            "laps": "32",
+            "team": "Alpine"
+          },
+          {
+            "pos": 16,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:37.235",
+            "laps": "26",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 17,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:37.269",
+            "laps": "28",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 18,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:37.430",
+            "laps": "26",
+            "team": "Audi"
+          },
+          {
+            "pos": 19,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:38.422",
+            "laps": "24",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 20,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:38.446",
+            "laps": "28",
+            "team": "Williams"
+          },
+          {
+            "pos": 21,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:39.036",
+            "laps": "24",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:43.426",
+            "laps": "27",
+            "team": "Williams"
+          }
+        ]
       },
       "fp3": {
-        "date": "2026-10-24T15:00:00",
-        "endDate": "2026-10-24T16:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-10-24T17:30:00Z",
+        "endDate": "2026-10-24T18:30:00Z",
+        "weather": {
+          "air_temperature": 27.5,
+          "track_temperature": 39.2,
+          "humidity": 49,
+          "wind_speed": 2.4,
+          "wind_direction": 128,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:34.893",
+            "laps": "21",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 2,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:35.061",
+            "laps": "16",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 3,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:35.127",
+            "laps": "20",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 4,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:35.196",
+            "laps": "16",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 5,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:35.381",
+            "laps": "18",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 6,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:35.531",
+            "laps": "16",
+            "team": "McLaren"
+          },
+          {
+            "pos": 7,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:35.591",
+            "laps": "19",
+            "team": "Audi"
+          },
+          {
+            "pos": 8,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:35.706",
+            "laps": "17",
+            "team": "McLaren"
+          },
+          {
+            "pos": 9,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:35.904",
+            "laps": "24",
+            "team": "Alpine"
+          },
+          {
+            "pos": 10,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:35.930",
+            "laps": "20",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 11,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:35.931",
+            "laps": "17",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 12,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:36.081",
+            "laps": "18",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 13,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:36.176",
+            "laps": "23",
+            "team": "Audi"
+          },
+          {
+            "pos": 14,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:36.235",
+            "laps": "17",
+            "team": "Haas"
+          },
+          {
+            "pos": 15,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:36.251",
+            "laps": "22",
+            "team": "Alpine"
+          },
+          {
+            "pos": 16,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:36.455",
+            "laps": "19",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 17,
+            "driver": "esteban-ocon",
+            "number": 31,
+            "lapTime": "1:36.742",
+            "laps": "18",
+            "team": "Haas"
+          },
+          {
+            "pos": 18,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:37.131",
+            "laps": "12",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 19,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:37.668",
+            "laps": "22",
+            "team": "Williams"
+          },
+          {
+            "pos": 20,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:37.711",
+            "laps": "21",
+            "team": "Williams"
+          },
+          {
+            "pos": 21,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:37.884",
+            "laps": "25",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:38.765",
+            "laps": "22",
+            "team": "Cadillac"
+          }
+        ]
       },
       "qualifying": {
-        "date": "2026-10-24T19:00:00",
-        "endDate": "2026-10-24T20:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-10-24T21:00:00Z",
+        "endDate": "2026-10-24T22:00:00Z",
+        "weather": {
+          "air_temperature": 29.7,
+          "track_temperature": 38.4,
+          "humidity": 39,
+          "wind_speed": 3.2,
+          "wind_direction": 137,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:34.035",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 2,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:34.214",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 3,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:34.250",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 4,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:34.267",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 5,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:34.311",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 6,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:34.476",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 7,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:34.803",
+            "team": "McLaren"
+          },
+          {
+            "pos": 8,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:35.049",
+            "team": "McLaren"
+          },
+          {
+            "pos": 9,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:36.049",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 10,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:35.058",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 11,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:35.080",
+            "team": "Alpine"
+          },
+          {
+            "pos": 12,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:35.158",
+            "team": "Audi"
+          },
+          {
+            "pos": 13,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:35.691",
+            "team": "Audi"
+          },
+          {
+            "pos": 14,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:35.722",
+            "team": "Alpine"
+          },
+          {
+            "pos": 15,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:35.818",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 16,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:36.031",
+            "team": "Haas"
+          },
+          {
+            "pos": 17,
+            "driver": "esteban-ocon",
+            "number": 31,
+            "lapTime": "1:36.531",
+            "team": "Haas"
+          },
+          {
+            "pos": 18,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:36.677",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 19,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:36.770",
+            "team": "Williams"
+          },
+          {
+            "pos": 20,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:36.967",
+            "team": "Williams"
+          },
+          {
+            "pos": 21,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:37.433",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:37.523",
+            "team": "Cadillac"
+          }
+        ]
       },
       "race": {
-        "date": "2026-10-25T16:00:00",
-        "endDate": "2026-10-25T18:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-10-25T20:00:00Z",
+        "endDate": "2026-10-25T22:00:00Z",
+        "weather": {
+          "air_temperature": 27,
+          "track_temperature": 36.3,
+          "humidity": 42,
+          "wind_speed": 2.1,
+          "wind_direction": 138,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "laps": "56",
+            "time": "1:35:16.650",
+            "pts": 25,
+            "team": "Mercedes-AMG",
+            "bestLap": "1:39.086",
+            "grid": 1
+          },
+          {
+            "pos": 2,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "laps": "56",
+            "time": "+13.078s",
+            "pts": 18,
+            "team": "Ferrari",
+            "bestLap": "1:37.976",
+            "fastestLap": true,
+            "grid": 4
+          },
+          {
+            "pos": 3,
+            "driver": "max-verstappen",
+            "number": 3,
+            "laps": "56",
+            "time": "+17.485s",
+            "pts": 15,
+            "team": "Red Bull",
+            "bestLap": "1:39.231",
+            "grid": 2
+          },
+          {
+            "pos": 4,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "laps": "56",
+            "time": "+18.515s",
+            "pts": 12,
+            "team": "Ferrari",
+            "bestLap": "1:38.457",
+            "grid": 5
+          },
+          {
+            "pos": 5,
+            "driver": "lando-norris",
+            "number": 1,
+            "laps": "56",
+            "time": "+30.521s",
+            "pts": 10,
+            "team": "McLaren",
+            "bestLap": "1:39.811",
+            "grid": 8
+          },
+          {
+            "pos": 6,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "laps": "56",
+            "time": "+34.373s",
+            "pts": 8,
+            "team": "Red Bull",
+            "bestLap": "1:39.399",
+            "grid": 3
+          },
+          {
+            "pos": 7,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "laps": "56",
+            "time": "+52.674s",
+            "pts": 6,
+            "team": "McLaren",
+            "bestLap": "1:40.328",
+            "grid": 7
+          },
+          {
+            "pos": 8,
+            "driver": "george-russell",
+            "number": 63,
+            "laps": "56",
+            "time": "+54.303s",
+            "pts": 4,
+            "team": "Mercedes-AMG",
+            "bestLap": "1:39.928",
+            "grid": 6
+          },
+          {
+            "pos": 9,
+            "driver": "liam-lawson",
+            "number": 30,
+            "laps": "56",
+            "time": "+79.183s",
+            "pts": 2,
+            "team": "Racing Bulls",
+            "bestLap": "1:39.652",
+            "grid": 9
+          },
+          {
+            "pos": 10,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "laps": "56",
+            "time": "+87.516s",
+            "pts": 1,
+            "team": "Alpine",
+            "bestLap": "1:40.193",
+            "grid": 10
+          },
+          {
+            "pos": 11,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "laps": "56",
+            "time": "+94.945s",
+            "pts": 0,
+            "team": "Audi",
+            "bestLap": "1:40.323",
+            "grid": 11
+          },
+          {
+            "pos": 12,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "laps": "55",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Racing Bulls",
+            "bestLap": "1:39.422",
+            "grid": 14
+          },
+          {
+            "pos": 13,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "laps": "55",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Audi",
+            "bestLap": "1:38.393",
+            "grid": 22
+          },
+          {
+            "pos": 14,
+            "driver": "esteban-ocon",
+            "number": 31,
+            "laps": "55",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Haas",
+            "bestLap": "1:41.418",
+            "grid": 15
+          },
+          {
+            "pos": 15,
+            "driver": "lance-stroll",
+            "number": 18,
+            "laps": "55",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Aston Martin",
+            "bestLap": "1:40.189",
+            "grid": 16
+          },
+          {
+            "pos": 16,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "laps": "55",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Aston Martin",
+            "bestLap": "1:39.841",
+            "grid": 12
+          },
+          {
+            "pos": 17,
+            "driver": "alexander-albon",
+            "number": 23,
+            "laps": "55",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Williams",
+            "bestLap": "1:41.132",
+            "grid": 18
+          },
+          {
+            "pos": 18,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "laps": "55",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Williams",
+            "bestLap": "1:40.353",
+            "grid": 17
+          },
+          {
+            "pos": 19,
+            "driver": "sergio-perez",
+            "number": 11,
+            "laps": "55",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Cadillac",
+            "bestLap": "1:41.680",
+            "grid": 19
+          },
+          {
+            "pos": 20,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "laps": "48",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Cadillac",
+            "bestLap": "1:42.012",
+            "grid": 20
+          },
+          {
+            "pos": 21,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "laps": "35",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Alpine",
+            "bestLap": "1:41.087",
+            "grid": 21
+          },
+          {
+            "pos": 22,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "laps": "24",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Haas",
+            "bestLap": "1:42.107",
+            "grid": 13
+          }
+        ]
       }
     }
   },
   "mexican-gp": {
-    "round": 21,
+    "round": 19,
     "name": "Mexican Grand Prix",
     "circuitId": "hermanos-rodriguez",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-10-30T15:30:00",
-        "endDate": "2026-10-30T16:30:00",
-        "weather": {},
-        "results": []
+        "date": "2026-10-30T18:30:00Z",
+        "endDate": "2026-10-30T19:30:00Z",
+        "weather": {
+          "air_temperature": 22.8,
+          "track_temperature": 43,
+          "humidity": 50,
+          "wind_speed": 1.3,
+          "wind_direction": 252,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:18.128",
+            "laps": "29",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 2,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:18.787",
+            "laps": "30",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 3,
+            "driver": "frederik-vesti",
+            "number": 72,
+            "lapTime": "1:18.861",
+            "laps": "24",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 4,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:18.866",
+            "laps": "25",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 5,
+            "driver": "ayumu-iwasa",
+            "number": 36,
+            "lapTime": "1:19.113",
+            "laps": "23",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 6,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:19.210",
+            "laps": "33",
+            "team": "Alpine"
+          },
+          {
+            "pos": 7,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:19.357",
+            "laps": "29",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 8,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:19.376",
+            "laps": "30",
+            "team": "McLaren"
+          },
+          {
+            "pos": 9,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:19.412",
+            "laps": "28",
+            "team": "Haas"
+          },
+          {
+            "pos": 10,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:19.478",
+            "laps": "30",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 11,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:19.545",
+            "laps": "21",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 12,
+            "driver": "nikola-tsolov",
+            "number": 91,
+            "lapTime": "1:19.604",
+            "laps": "29",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 13,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:19.608",
+            "laps": "27",
+            "team": "Audi"
+          },
+          {
+            "pos": 14,
+            "driver": "gabriele-mini",
+            "number": 62,
+            "lapTime": "1:19.946",
+            "laps": "22",
+            "team": "Alpine"
+          },
+          {
+            "pos": 15,
+            "driver": "ryo-hirakawa",
+            "number": 50,
+            "lapTime": "1:19.982",
+            "laps": "30",
+            "team": "Haas"
+          },
+          {
+            "pos": 16,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:20.006",
+            "laps": "31",
+            "team": "Williams"
+          },
+          {
+            "pos": 17,
+            "driver": "leonardo-fornaroli",
+            "number": 67,
+            "lapTime": "1:20.235",
+            "laps": "25",
+            "team": "McLaren"
+          },
+          {
+            "pos": 18,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:20.395",
+            "laps": "31",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 19,
+            "driver": "jak-crawford",
+            "number": 34,
+            "lapTime": "1:20.803",
+            "laps": "15",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 20,
+            "driver": "luke-browning",
+            "number": 46,
+            "lapTime": "1:20.869",
+            "laps": "33",
+            "team": "Williams"
+          },
+          {
+            "pos": 21,
+            "driver": "freddie-slater",
+            "number": 98,
+            "lapTime": "1:20.945",
+            "laps": "14",
+            "team": "Audi"
+          },
+          {
+            "pos": 22,
+            "driver": "colton-herta",
+            "number": 25,
+            "lapTime": "1:21.365",
+            "laps": "30",
+            "team": "Cadillac"
+          }
+        ]
       },
       "fp2": {
-        "date": "2026-10-30T19:00:00",
-        "endDate": "2026-10-30T20:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-10-30T22:00:00Z",
+        "endDate": "2026-10-30T23:00:00Z",
+        "weather": {
+          "air_temperature": 24.8,
+          "track_temperature": 34,
+          "humidity": 36,
+          "wind_speed": 1.8,
+          "wind_direction": 245,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:17.827",
+            "laps": "35",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 2,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:17.930",
+            "laps": "33",
+            "team": "McLaren"
+          },
+          {
+            "pos": 3,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:17.933",
+            "laps": "31",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 4,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:18.044",
+            "laps": "33",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 5,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:18.138",
+            "laps": "26",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 6,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:18.237",
+            "laps": "31",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 7,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:18.389",
+            "laps": "34",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 8,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:18.407",
+            "laps": "33",
+            "team": "Alpine"
+          },
+          {
+            "pos": 9,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:18.455",
+            "laps": "32",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 10,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:18.469",
+            "laps": "31",
+            "team": "McLaren"
+          },
+          {
+            "pos": 11,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:18.512",
+            "laps": "13",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 12,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:18.596",
+            "laps": "30",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 13,
+            "driver": "esteban-ocon",
+            "number": 31,
+            "lapTime": "1:18.774",
+            "laps": "32",
+            "team": "Haas"
+          },
+          {
+            "pos": 14,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:18.849",
+            "laps": "32",
+            "team": "Haas"
+          },
+          {
+            "pos": 15,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:19.023",
+            "laps": "35",
+            "team": "Audi"
+          },
+          {
+            "pos": 16,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:19.132",
+            "laps": "34",
+            "team": "Alpine"
+          },
+          {
+            "pos": 17,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:19.248",
+            "laps": "28",
+            "team": "Williams"
+          },
+          {
+            "pos": 18,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:19.406",
+            "laps": "33",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 19,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:19.578",
+            "laps": "31",
+            "team": "Williams"
+          },
+          {
+            "pos": 20,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:19.631",
+            "laps": "24",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 21,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:20.165",
+            "laps": "33",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:20.174",
+            "laps": "12",
+            "team": "Audi"
+          }
+        ]
       },
       "fp3": {
-        "date": "2026-10-31T14:30:00",
-        "endDate": "2026-10-31T15:30:00",
-        "weather": {},
-        "results": []
+        "date": "2026-10-31T17:30:00Z",
+        "endDate": "2026-10-31T18:30:00Z",
+        "weather": {
+          "air_temperature": 23.5,
+          "track_temperature": 46.7,
+          "humidity": 38,
+          "wind_speed": 1.7,
+          "wind_direction": 190,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:17.600",
+            "laps": "26",
+            "team": "McLaren"
+          },
+          {
+            "pos": 2,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:17.601",
+            "laps": "24",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 3,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:17.717",
+            "laps": "21",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 4,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:17.795",
+            "laps": "20",
+            "team": "McLaren"
+          },
+          {
+            "pos": 5,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:17.951",
+            "laps": "21",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 6,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:18.069",
+            "laps": "18",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 7,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:18.107",
+            "laps": "27",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 8,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:18.109",
+            "laps": "19",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 9,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:18.113",
+            "laps": "28",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 10,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:18.137",
+            "laps": "29",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 11,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:18.560",
+            "laps": "32",
+            "team": "Audi"
+          },
+          {
+            "pos": 12,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:18.652",
+            "laps": "31",
+            "team": "Alpine"
+          },
+          {
+            "pos": 13,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:18.674",
+            "laps": "26",
+            "team": "Alpine"
+          },
+          {
+            "pos": 14,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:18.850",
+            "laps": "25",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 15,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:18.927",
+            "laps": "22",
+            "team": "Haas"
+          },
+          {
+            "pos": 16,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:19.214",
+            "laps": "22",
+            "team": "Williams"
+          },
+          {
+            "pos": 17,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:19.301",
+            "laps": "26",
+            "team": "Williams"
+          },
+          {
+            "pos": 18,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:19.376",
+            "laps": "21",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 19,
+            "driver": "ryo-hirakawa",
+            "number": 50,
+            "lapTime": "1:19.504",
+            "laps": "32",
+            "team": "Haas"
+          },
+          {
+            "pos": 20,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:20.342",
+            "laps": "22",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 21,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "No time",
+            "laps": "2",
+            "team": "Audi"
+          },
+          {
+            "pos": 22,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "No time",
+            "laps": "1",
+            "team": "Cadillac"
+          }
+        ]
       },
       "qualifying": {
-        "date": "2026-10-31T18:00:00",
-        "endDate": "2026-10-31T19:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-10-31T21:00:00Z",
+        "endDate": "2026-10-31T22:00:00Z",
+        "weather": {
+          "air_temperature": 26.4,
+          "track_temperature": 44.8,
+          "humidity": 30,
+          "wind_speed": 2.9,
+          "wind_direction": 246,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:16.514",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 2,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:16.523",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 3,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:16.633",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 4,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:16.692",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 5,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:16.707",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 6,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:16.824",
+            "team": "McLaren"
+          },
+          {
+            "pos": 7,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:16.900",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 8,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:17.029",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 9,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:17.117",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 10,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:17.153",
+            "team": "Alpine"
+          },
+          {
+            "pos": 11,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:17.306",
+            "team": "Audi"
+          },
+          {
+            "pos": 12,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:17.640",
+            "team": "Alpine"
+          },
+          {
+            "pos": 13,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:17.646",
+            "team": "McLaren"
+          },
+          {
+            "pos": 14,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:17.680",
+            "team": "Audi"
+          },
+          {
+            "pos": 15,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:18.083",
+            "team": "Haas"
+          },
+          {
+            "pos": 16,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:18.885",
+            "team": "Williams"
+          },
+          {
+            "pos": 17,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:18.630",
+            "team": "Williams"
+          },
+          {
+            "pos": 18,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:18.908",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 19,
+            "driver": "ryo-hirakawa",
+            "number": 50,
+            "lapTime": "1:18.958",
+            "team": "Haas"
+          },
+          {
+            "pos": 20,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:19.072",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 21,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:19.105",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:19.852",
+            "team": "Cadillac"
+          }
+        ]
       },
       "race": {
-        "date": "2026-11-01T17:00:00",
-        "endDate": "2026-11-01T19:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-01T20:00:00Z",
+        "endDate": "2026-11-01T22:00:00Z",
+        "weather": {
+          "air_temperature": 23.9,
+          "track_temperature": 41.6,
+          "humidity": 40,
+          "wind_speed": 1.8,
+          "wind_direction": 265,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "max-verstappen",
+            "number": 3,
+            "laps": "71",
+            "time": "2:20:28.772",
+            "pts": 25,
+            "team": "Red Bull",
+            "bestLap": "1:19.328",
+            "grid": 5
+          },
+          {
+            "pos": 2,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "laps": "71",
+            "time": "+0.799s",
+            "pts": 18,
+            "team": "Ferrari",
+            "bestLap": "1:19.268",
+            "fastestLap": true,
+            "grid": 1
+          },
+          {
+            "pos": 3,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "laps": "71",
+            "time": "+4.006s",
+            "pts": 15,
+            "team": "Mercedes-AMG",
+            "bestLap": "1:19.427",
+            "grid": 4
+          },
+          {
+            "pos": 4,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "laps": "71",
+            "time": "+10.707s",
+            "pts": 12,
+            "team": "Ferrari",
+            "bestLap": "1:19.851",
+            "grid": 3
+          },
+          {
+            "pos": 5,
+            "driver": "lando-norris",
+            "number": 1,
+            "laps": "71",
+            "time": "+11.778s",
+            "pts": 10,
+            "team": "McLaren",
+            "bestLap": "1:19.800",
+            "grid": 6
+          },
+          {
+            "pos": 6,
+            "driver": "george-russell",
+            "number": 63,
+            "laps": "71",
+            "time": "+12.263s",
+            "pts": 8,
+            "team": "Mercedes-AMG",
+            "bestLap": "1:20.147",
+            "grid": 2
+          },
+          {
+            "pos": 7,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "laps": "71",
+            "time": "+19.475s",
+            "pts": 6,
+            "team": "McLaren",
+            "bestLap": "1:20.690",
+            "grid": 12
+          },
+          {
+            "pos": 8,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "laps": "71",
+            "time": "+20.204s",
+            "pts": 4,
+            "team": "Alpine",
+            "bestLap": "1:20.750",
+            "grid": 11
+          },
+          {
+            "pos": 9,
+            "driver": "liam-lawson",
+            "number": 30,
+            "laps": "71",
+            "time": "+20.899s",
+            "pts": 2,
+            "team": "Racing Bulls",
+            "bestLap": "1:20.713",
+            "grid": 22
+          },
+          {
+            "pos": 10,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "laps": "71",
+            "time": "+21.483s",
+            "pts": 1,
+            "team": "Alpine",
+            "bestLap": "1:20.754",
+            "grid": 9
+          },
+          {
+            "pos": 11,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "laps": "71",
+            "time": "+22.041s",
+            "pts": 0,
+            "team": "Audi",
+            "bestLap": "1:20.872",
+            "grid": 13
+          },
+          {
+            "pos": 12,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "laps": "71",
+            "time": "+22.503s",
+            "pts": 0,
+            "team": "Red Bull",
+            "bestLap": "1:20.244",
+            "grid": 7
+          },
+          {
+            "pos": 13,
+            "driver": "ryo-hirakawa",
+            "number": 50,
+            "laps": "71",
+            "time": "+25.373s",
+            "pts": 0,
+            "team": "Haas",
+            "bestLap": "1:20.984",
+            "grid": 18
+          },
+          {
+            "pos": 14,
+            "driver": "alexander-albon",
+            "number": 23,
+            "laps": "71",
+            "time": "+27.562s",
+            "pts": 0,
+            "team": "Williams",
+            "bestLap": "1:21.114",
+            "grid": 16
+          },
+          {
+            "pos": 15,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "laps": "71",
+            "time": "+28.638s",
+            "pts": 0,
+            "team": "Williams",
+            "bestLap": "1:21.339",
+            "grid": 15
+          },
+          {
+            "pos": 16,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "laps": "71",
+            "time": "+29.977s",
+            "pts": 0,
+            "team": "Audi",
+            "bestLap": "1:20.732",
+            "grid": 10
+          },
+          {
+            "pos": 17,
+            "driver": "sergio-perez",
+            "number": 11,
+            "laps": "71",
+            "time": "+30.695s",
+            "pts": 0,
+            "team": "Cadillac",
+            "bestLap": "1:21.256",
+            "grid": 20
+          },
+          {
+            "pos": 18,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "laps": "58",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Racing Bulls",
+            "bestLap": "1:20.555",
+            "grid": 8
+          },
+          {
+            "pos": 19,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "laps": "47",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Haas",
+            "bestLap": "1:21.068",
+            "grid": 14
+          },
+          {
+            "pos": 20,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "laps": "42",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Cadillac",
+            "bestLap": "1:22.487",
+            "grid": 21
+          },
+          {
+            "pos": 21,
+            "driver": "lance-stroll",
+            "number": 18,
+            "laps": "5",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Aston Martin",
+            "bestLap": "1:22.552",
+            "grid": 19
+          },
+          {
+            "pos": 22,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "laps": "5",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Aston Martin",
+            "bestLap": "1:23.544",
+            "grid": 17
+          }
+        ]
       }
     }
   },
   "brazilian-gp": {
-    "round": 22,
+    "round": 20,
     "name": "Brazilian Grand Prix",
     "circuitId": "autodromo-jose-carlos-pace",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-11-06T11:30:00",
-        "endDate": "2026-11-06T12:30:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-06T15:30:00Z",
+        "endDate": "2026-11-06T16:30:00Z",
+        "weather": {
+          "air_temperature": 24,
+          "track_temperature": 44.4,
+          "humidity": 73,
+          "wind_speed": 1.9,
+          "wind_direction": 182,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:11.717",
+            "laps": "33",
+            "team": "McLaren"
+          },
+          {
+            "pos": 2,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:11.799",
+            "laps": "32",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 3,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:11.953",
+            "laps": "29",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 4,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:12.041",
+            "laps": "31",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 5,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:12.103",
+            "laps": "30",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 6,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:12.156",
+            "laps": "25",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 7,
+            "driver": "gabriele-mini",
+            "number": 62,
+            "lapTime": "1:12.569",
+            "laps": "28",
+            "team": "Alpine"
+          },
+          {
+            "pos": 8,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:12.614",
+            "laps": "30",
+            "team": "Audi"
+          },
+          {
+            "pos": 9,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:12.654",
+            "laps": "34",
+            "team": "Alpine"
+          },
+          {
+            "pos": 10,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:12.715",
+            "laps": "32",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 11,
+            "driver": "leonardo-fornaroli",
+            "number": 67,
+            "lapTime": "1:12.833",
+            "laps": "28",
+            "team": "McLaren"
+          },
+          {
+            "pos": 12,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:12.837",
+            "laps": "27",
+            "team": "Haas"
+          },
+          {
+            "pos": 13,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:13.017",
+            "laps": "26",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 14,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:13.038",
+            "laps": "32",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 15,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:13.371",
+            "laps": "16",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 16,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:13.511",
+            "laps": "18",
+            "team": "Williams"
+          },
+          {
+            "pos": 17,
+            "driver": "luke-browning",
+            "number": 46,
+            "lapTime": "1:13.591",
+            "laps": "12",
+            "team": "Williams"
+          },
+          {
+            "pos": 18,
+            "driver": "rafael-camara",
+            "number": 51,
+            "lapTime": "1:13.696",
+            "laps": "30",
+            "team": "Haas"
+          },
+          {
+            "pos": 19,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:13.760",
+            "laps": "28",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 20,
+            "driver": "colton-herta",
+            "number": 25,
+            "lapTime": "1:14.275",
+            "laps": "31",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 21,
+            "driver": "dino-beganovic",
+            "number": 38,
+            "lapTime": "1:14.357",
+            "laps": "11",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 22,
+            "driver": "freddie-slater",
+            "number": 98,
+            "lapTime": "1:14.966",
+            "laps": "7",
+            "team": "Audi"
+          }
+        ]
       },
       "fp2": {
-        "date": "2026-11-06T15:30:00",
-        "endDate": "2026-11-06T16:15:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-06T19:00:00Z",
+        "endDate": "2026-11-06T20:00:00Z",
+        "weather": {
+          "air_temperature": 20.1,
+          "track_temperature": 35,
+          "humidity": 88,
+          "wind_speed": 1.9,
+          "wind_direction": 191,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:10.763",
+            "laps": "37",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 2,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:11.016",
+            "laps": "31",
+            "team": "McLaren"
+          },
+          {
+            "pos": 3,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:11.022",
+            "laps": "23",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 4,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:11.036",
+            "laps": "35",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 5,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:11.084",
+            "laps": "32",
+            "team": "McLaren"
+          },
+          {
+            "pos": 6,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:11.213",
+            "laps": "35",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 7,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:11.483",
+            "laps": "33",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 8,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:11.780",
+            "laps": "33",
+            "team": "Audi"
+          },
+          {
+            "pos": 9,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:11.839",
+            "laps": "33",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 10,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:11.991",
+            "laps": "36",
+            "team": "Haas"
+          },
+          {
+            "pos": 11,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:11.996",
+            "laps": "33",
+            "team": "Alpine"
+          },
+          {
+            "pos": 12,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:12.008",
+            "laps": "36",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 13,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:12.042",
+            "laps": "36",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 14,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:12.109",
+            "laps": "37",
+            "team": "Alpine"
+          },
+          {
+            "pos": 15,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:12.538",
+            "laps": "34",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 16,
+            "driver": "rafael-camara",
+            "number": 51,
+            "lapTime": "1:12.561",
+            "laps": "30",
+            "team": "Haas"
+          },
+          {
+            "pos": 17,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:12.742",
+            "laps": "33",
+            "team": "Williams"
+          },
+          {
+            "pos": 18,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:12.942",
+            "laps": "31",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 19,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:12.953",
+            "laps": "37",
+            "team": "Williams"
+          },
+          {
+            "pos": 20,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:13.316",
+            "laps": "34",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 21,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:13.383",
+            "laps": "33",
+            "team": "Cadillac"
+          }
+        ]
       },
       "fp3": {
-        "date": "2026-11-07T11:00:00",
-        "endDate": "2026-11-07T12:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-07T14:30:00Z",
+        "endDate": "2026-11-07T15:30:00Z",
+        "weather": {
+          "air_temperature": 31.6,
+          "track_temperature": 51.1,
+          "humidity": 50,
+          "wind_speed": 1.7,
+          "wind_direction": 5,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:11.622",
+            "laps": "19",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 2,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:11.647",
+            "laps": "21",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 3,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:11.753",
+            "laps": "22",
+            "team": "McLaren"
+          },
+          {
+            "pos": 4,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:11.806",
+            "laps": "22",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 5,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:11.896",
+            "laps": "30",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 6,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:11.935",
+            "laps": "20",
+            "team": "McLaren"
+          },
+          {
+            "pos": 7,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:12.060",
+            "laps": "25",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 8,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:12.171",
+            "laps": "20",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 9,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:12.213",
+            "laps": "24",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 10,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:12.644",
+            "laps": "24",
+            "team": "Audi"
+          },
+          {
+            "pos": 11,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:12.644",
+            "laps": "26",
+            "team": "Alpine"
+          },
+          {
+            "pos": 12,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:12.833",
+            "laps": "7",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 13,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:12.865",
+            "laps": "27",
+            "team": "Audi"
+          },
+          {
+            "pos": 14,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:12.925",
+            "laps": "25",
+            "team": "Alpine"
+          },
+          {
+            "pos": 15,
+            "driver": "rafael-camara",
+            "number": 51,
+            "lapTime": "1:12.981",
+            "laps": "19",
+            "team": "Haas"
+          },
+          {
+            "pos": 16,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:13.109",
+            "laps": "20",
+            "team": "Haas"
+          },
+          {
+            "pos": 17,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:13.147",
+            "laps": "25",
+            "team": "Williams"
+          },
+          {
+            "pos": 18,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:13.171",
+            "laps": "23",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 19,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:13.303",
+            "laps": "21",
+            "team": "Williams"
+          },
+          {
+            "pos": 20,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:13.573",
+            "laps": "32",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 21,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:13.722",
+            "laps": "19",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:14.766",
+            "laps": "7",
+            "team": "Aston Martin"
+          }
+        ]
       },
       "qualifying": {
-        "date": "2026-11-07T15:00:00",
-        "endDate": "2026-11-07T16:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-07T18:00:00Z",
+        "endDate": "2026-11-07T19:00:00Z",
+        "weather": {
+          "air_temperature": 20.5,
+          "track_temperature": 30.6,
+          "humidity": 92,
+          "wind_speed": 1.4,
+          "wind_direction": 358,
+          "rainfall": 1
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:27.470",
+            "team": "McLaren"
+          },
+          {
+            "pos": 2,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:27.674",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 3,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:28.095",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 4,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:28.289",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 5,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:28.321",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 6,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:28.668",
+            "team": "Audi"
+          },
+          {
+            "pos": 7,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:28.763",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 8,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:29.831",
+            "team": "Haas"
+          },
+          {
+            "pos": 9,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:30.311",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 10,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:30.456",
+            "team": "Williams"
+          },
+          {
+            "pos": 11,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:30.001",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 12,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:30.369",
+            "team": "McLaren"
+          },
+          {
+            "pos": 13,
+            "driver": "rafael-camara",
+            "number": 51,
+            "lapTime": "1:31.515",
+            "team": "Haas"
+          },
+          {
+            "pos": 14,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:31.687",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 15,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:31.785",
+            "team": "Williams"
+          },
+          {
+            "pos": 16,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:31.238",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 17,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:33.327",
+            "team": "Alpine"
+          },
+          {
+            "pos": 18,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:33.449",
+            "team": "Alpine"
+          },
+          {
+            "pos": 19,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:33.653",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 20,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:33.774",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 21,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:34.509",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:41.564",
+            "team": "Audi"
+          }
+        ]
       },
       "race": {
-        "date": "2026-11-08T14:00:00",
-        "endDate": "2026-11-08T16:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-08T17:00:00Z",
+        "endDate": "2026-11-08T19:00:00Z",
+        "weather": {
+          "air_temperature": 16.1,
+          "track_temperature": 26.1,
+          "humidity": 87,
+          "wind_speed": 2.6,
+          "wind_direction": 177,
+          "rainfall": 1
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "lando-norris",
+            "number": 1,
+            "laps": "71",
+            "time": "1:35:23.504",
+            "pts": 25,
+            "team": "McLaren",
+            "bestLap": "1:12.983",
+            "grid": 1
+          },
+          {
+            "pos": 2,
+            "driver": "max-verstappen",
+            "number": 3,
+            "laps": "71",
+            "time": "+14.602s",
+            "pts": 18,
+            "team": "Red Bull",
+            "bestLap": "1:13.131",
+            "grid": 21
+          },
+          {
+            "pos": 3,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "laps": "71",
+            "time": "+24.485s",
+            "pts": 15,
+            "team": "Red Bull",
+            "bestLap": "1:12.877",
+            "grid": 5
+          },
+          {
+            "pos": 4,
+            "driver": "george-russell",
+            "number": 63,
+            "laps": "71",
+            "time": "+33.991s",
+            "pts": 12,
+            "team": "Mercedes-AMG",
+            "bestLap": "1:14.040",
+            "grid": 7
+          },
+          {
+            "pos": 5,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "laps": "71",
+            "time": "+41.017s",
+            "pts": 10,
+            "team": "Mercedes-AMG",
+            "bestLap": "1:12.689",
+            "fastestLap": true,
+            "grid": 2
+          },
+          {
+            "pos": 6,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "laps": "71",
+            "time": "+56.475s",
+            "pts": 8,
+            "team": "McLaren",
+            "bestLap": "1:13.018",
+            "grid": 10
+          },
+          {
+            "pos": 7,
+            "driver": "liam-lawson",
+            "number": 30,
+            "laps": "71",
+            "time": "+75.402s",
+            "pts": 6,
+            "team": "Racing Bulls",
+            "bestLap": "1:13.495",
+            "grid": 3
+          },
+          {
+            "pos": 8,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "laps": "71",
+            "time": "+78.586s",
+            "pts": 4,
+            "team": "Ferrari",
+            "bestLap": "1:14.170",
+            "grid": 14
+          },
+          {
+            "pos": 9,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "laps": "70",
+            "time": "+1 Lap",
+            "pts": 2,
+            "team": "Ferrari",
+            "bestLap": "1:13.724",
+            "grid": 20
+          },
+          {
+            "pos": 10,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "laps": "70",
+            "time": "+1 Lap",
+            "pts": 1,
+            "team": "Audi",
+            "bestLap": "1:14.000",
+            "grid": 4
+          },
+          {
+            "pos": 11,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "laps": "70",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Racing Bulls",
+            "bestLap": "1:14.004",
+            "grid": 18
+          },
+          {
+            "pos": 12,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "laps": "70",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Aston Martin",
+            "bestLap": "1:14.706",
+            "grid": 8
+          },
+          {
+            "pos": 13,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "laps": "70",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Alpine",
+            "bestLap": "1:13.710",
+            "grid": 13
+          },
+          {
+            "pos": 14,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "laps": "70",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Alpine",
+            "bestLap": "1:14.462",
+            "grid": 15
+          },
+          {
+            "pos": 15,
+            "driver": "alexander-albon",
+            "number": 23,
+            "laps": "70",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Williams",
+            "bestLap": "1:14.464",
+            "grid": 9
+          },
+          {
+            "pos": 16,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "laps": "70",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Audi",
+            "bestLap": "1:14.940",
+            "grid": 19
+          },
+          {
+            "pos": 17,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "laps": "70",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Haas",
+            "bestLap": "1:14.036",
+            "grid": 6
+          },
+          {
+            "pos": 18,
+            "driver": "sergio-perez",
+            "number": 11,
+            "laps": "69",
+            "time": "+2 Laps",
+            "pts": 0,
+            "team": "Cadillac",
+            "bestLap": "1:16.123",
+            "grid": 22
+          },
+          {
+            "pos": 19,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "laps": "69",
+            "time": "+2 Laps",
+            "pts": 0,
+            "team": "Williams",
+            "bestLap": "1:14.613",
+            "grid": 12
+          },
+          {
+            "pos": 20,
+            "driver": "rafael-camara",
+            "number": 51,
+            "laps": "69",
+            "time": "+2 Laps",
+            "pts": 0,
+            "team": "Haas",
+            "bestLap": "1:14.369",
+            "grid": 11
+          },
+          {
+            "pos": 21,
+            "driver": "lance-stroll",
+            "number": 18,
+            "laps": "30",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Aston Martin",
+            "bestLap": "1:17.430",
+            "grid": 16
+          },
+          {
+            "pos": 22,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "laps": "0",
+            "time": "DNS",
+            "pts": 0,
+            "team": "Cadillac",
+            "grid": 17
+          }
+        ]
       }
     }
   },
   "las-vegas-gp": {
-    "round": 23,
+    "round": 21,
     "name": "Las Vegas Grand Prix",
     "circuitId": "las-vegas-strip-circuit",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-11-20T00:30:00",
-        "endDate": "2026-11-20T01:30:00",
-        "weather": {},
+        "date": "2026-11-20T00:30:00Z",
+        "endDate": "2026-11-20T01:30:00Z",
+        "weather": {
+          "air_temperature": 12.2,
+          "track_temperature": 14.2,
+          "humidity": 62,
+          "wind_speed": 1.3,
+          "wind_direction": 199,
+          "rainfall": 1
+        },
         "results": []
       },
       "fp2": {
-        "date": "2026-11-20T04:00:00",
-        "endDate": "2026-11-20T05:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-20T04:00:00Z",
+        "endDate": "2026-11-20T05:00:00Z",
+        "weather": {
+          "air_temperature": 15,
+          "track_temperature": 13,
+          "humidity": 56,
+          "wind_speed": 3.9,
+          "wind_direction": 222,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:47.272",
+            "laps": "23",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 2,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:47.343",
+            "laps": "16",
+            "team": "Alpine"
+          },
+          {
+            "pos": 3,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:47.605",
+            "laps": "28",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 4,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:48.407",
+            "laps": "20",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 5,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:48.453",
+            "laps": "24",
+            "team": "McLaren"
+          },
+          {
+            "pos": 6,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:48.483",
+            "laps": "26",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 7,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:48.837",
+            "laps": "22",
+            "team": "McLaren"
+          },
+          {
+            "pos": 8,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:49.043",
+            "laps": "23",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 9,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:49.229",
+            "laps": "15",
+            "team": "Alpine"
+          },
+          {
+            "pos": 10,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:49.231",
+            "laps": "21",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 11,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:49.782",
+            "laps": "23",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 12,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:49.829",
+            "laps": "23",
+            "team": "Williams"
+          },
+          {
+            "pos": 13,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:50.141",
+            "laps": "9",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 14,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:50.431",
+            "laps": "17",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 15,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:50.699",
+            "laps": "22",
+            "team": "Haas"
+          },
+          {
+            "pos": 16,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:51.009",
+            "laps": "12",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 17,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:51.148",
+            "laps": "13",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 18,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:51.571",
+            "laps": "11",
+            "team": "Williams"
+          },
+          {
+            "pos": 19,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:51.807",
+            "laps": "16",
+            "team": "Audi"
+          },
+          {
+            "pos": 20,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:52.325",
+            "laps": "15",
+            "team": "Audi"
+          },
+          {
+            "pos": 21,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:52.794",
+            "laps": "14",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "rafael-camara",
+            "number": 51,
+            "lapTime": "1:53.589",
+            "laps": "20",
+            "team": "Haas"
+          }
+        ]
       },
       "fp3": {
-        "date": "2026-11-21T00:30:00",
-        "endDate": "2026-11-21T01:30:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-21T00:30:00Z",
+        "endDate": "2026-11-21T01:30:00Z",
+        "weather": {
+          "air_temperature": 14.1,
+          "track_temperature": 17.2,
+          "humidity": 34,
+          "wind_speed": 1.7,
+          "wind_direction": 205,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:34.041",
+            "laps": "30",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 2,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:34.952",
+            "laps": "29",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 3,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:35.015",
+            "laps": "28",
+            "team": "McLaren"
+          },
+          {
+            "pos": 4,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:35.191",
+            "laps": "31",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 5,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:35.198",
+            "laps": "29",
+            "team": "Alpine"
+          },
+          {
+            "pos": 6,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:35.350",
+            "laps": "24",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 7,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:35.402",
+            "laps": "31",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 8,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:35.434",
+            "laps": "30",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 9,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:35.443",
+            "laps": "30",
+            "team": "Alpine"
+          },
+          {
+            "pos": 10,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:35.450",
+            "laps": "32",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 11,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:35.493",
+            "laps": "29",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 12,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:35.804",
+            "laps": "29",
+            "team": "McLaren"
+          },
+          {
+            "pos": 13,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:35.986",
+            "laps": "29",
+            "team": "Williams"
+          },
+          {
+            "pos": 14,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:36.391",
+            "laps": "22",
+            "team": "Audi"
+          },
+          {
+            "pos": 15,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:36.446",
+            "laps": "29",
+            "team": "Williams"
+          },
+          {
+            "pos": 16,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:36.747",
+            "laps": "29",
+            "team": "Audi"
+          },
+          {
+            "pos": 17,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:36.938",
+            "laps": "30",
+            "team": "Haas"
+          },
+          {
+            "pos": 18,
+            "driver": "rafael-camara",
+            "number": 51,
+            "lapTime": "1:37.012",
+            "laps": "30",
+            "team": "Haas"
+          },
+          {
+            "pos": 19,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:37.132",
+            "laps": "28",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 20,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:37.249",
+            "laps": "29",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 21,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:37.681",
+            "laps": "28",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 22,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:37.696",
+            "laps": "27",
+            "team": "Cadillac"
+          }
+        ]
       },
       "qualifying": {
-        "date": "2026-11-21T04:00:00",
-        "endDate": "2026-11-21T05:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-21T04:00:00Z",
+        "endDate": "2026-11-21T05:00:00Z",
+        "weather": {
+          "air_temperature": 13.2,
+          "track_temperature": 15.4,
+          "humidity": 34,
+          "wind_speed": 1.9,
+          "wind_direction": 199,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:33.893",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 2,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:34.151",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 3,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:34.224",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 4,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:34.244",
+            "team": "McLaren"
+          },
+          {
+            "pos": 5,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:34.592",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 6,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:34.668",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 7,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:34.899",
+            "team": "McLaren"
+          },
+          {
+            "pos": 8,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:35.090",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 9,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:35.105",
+            "team": "Alpine"
+          },
+          {
+            "pos": 10,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:35.314",
+            "team": "Alpine"
+          },
+          {
+            "pos": 11,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:35.197",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 12,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:35.253",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 13,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:35.460",
+            "team": "Audi"
+          },
+          {
+            "pos": 14,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:35.641",
+            "team": "Williams"
+          },
+          {
+            "pos": 15,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:35.993",
+            "team": "Audi"
+          },
+          {
+            "pos": 16,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:36.125",
+            "team": "Williams"
+          },
+          {
+            "pos": 17,
+            "driver": "rafael-camara",
+            "number": 51,
+            "lapTime": "1:36.220",
+            "team": "Haas"
+          },
+          {
+            "pos": 18,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:37.383",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 19,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:37.400",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 20,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:37.550",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 21,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:37.601",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:48.005",
+            "team": "Haas"
+          }
+        ]
       },
       "race": {
-        "date": "2026-11-22T03:00:00",
-        "endDate": "2026-11-22T05:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-22T04:00:00Z",
+        "endDate": "2026-11-22T06:00:00Z",
+        "weather": {
+          "air_temperature": 11.9,
+          "track_temperature": 14,
+          "humidity": 32,
+          "wind_speed": 0.7,
+          "wind_direction": 240,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "max-verstappen",
+            "number": 3,
+            "laps": "50",
+            "time": "1:27:39.624",
+            "pts": 25,
+            "team": "Red Bull",
+            "bestLap": "1:36.450",
+            "grid": 1
+          },
+          {
+            "pos": 2,
+            "driver": "lando-norris",
+            "number": 1,
+            "laps": "50",
+            "time": "+0.639s",
+            "pts": 18,
+            "team": "McLaren",
+            "bestLap": "1:36.182",
+            "grid": 3
+          },
+          {
+            "pos": 3,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "laps": "50",
+            "time": "+1.529s",
+            "pts": 15,
+            "team": "McLaren",
+            "bestLap": "1:36.334",
+            "grid": 17
+          },
+          {
+            "pos": 4,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "laps": "50",
+            "time": "+2.574s",
+            "pts": 12,
+            "team": "Mercedes-AMG",
+            "bestLap": "1:36.235",
+            "grid": 6
+          },
+          {
+            "pos": 5,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "laps": "50",
+            "time": "+2.927s",
+            "pts": 10,
+            "team": "Alpine",
+            "bestLap": "1:36.057",
+            "grid": 8
+          },
+          {
+            "pos": 6,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "laps": "50",
+            "time": "+7.955s",
+            "pts": 8,
+            "team": "Alpine",
+            "bestLap": "1:36.207",
+            "grid": 9
+          },
+          {
+            "pos": 7,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "laps": "50",
+            "time": "+12.795s",
+            "pts": 6,
+            "team": "Ferrari",
+            "bestLap": "1:36.452",
+            "grid": 11
+          },
+          {
+            "pos": 8,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "laps": "50",
+            "time": "+12.938s",
+            "pts": 4,
+            "team": "Williams",
+            "bestLap": "1:36.716",
+            "grid": 20
+          },
+          {
+            "pos": 9,
+            "driver": "george-russell",
+            "number": 63,
+            "laps": "50",
+            "time": "+13.192s",
+            "pts": 2,
+            "team": "Mercedes-AMG",
+            "bestLap": "1:36.331",
+            "grid": 2
+          },
+          {
+            "pos": 10,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "laps": "50",
+            "time": "+17.554s",
+            "pts": 1,
+            "team": "Ferrari",
+            "bestLap": "1:36.601",
+            "grid": 10
+          },
+          {
+            "pos": 11,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "laps": "50",
+            "time": "+22.720s",
+            "pts": 0,
+            "team": "Audi",
+            "bestLap": "1:37.038",
+            "grid": 12
+          },
+          {
+            "pos": 12,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "laps": "50",
+            "time": "+28.602s",
+            "pts": 0,
+            "team": "Audi",
+            "bestLap": "1:37.087",
+            "grid": 13
+          },
+          {
+            "pos": 13,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "laps": "50",
+            "time": "+28.843s",
+            "pts": 0,
+            "team": "Haas",
+            "bestLap": "1:37.312",
+            "grid": 22
+          },
+          {
+            "pos": 14,
+            "driver": "liam-lawson",
+            "number": 30,
+            "laps": "50",
+            "time": "+36.588s",
+            "pts": 0,
+            "team": "Racing Bulls",
+            "bestLap": "1:35.591",
+            "fastestLap": true,
+            "grid": 7
+          },
+          {
+            "pos": 15,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "laps": "50",
+            "time": "+46.488s",
+            "pts": 0,
+            "team": "Red Bull",
+            "bestLap": "1:35.944",
+            "grid": 4
+          },
+          {
+            "pos": 16,
+            "driver": "rafael-camara",
+            "number": 51,
+            "laps": "50",
+            "time": "+47.814s",
+            "pts": 0,
+            "team": "Haas",
+            "bestLap": "1:37.900",
+            "grid": 15
+          },
+          {
+            "pos": 17,
+            "driver": "lance-stroll",
+            "number": 18,
+            "laps": "50",
+            "time": "+68.353s",
+            "pts": 0,
+            "team": "Aston Martin",
+            "bestLap": "1:38.805",
+            "grid": 21
+          },
+          {
+            "pos": 18,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "laps": "50",
+            "time": "+71.673s",
+            "pts": 0,
+            "team": "Cadillac",
+            "bestLap": "1:38.443",
+            "grid": 19
+          },
+          {
+            "pos": 19,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "laps": "49",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Aston Martin",
+            "bestLap": "1:38.560",
+            "grid": 18
+          },
+          {
+            "pos": 20,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "laps": "19",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Racing Bulls",
+            "bestLap": "1:37.883",
+            "grid": 5
+          },
+          {
+            "pos": 21,
+            "driver": "sergio-perez",
+            "number": 11,
+            "laps": "17",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Cadillac",
+            "bestLap": "1:39.296",
+            "grid": 16
+          },
+          {
+            "pos": 22,
+            "driver": "alexander-albon",
+            "number": 23,
+            "laps": "0",
+            "time": "DNS",
+            "pts": 0,
+            "team": "Williams",
+            "grid": 14
+          }
+        ]
       }
     }
   },
   "qatar-gp": {
-    "round": 24,
+    "round": 22,
     "name": "Qatar Grand Prix",
     "circuitId": "lusail-international-circuit",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-11-27T10:30:00",
-        "endDate": "2026-11-27T11:30:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-27T13:30:00Z",
+        "endDate": "2026-11-27T14:30:00Z",
+        "weather": {
+          "air_temperature": 26.1,
+          "track_temperature": 30.6,
+          "humidity": 60,
+          "wind_speed": 1.5,
+          "wind_direction": 165,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:23.217",
+            "laps": "31",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 2,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:23.724",
+            "laps": "29",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 3,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:23.878",
+            "laps": "25",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 4,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:24.067",
+            "laps": "26",
+            "team": "McLaren"
+          },
+          {
+            "pos": 5,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:24.077",
+            "laps": "30",
+            "team": "McLaren"
+          },
+          {
+            "pos": 6,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:24.133",
+            "laps": "26",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 7,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:24.473",
+            "laps": "30",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 8,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:24.575",
+            "laps": "27",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 9,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:24.601",
+            "laps": "27",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 10,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:24.874",
+            "laps": "28",
+            "team": "Alpine"
+          },
+          {
+            "pos": 11,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:25.053",
+            "laps": "25",
+            "team": "Audi"
+          },
+          {
+            "pos": 12,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:25.409",
+            "laps": "28",
+            "team": "Alpine"
+          },
+          {
+            "pos": 13,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:25.437",
+            "laps": "29",
+            "team": "Audi"
+          },
+          {
+            "pos": 14,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:25.593",
+            "laps": "27",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 15,
+            "driver": "rafael-camara",
+            "number": 51,
+            "lapTime": "1:25.685",
+            "laps": "26",
+            "team": "Haas"
+          },
+          {
+            "pos": 16,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:25.692",
+            "laps": "26",
+            "team": "Williams"
+          },
+          {
+            "pos": 17,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:25.766",
+            "laps": "26",
+            "team": "Haas"
+          },
+          {
+            "pos": 18,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:25.992",
+            "laps": "27",
+            "team": "Williams"
+          },
+          {
+            "pos": 19,
+            "driver": "jak-crawford",
+            "number": 34,
+            "lapTime": "1:26.306",
+            "laps": "25",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 20,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:26.416",
+            "laps": "21",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 21,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:26.686",
+            "laps": "25",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:26.909",
+            "laps": "27",
+            "team": "Cadillac"
+          }
+        ]
       },
       "fp2": {
-        "date": "2026-11-27T14:30:00",
-        "endDate": "2026-11-27T15:15:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-27T17:00:00Z",
+        "endDate": "2026-11-27T18:00:00Z",
+        "weather": {
+          "air_temperature": 24.4,
+          "track_temperature": 27,
+          "humidity": 76,
+          "wind_speed": 0.5,
+          "wind_direction": 4,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:23.077",
+            "laps": "31",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 2,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:23.204",
+            "laps": "33",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 3,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:23.522",
+            "laps": "31",
+            "team": "McLaren"
+          },
+          {
+            "pos": 4,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:23.549",
+            "laps": "32",
+            "team": "McLaren"
+          },
+          {
+            "pos": 5,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:23.576",
+            "laps": "31",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 6,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:23.583",
+            "laps": "33",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 7,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:24.099",
+            "laps": "22",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 8,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:24.216",
+            "laps": "24",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 9,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:24.425",
+            "laps": "32",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 10,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:24.547",
+            "laps": "33",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 11,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:24.614",
+            "laps": "34",
+            "team": "Audi"
+          },
+          {
+            "pos": 12,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:24.764",
+            "laps": "14",
+            "team": "Alpine"
+          },
+          {
+            "pos": 13,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:24.871",
+            "laps": "25",
+            "team": "Audi"
+          },
+          {
+            "pos": 14,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:25.276",
+            "laps": "32",
+            "team": "Williams"
+          },
+          {
+            "pos": 15,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:25.733",
+            "laps": "31",
+            "team": "Alpine"
+          },
+          {
+            "pos": 16,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:25.839",
+            "laps": "30",
+            "team": "Williams"
+          },
+          {
+            "pos": 17,
+            "driver": "rafael-camara",
+            "number": 51,
+            "lapTime": "1:25.962",
+            "laps": "32",
+            "team": "Haas"
+          },
+          {
+            "pos": 18,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:25.996",
+            "laps": "34",
+            "team": "Haas"
+          },
+          {
+            "pos": 19,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:26.046",
+            "laps": "27",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 20,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:26.648",
+            "laps": "15",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 21,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:27.394",
+            "laps": "29",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:27.511",
+            "laps": "27",
+            "team": "Cadillac"
+          }
+        ]
       },
       "fp3": {
-        "date": "2026-11-28T11:00:00",
-        "endDate": "2026-11-28T12:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-28T14:30:00Z",
+        "endDate": "2026-11-28T15:30:00Z",
+        "weather": {
+          "air_temperature": 25.5,
+          "track_temperature": 29.4,
+          "humidity": 60,
+          "wind_speed": 1.2,
+          "wind_direction": 166,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:22.400",
+            "laps": "14",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 2,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:22.649",
+            "laps": "16",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 3,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:22.910",
+            "laps": "14",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 4,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:23.087",
+            "laps": "15",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 5,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:23.208",
+            "laps": "22",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 6,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:23.268",
+            "laps": "14",
+            "team": "McLaren"
+          },
+          {
+            "pos": 7,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:23.289",
+            "laps": "16",
+            "team": "McLaren"
+          },
+          {
+            "pos": 8,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:23.651",
+            "laps": "23",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 9,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:23.776",
+            "laps": "20",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 10,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:24.059",
+            "laps": "22",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 11,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:24.197",
+            "laps": "14",
+            "team": "Audi"
+          },
+          {
+            "pos": 12,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:24.231",
+            "laps": "14",
+            "team": "Audi"
+          },
+          {
+            "pos": 13,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:24.343",
+            "laps": "18",
+            "team": "Haas"
+          },
+          {
+            "pos": 14,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:24.381",
+            "laps": "26",
+            "team": "Alpine"
+          },
+          {
+            "pos": 15,
+            "driver": "rafael-camara",
+            "number": 51,
+            "lapTime": "1:24.630",
+            "laps": "17",
+            "team": "Haas"
+          },
+          {
+            "pos": 16,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:24.638",
+            "laps": "22",
+            "team": "Alpine"
+          },
+          {
+            "pos": 17,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:25.096",
+            "laps": "17",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 18,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:25.177",
+            "laps": "20",
+            "team": "Williams"
+          },
+          {
+            "pos": 19,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:25.321",
+            "laps": "15",
+            "team": "Williams"
+          },
+          {
+            "pos": 20,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:25.765",
+            "laps": "19",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 21,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:26.257",
+            "laps": "20",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:26.906",
+            "laps": "17",
+            "team": "Cadillac"
+          }
+        ]
       },
       "qualifying": {
-        "date": "2026-11-28T14:00:00",
-        "endDate": "2026-11-28T15:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-28T18:00:00Z",
+        "endDate": "2026-11-28T19:00:00Z",
+        "weather": {
+          "air_temperature": 22.3,
+          "track_temperature": 26.3,
+          "humidity": 65,
+          "wind_speed": 1.2,
+          "wind_direction": 305,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "george-russell",
+            "number": 63,
+            "lapTime": "1:21.695",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 2,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "lapTime": "1:21.823",
+            "team": "Mercedes-AMG"
+          },
+          {
+            "pos": 3,
+            "driver": "lando-norris",
+            "number": 1,
+            "lapTime": "1:22.175",
+            "team": "McLaren"
+          },
+          {
+            "pos": 4,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "lapTime": "1:22.245",
+            "team": "McLaren"
+          },
+          {
+            "pos": 5,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "lapTime": "1:22.291",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 6,
+            "driver": "max-verstappen",
+            "number": 3,
+            "lapTime": "1:22.332",
+            "team": "Red Bull"
+          },
+          {
+            "pos": 7,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "lapTime": "1:22.955",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 8,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "lapTime": "1:23.032",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 9,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "lapTime": "1:23.108",
+            "team": "Ferrari"
+          },
+          {
+            "pos": 10,
+            "driver": "liam-lawson",
+            "number": 30,
+            "lapTime": "1:23.134",
+            "team": "Racing Bulls"
+          },
+          {
+            "pos": 11,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "lapTime": "1:23.367",
+            "team": "Haas"
+          },
+          {
+            "pos": 12,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "lapTime": "1:23.568",
+            "team": "Alpine"
+          },
+          {
+            "pos": 13,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "lapTime": "1:23.654",
+            "team": "Audi"
+          },
+          {
+            "pos": 14,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "lapTime": "1:23.659",
+            "team": "Alpine"
+          },
+          {
+            "pos": 15,
+            "driver": "rafael-camara",
+            "number": 51,
+            "lapTime": "1:23.863",
+            "team": "Haas"
+          },
+          {
+            "pos": 16,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "lapTime": "1:23.899",
+            "team": "Audi"
+          },
+          {
+            "pos": 17,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "lapTime": "1:24.370",
+            "team": "Williams"
+          },
+          {
+            "pos": 18,
+            "driver": "alexander-albon",
+            "number": 23,
+            "lapTime": "1:24.552",
+            "team": "Williams"
+          },
+          {
+            "pos": 19,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "lapTime": "1:24.710",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 20,
+            "driver": "lance-stroll",
+            "number": 18,
+            "lapTime": "1:25.250",
+            "team": "Aston Martin"
+          },
+          {
+            "pos": 21,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "lapTime": "1:25.363",
+            "team": "Cadillac"
+          },
+          {
+            "pos": 22,
+            "driver": "sergio-perez",
+            "number": 11,
+            "lapTime": "1:25.799",
+            "team": "Cadillac"
+          }
+        ]
       },
       "race": {
-        "date": "2026-11-29T13:00:00",
-        "endDate": "2026-11-29T15:00:00",
-        "weather": {},
-        "results": []
+        "date": "2026-11-29T16:00:00Z",
+        "endDate": "2026-11-29T18:00:00Z",
+        "weather": {
+          "air_temperature": 25.1,
+          "track_temperature": 28.5,
+          "humidity": 59,
+          "wind_speed": 1.3,
+          "wind_direction": 151,
+          "rainfall": 0
+        },
+        "results": [
+          {
+            "pos": 1,
+            "driver": "kimi-antonelli",
+            "number": 12,
+            "laps": "57",
+            "time": "1:23:58.209",
+            "pts": 25,
+            "team": "Mercedes-AMG",
+            "bestLap": "1:25.407",
+            "fastestLap": true,
+            "grid": 2
+          },
+          {
+            "pos": 2,
+            "driver": "george-russell",
+            "number": 63,
+            "laps": "57",
+            "time": "+31.476s",
+            "pts": 18,
+            "team": "Mercedes-AMG",
+            "bestLap": "1:26.444",
+            "grid": 1
+          },
+          {
+            "pos": 3,
+            "driver": "oscar-piastri",
+            "number": 81,
+            "laps": "57",
+            "time": "+33.017s",
+            "pts": 15,
+            "team": "McLaren",
+            "bestLap": "1:26.533",
+            "grid": 4
+          },
+          {
+            "pos": 4,
+            "driver": "max-verstappen",
+            "number": 3,
+            "laps": "57",
+            "time": "+34.254s",
+            "pts": 12,
+            "team": "Red Bull",
+            "bestLap": "1:26.142",
+            "grid": 6
+          },
+          {
+            "pos": 5,
+            "driver": "lando-norris",
+            "number": 1,
+            "laps": "57",
+            "time": "+39.131s",
+            "pts": 10,
+            "team": "McLaren",
+            "bestLap": "1:26.171",
+            "grid": 3
+          },
+          {
+            "pos": 6,
+            "driver": "lewis-hamilton",
+            "number": 44,
+            "laps": "57",
+            "time": "+57.518s",
+            "pts": 8,
+            "team": "Ferrari",
+            "bestLap": "1:26.693",
+            "grid": 9
+          },
+          {
+            "pos": 7,
+            "driver": "charles-leclerc",
+            "number": 16,
+            "laps": "57",
+            "time": "+58.001s",
+            "pts": 6,
+            "team": "Ferrari",
+            "bestLap": "1:26.471",
+            "grid": 7
+          },
+          {
+            "pos": 8,
+            "driver": "isack-hadjar",
+            "number": 6,
+            "laps": "57",
+            "time": "+59.323s",
+            "pts": 4,
+            "team": "Red Bull",
+            "bestLap": "1:26.406",
+            "grid": 5
+          },
+          {
+            "pos": 9,
+            "driver": "liam-lawson",
+            "number": 30,
+            "laps": "56",
+            "time": "+1 Lap",
+            "pts": 2,
+            "team": "Racing Bulls",
+            "bestLap": "1:27.296",
+            "grid": 10
+          },
+          {
+            "pos": 10,
+            "driver": "gabriel-bortoleto",
+            "number": 5,
+            "laps": "56",
+            "time": "+1 Lap",
+            "pts": 1,
+            "team": "Audi",
+            "bestLap": "1:27.928",
+            "grid": 13
+          },
+          {
+            "pos": 11,
+            "driver": "oliver-bearman",
+            "number": 87,
+            "laps": "56",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Haas",
+            "bestLap": "1:27.744",
+            "grid": 11
+          },
+          {
+            "pos": 12,
+            "driver": "nico-hulkenberg",
+            "number": 27,
+            "laps": "56",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Audi",
+            "bestLap": "1:27.533",
+            "grid": 15
+          },
+          {
+            "pos": 13,
+            "driver": "franco-colapinto",
+            "number": 43,
+            "laps": "56",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Alpine",
+            "bestLap": "1:26.722",
+            "grid": 14
+          },
+          {
+            "pos": 14,
+            "driver": "pierre-gasly",
+            "number": 10,
+            "laps": "56",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Alpine",
+            "bestLap": "1:27.292",
+            "grid": 12
+          },
+          {
+            "pos": 15,
+            "driver": "carlos-sainz",
+            "number": 55,
+            "laps": "56",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Williams",
+            "bestLap": "1:28.539",
+            "grid": 16
+          },
+          {
+            "pos": 16,
+            "driver": "rafael-camara",
+            "number": 51,
+            "laps": "56",
+            "time": "+1 Lap",
+            "pts": 0,
+            "team": "Haas",
+            "bestLap": "1:27.596",
+            "grid": 18
+          },
+          {
+            "pos": 17,
+            "driver": "alexander-albon",
+            "number": 23,
+            "laps": "55",
+            "time": "+2 Laps",
+            "pts": 0,
+            "team": "Williams",
+            "bestLap": "1:28.498",
+            "grid": 17
+          },
+          {
+            "pos": 18,
+            "driver": "sergio-perez",
+            "number": 11,
+            "laps": "55",
+            "time": "+2 Laps",
+            "pts": 0,
+            "team": "Cadillac",
+            "bestLap": "1:28.557",
+            "grid": 22
+          },
+          {
+            "pos": 19,
+            "driver": "valtteri-bottas",
+            "number": 77,
+            "laps": "54",
+            "time": "+3 Laps",
+            "pts": 0,
+            "team": "Cadillac",
+            "bestLap": "1:30.563",
+            "grid": 21
+          },
+          {
+            "pos": 20,
+            "driver": "fernando-alonso",
+            "number": 14,
+            "laps": "34",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Aston Martin",
+            "bestLap": "1:29.309",
+            "grid": 19
+          },
+          {
+            "pos": 21,
+            "driver": "lance-stroll",
+            "number": 18,
+            "laps": "25",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Aston Martin",
+            "bestLap": "1:30.214",
+            "grid": 20
+          },
+          {
+            "pos": 22,
+            "driver": "arvid-lindblad",
+            "number": 41,
+            "laps": "12",
+            "time": "DNF",
+            "pts": 0,
+            "team": "Racing Bulls",
+            "bestLap": "1:30.561",
+            "grid": 8
+          }
+        ]
       }
     }
   },
   "abu-dhabi-gp": {
-    "round": 25,
+    "round": 23,
     "name": "Abu Dhabi Grand Prix",
     "circuitId": "yas-marina-circuit",
     "sprint": false,
     "cancelled": false,
     "sessions": {
       "fp1": {
-        "date": "2026-12-04T06:30:00",
-        "endDate": "2026-12-04T07:30:00",
+        "date": "2026-12-04T09:30:00Z",
+        "endDate": "2026-12-04T10:30:00Z",
         "weather": {},
         "results": []
       },
       "fp2": {
-        "date": "2026-12-04T10:00:00",
-        "endDate": "2026-12-04T11:00:00",
+        "date": "2026-12-04T13:00:00Z",
+        "endDate": "2026-12-04T14:00:00Z",
         "weather": {},
         "results": []
       },
       "fp3": {
-        "date": "2026-12-05T07:30:00",
-        "endDate": "2026-12-05T08:30:00",
+        "date": "2026-12-05T10:30:00Z",
+        "endDate": "2026-12-05T11:30:00Z",
         "weather": {},
         "results": []
       },
       "qualifying": {
-        "date": "2026-12-05T11:00:00",
-        "endDate": "2026-12-05T12:00:00",
+        "date": "2026-12-05T14:00:00Z",
+        "endDate": "2026-12-05T15:00:00Z",
         "weather": {},
         "results": []
       },
       "race": {
-        "date": "2026-12-06T10:00:00",
-        "endDate": "2026-12-06T12:00:00",
+        "date": "2026-12-06T13:00:00Z",
+        "endDate": "2026-12-06T15:00:00Z",
         "weather": {},
         "results": []
       }

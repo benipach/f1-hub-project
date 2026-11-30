@@ -17,13 +17,6 @@ on:
 permissions:
   contents: write
 
-env:
-  # The season file lives in data/seasons/ since the historical years were
-  # added. This path used to be hardcoded in three separate steps and was
-  # left pointing to data/season2026.json, which no longer exists: the
-  # check crashed, the whole job failed and no race got loaded.
-  SEASON_FILE: data/seasons/season2026.json
-
 jobs:
   update-season:
     runs-on: ubuntu-latest
@@ -31,72 +24,27 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
-      - name: Check if there is pending work
-        id: check
-        run: |
-          if [ "${{ github.event.inputs.force_weather }}" = "true" ]; then
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-          else
-            node -e "
-              const fs = require('node:fs');
-              const path = process.env.SEASON_FILE;
-              if (!fs.existsSync(path)) {
-                console.error(path + ' does not exist: check env.SEASON_FILE in this workflow.');
-                process.exit(1);
-              }
-              const data = JSON.parse(fs.readFileSync(path, 'utf8'));
-              const now = Date.now();
-              const grace = 45 * 60 * 1000; // 45 min after endDate, gives OpenF1 time to publish
-              const isEmptyWeather = (w) => w === null || w === undefined || (typeof w === 'object' && Object.keys(w).length === 0);
-              const shouldRun = Object.values(data).some(gp =>
-                // A cancelled GP will never have results: if it isn't
-                // excluded, the job fires every half hour to do nothing.
-                gp && !gp.cancelled && typeof gp.sessions === 'object' && Object.values(gp.sessions).some(s => {
-                  if (!s || !s.endDate) return false;
-                  const ended = new Date(s.endDate).getTime() + grace <= now;
-                  if (!ended) return false;
-                  const missingResults = !Array.isArray(s.results) || s.results.length === 0;
-                  const missingWeather = isEmptyWeather(s.weather);
-                  return missingResults || missingWeather;
-                })
-              );
-              console.log('should_run=' + shouldRun);
-            " >> "$GITHUB_OUTPUT"
-          fi
-
+      # The season is whatever data/latest.json points to (moving to a new
+      # year is updating that file and adding the season file). The script
+      # decides itself whether there's anything to do: with nothing pending
+      # it ends without asking OpenF1 anything (see scripts/auto-fill.ts).
       - name: Run OpenF1 auto fill
-        if: steps.check.outputs.should_run == 'true'
+        run: node scripts/auto-fill.ts ${{ github.event.inputs.force_weather == 'true' && '--force-weather' || '' }}
+
+      # careers.json and seasons-index.json are precomputed from the season
+      # files (driver profiles, all-time rankings, the Results page's year
+      # selector): when a season changes they're rebuilt with it, or the
+      # site keeps showing the numbers from the previous race.
+      - name: Rebuild the indexes and commit
         run: |
-          FLAGS="$SEASON_FILE --year=2026 --once --weather --no-backup --skip=bahrain-gp,saudi-arabian-gp"
-          if [ "${{ github.event.inputs.force_weather }}" = "true" ]; then
-            FLAGS="$FLAGS --force-weather"
-          fi
-          node auto-fill-missing.js $FLAGS
-
-      # careers.json is precomputed from all the season files: if new results
-      # are loaded and it isn't regenerated, the driver profiles and the all-time
-      # rankings keep showing the numbers from the previous race.
-      - name: Rebuild careers.json
-        if: steps.check.outputs.should_run == 'true'
-        run: node scripts/build-careers.js
-
-      # seasons-index.json is precomputed from the season files too: races
-      # run, which sessions have results and who leads each season, for the
-      # year selector and the season cards on the Results page. It used to be
-      # left out of this job and fell weeks behind the 2026 results.
-      - name: Rebuild seasons-index.json
-        if: steps.check.outputs.should_run == 'true'
-        run: node scripts/build-seasons-index.js
-
-      - name: Commit changes
-        if: steps.check.outputs.should_run == 'true'
-        run: |
+          git diff --quiet data/seasons && echo "No changes to commit" && exit 0
+          node scripts/build-careers.ts
+          node scripts/build-seasons-index.ts
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add "$SEASON_FILE" data/careers.json data/seasons-index.json
-          git diff --cached --quiet && echo "No changes to commit" && exit 0
+          git add data/seasons data/careers.json data/seasons-index.json
           git commit -m "Auto update F1 session data"
           # There may have been other pushes between the checkout and this point.
           git pull --rebase

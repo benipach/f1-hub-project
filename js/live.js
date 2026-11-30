@@ -1,3 +1,6 @@
+// The relay's own merge, so the page and the relay can't drift apart.
+import { mergeState } from './shared/merge.js';
+
 // Local mirror of backend state: { DriverList, TimingData, TimingAppData }
 let state = {};
 
@@ -7,26 +10,12 @@ let state = {};
 // the countdown between messages (see updateSessionClock below).
 let lastClockUpdateLocalTime = Date.now();
 
-// Same recursive merge as the backend's mergeState(). Works whether
-// "data" arrives as a partial delta or a full topic object — newer
-// keys always overwrite older ones, so the result converges either way.
-function mergeState(target, patch) {
-    if (patch === null || typeof patch !== 'object') return patch;
-    if (target === null || typeof target !== 'object') {
-        target = Array.isArray(patch) ? [] : {};
-    }
-    for (const key of Object.keys(patch)) {
-        target[key] = mergeState(target[key], patch[key]);
-    }
-    return target;
-}
-
-// ── GP → CIRCUIT MAPPING (same map used in race.js) ───────────────────────
+// ── GP → CIRCUIT MAPPING ─────────────────────────────────────────────────
 const CIRCUIT_MAP = {
     'australian-gp':     'albert-park-circuit',
     'chinese-gp':        'shanghai-international-circuit',
     'japanese-gp':       'suzuka-international-racing-course',
-    'bahrain-gp':        'bahrain-internatinal-circuit',
+    'bahrain-gp':        'bahrain-international-circuit',
     'saudi-arabian-gp':  'jeddah-corniche-circuit',
     'miami-gp':          'miami-international-autodrome',
     'canadian-gp':       'circuit-gilles-villeneuve',
@@ -49,7 +38,7 @@ const CIRCUIT_MAP = {
     'abu-dhabi-gp':      'yas-marina-circuit',
 };
 
-// ── TEAM ID → LOGO FILENAME (same map used in race.js) ───────────────────
+// ── TEAM ID → LOGO FILENAME ──────────────────────────────────────────────
 const TEAM_LOGO_MAP = {
     'Mercedes':        'mercedes-logo',
     'Ferrari':         'ferrari-logo',
@@ -210,9 +199,13 @@ function withLapStyle(text, style) {
 }
 
 // A Gap / Interval cell with the format chosen in Customize. P1's "Leader"
-// can also be left empty (Customize → Leader).
-function gapCellDisplay(text, view) {
-    if (text === 'Leader') return view.leaderLabel === 'blank' ? '' : text;
+// can also be left empty, or (Q/SQ/FP only) show P1's best lap, the time
+// everyone else's gap is measured from (Customize → Leader).
+function gapCellDisplay(text, view, leaderTime) {
+    if (text === 'Leader') {
+        if (view.leaderLabel === 'time') return leaderTime || '';
+        return view.leaderLabel === 'blank' ? '' : text;
+    }
     return withLapStyle(withDecimals(text, Number(view.gapDecimals)), view.lappedStyle);
 }
 
@@ -443,8 +436,12 @@ function updateTimingBests() {
                 if (value === stale[slot]) continue;
                 delete stale[slot]; // changed: from here on it belongs to this segment
             }
+            // A lap only counts once F1 counts it, as the driver's best lap
+            // (below): an out/in lap or a deleted one never becomes a best,
+            // so it never comes out purple (Las Vegas FP1 2026, wet: the only
+            // lap was a 31-minute one from the pits).
             const ms = lapTimeToMs(value);
-            if (ms != null) recordBest(num, slot, ms);
+            if (ms != null && slot !== 'lap') recordBest(num, slot, ms);
         }
         if (stale) {
             for (const i of Object.keys(stale.segments)) {
@@ -637,25 +634,53 @@ function lastLapSectorTimes(line) {
     return [0, 1, 2].map((i) => (i < live ? node(i).PreviousValue : node(i).Value) || null);
 }
 
-// The feed sends the best lap's time but not its sectors: they're kept here
-// as laps finish (num → { lap, times }), and only count while that lap is
-// still the driver's best. Opening the page mid-session, a best lap set
-// before has no sectors until the driver improves it: its bars stay grey.
-const bestLapSectorTimes = {};
+// A sector's color (its OverallFastest / PersonalFastest flags, or how it
+// compares with the bests) only holds for the lap that's on screen, and the
+// feed sends the best lap's time but not its sectors. So each finished lap's
+// bars are drawn once, the moment it ends, while all three sectors still
+// hold it (Value, not PreviousValue): colored as they were when the lap was
+// set, so a sector that was a personal best stays green after the driver
+// beats it on another lap. Kept per driver (num → { key, lap, bars }): the
+// last lap, and the best one while it's still the driver's best.
+// - Opened mid-lap, the last lap isn't frozen until the next one ends: in
+//   the meantime its bars are colored live.
+// - Opening the page mid-session, a best lap set before has no sectors
+//   until the driver improves it: its bars stay grey.
+const lastLapBars = {};
+const bestLapBars = {};
 
-function rememberBestLapSectors(num, line) {
+function rememberLapBars(num, line) {
     const lap = line.LastLapTime && line.LastLapTime.Value;
+    if (!lap) return;
+    // Two laps in a row can have the same time: the lap count tells them apart.
+    const key = `${line.NumberOfLaps ?? ''}|${lap}`;
+    if (!lastLapBars[num] || lastLapBars[num].key !== key) {
+        const sectors = line.Sectors && typeof line.Sectors === 'object' ? line.Sectors : {};
+        const allCurrent = [0, 1, 2].every((i) => {
+            const n = sectors[i] ?? sectors[String(i)];
+            return n && typeof n === 'object' && n.Value;
+        });
+        const { live, times } = displayedSectors(line);
+        const lapMs = lapTimeToMs(lap);
+        const sumMs = times.reduce((sum, v) => sum + (lapTimeToMs(v) ?? NaN), 0);
+        if (allCurrent && live == null && lapMs != null && Math.abs(sumMs - lapMs) <= LAP_SUM_TOLERANCE_MS) {
+            lastLapBars[num] = { key, lap, bars: lapSectorBarsHTML(num, times) };
+        }
+    }
+    const kept = lastLapBars[num];
     const best = line.BestLapTime && line.BestLapTime.Value;
-    if (!lap || lap !== best) return;
-    const times = lastLapSectorTimes(line);
-    const lapMs = lapTimeToMs(lap);
-    const sumMs = times.reduce((sum, v) => sum + (lapTimeToMs(v) ?? NaN), 0);
-    if (lapMs != null && Math.abs(sumMs - lapMs) <= LAP_SUM_TOLERANCE_MS) bestLapSectorTimes[num] = { lap, times };
+    if (kept && kept.key === key && lap === best) bestLapBars[num] = kept;
 }
 
-function bestLapSectors(num, bestValue) {
-    const kept = bestLapSectorTimes[num];
-    return kept && kept.lap === bestValue ? kept.times : [null, null, null];
+function lastLapBarsHTML(num, line) {
+    const kept = lastLapBars[num];
+    const lap = line.LastLapTime && line.LastLapTime.Value;
+    return kept && kept.lap === lap ? kept.bars : lapSectorBarsHTML(num, lastLapSectorTimes(line));
+}
+
+function bestLapBarsHTML(num, bestValue) {
+    const kept = bestLapBars[num];
+    return kept && kept.lap === bestValue ? kept.bars : lapSectorBarsHTML(num, [null, null, null]);
 }
 
 const LAP_BAR_COLOR = { 'live-lap--fastest': 'purple', 'live-lap--pb': 'green', 'live-lap--normal': 'yellow' };
@@ -799,16 +824,18 @@ function applyRelayMessage(msg) {
     if (msg.type === 'snapshot') {
         state = msg.state || {};
         if (state.ExtrapolatedClock) lastClockUpdateLocalTime = Date.now();
-    } else if (msg.type === 'update') {
-        // Position.z: the relay sends the latest batch of positions whole.
-        // Merging it index by index with the previous one left old
-        // samples at the end of the array when the new batch was shorter,
-        // and the car "jumped back" to where it was a moment ago.
-        // FinishedLines also arrives whole, and replaces: if it were merged,
-        // drivers from the previous segment would stay frozen after the segment changes.
-        state[msg.topic] = msg.topic === 'Position.z' || msg.topic === 'FinishedLines'
-            ? msg.data
-            : mergeState(state[msg.topic] || {}, msg.data);
+    } else if (msg.type === 'update' || msg.type === 'delta') {
+        // 'delta' is just what changed in a feed topic (we connect with
+        // ?proto=2); 'update' is a whole topic. Both merge the same way, with
+        // the relay's own mergeState, so this copy matches the relay's.
+        // Lists sent whole replace the old ones (mergeState's rule), so a
+        // shorter batch of Position.z samples no longer leaves stale ones.
+        // FinishedLines is an object, not a list, and also arrives whole:
+        // merged, drivers from the previous segment would stay frozen.
+        const data = msg.data;
+        state[msg.topic] = msg.topic === 'FinishedLines' || !data || typeof data !== 'object'
+            ? data
+            : mergeState(state[msg.topic] || {}, data);
         if (msg.topic === 'ExtrapolatedClock') lastClockUpdateLocalTime = Date.now();
     }
     updateTimingBests();
@@ -861,6 +888,13 @@ function setDelaySeconds(seconds) {
     flushPendingRelayMessages();
 }
 
+// Text frames are JSON; binary frames are gzipped JSON (snapshots).
+async function decodeRelayMessage(data) {
+    if (typeof data === 'string') return JSON.parse(data);
+    const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return JSON.parse(await new Response(stream).text());
+}
+
 function connect() {
     const relayUrl = resolveRelayUrl();
     if (!relayUrl) {
@@ -868,14 +902,24 @@ function connect() {
         return;
     }
 
-    const ws = new WebSocket(relayUrl);
+    // proto=2: send feed topics as deltas instead of whole (see the relay's broadcastFeed).
+    // gzip=1: send snapshots gzipped, as binary frames (see the relay's snapshotFor).
+    const gzip = typeof DecompressionStream === 'function';
+    const ws = new WebSocket(`${relayUrl}${relayUrl.includes('?') ? '&' : '?'}proto=2${gzip ? '&gzip=1' : ''}`);
+    ws.binaryType = 'arraybuffer';
 
     ws.onopen = () => {
         setConnectionNotice('No session data yet');
     };
 
+    // Unzipping a snapshot takes a moment, and the deltas right behind it
+    // must not be applied first: messages go through one at a time, in order.
+    let inbox = Promise.resolve();
     ws.onmessage = (event) => {
-        receiveRelayMessage(JSON.parse(event.data));
+        inbox = inbox
+            .then(() => decodeRelayMessage(event.data))
+            .then(receiveRelayMessage)
+            .catch((err) => console.error('[relay] bad message:', err));
     };
 
     ws.onclose = () => {
@@ -1368,14 +1412,15 @@ function tyreStintsHTML(appLine) {
     return `<span class="tyre-stints">${stints.map(tyreStintBadgeHTML).join('')}</span>`;
 }
 
-// Same chevron icon used for the delta indicator in race.js
+// Same chevron icon as the grid delta in shared/result-table.js
 function deltaArrowSvg(direction) {
     const rotate = direction === 'down' ? 180 : 0;
     return `<svg class="res-delta-arrow" viewBox="0 0 24 24" style="transform:rotate(${rotate}deg)" aria-hidden="true"><path d="M3.5 16 L12 7 L20.5 16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
-// Live equivalent of race.js's gridDeltaHtml: compares the starting grid
-// position (GridPos, from TimingAppData) against the current live position.
+// Live equivalent of gridDeltaHtml in shared/result-table.js: compares the
+// starting grid position (GridPos, from TimingAppData) against the current
+// live position.
 function gridDeltaHtml(currentPos, gridPos) {
     const posNum = parseInt(currentPos, 10);
     if (isNaN(posNum) || gridPos == null) {
@@ -1392,7 +1437,7 @@ function gridDeltaHtml(currentPos, gridPos) {
     }
 }
 
-// Same lap time parser used in race.js: "1:18.518" or "18.518" → ms
+// Lap time string → ms: "1:18.518" or "18.518"
 function lapTimeToMs(t) {
     if (!t || typeof t !== 'string') return null;
     const clean = t.trim();
@@ -1408,8 +1453,8 @@ function lapTimeToMs(t) {
 }
 
 // ── WEATHER (hero card, top of the page) ─────────────────────────────────
-// Card markup/CSS is identical to race.js's session-weather-card; only the
-// data source differs: race.js reads pre-recorded session weather from
+// Card markup/CSS is identical to grandprix.js's session-weather-card; only the
+// data source differs: grandprix.js reads pre-recorded session weather from
 // season2026.json, this reads live WeatherData pushed over the WebSocket.
 function formatWeatherNumber(value, suffix = '') {
     return Number.isFinite(Number(value)) ? `${Number(value).toFixed(1).replace('.0', '')}${suffix}` : '—';
@@ -1539,8 +1584,8 @@ function updateQualiPanelHeightClass(sessionMeta) {
     else if (part === 2 || part === 3) mapViewContent.classList.add('quali-q2-q3');
 }
 
-// Tyres → "Current set": just the stint the car is on right now (default
-// in Qualifying and Practice, where there's no pit strategy to trace).
+// Tyres → "Current set": just the stint the car is on right now (what the
+// Essential, Compact and Glance profiles show).
 function tyreCompoundBadgeHTML(appLine) {
     const stints = orderedStints(appLine);
     if (stints.length === 0) return '<span class="live-muted">–</span>';
@@ -1593,7 +1638,7 @@ const VIEW_SESSION_DEFAULTS = {
 };
 
 // Format options (segmented buttons in the panel). The first option
-// is the default, except tyres, which depends on the session (see optionDefault).
+// is the default (see optionDefault).
 // dependsOn: the checkbox (or checkboxes: any of them) they depend on; if
 // it's off, the buttons don't
 // even show up (no point choosing how something that isn't shown looks).
@@ -1654,10 +1699,12 @@ const VIEW_OPTIONS = {
         dependsOn: ['gap', 'interval'],
         choices: [['word', '+2 Laps'], ['short', '+2 L']],
     },
+    // A third item lists the sessions a choice exists in: P1's lap time only
+    // means something where the order is by lap time (see optionChoices).
     leaderLabel: {
         label: 'Leader',
         dependsOn: ['gap', 'interval'],
-        choices: [['word', 'Leader'], ['blank', 'Empty']],
+        choices: [['word', 'Leader'], ['blank', 'Empty'], ['time', 'Lap time', ['quali', 'practice']]],
     },
     intervalHeader: {
         label: 'Interval header',
@@ -1675,15 +1722,21 @@ const VIEW_OPTIONS = {
 //   - Essential: Full's columns, trimmed down: the status (pit / out) in the
 //     driver's place, only the current set of tyres,
 //     "Int", 1 decimal, lapped cars as "+2 L" and nothing for the leader.
-//   - Compact: the essentials: no sectors, no mini-sectors (the last lap
-//     carries one bar per sector instead), the status (pit / out) in the
+//   - Compact: the essentials: no sectors, no mini-sectors (the lap times
+//     carry one bar per sector instead: the last lap, and in Q/SQ/FP the
+//     best one too), the status (pit / out) in the
 //     driver's place, gap and interval with 1 decimal ("Int", nothing for
 //     the leader), the current set of tyres instead of every stint, tight
 //     side margins.
-//   - Glance: the bare minimum: position, places gained, the driver in the
-//     team color (no logo) with the status (pit / out) in its place, interval ("Int", 1 decimal,
+//   - Glance: the bare minimum: position, places gained, the driver (white,
+//     with the team logo by the name) with the status (pit / out) in its place, interval ("Int", 1 decimal,
 //     lapped cars as "+2 L", nothing for the leader) and current tyres, with
-//     tight side margins: ready for phones.
+//     tight side margins: ready for phones. In Q/SQ/FP, the gap instead of
+//     the interval.
+// In Q/SQ/FP every profile shows the gap with 3 decimals and P1's lap time
+// in the leader's cell (TIMED_SESSION_OPTIONS): there the point is each
+// driver's time, and how far it is from the fastest one. The status (pit /
+// out) gets its own column there too.
 // Custom: always there; it starts from this device's default profile
 // (custom.base) and keeps only your changes, so the profiles themselves never
 // change. Changing anything by hand while on a profile switches to Custom
@@ -1699,18 +1752,19 @@ const VIEW_PROFILES = {
     },
     compact: {
         label: 'Compact',
-        columns: (kind) => ({ number: false, sectors: false, microsectors: false, laps: false, lastLap: kind === 'race' }),
-        options: { statusPlacement: 'name', tyres: 'current', edges: 'tight', lastLapSectors: 'on', gapDecimals: '1', leaderLabel: 'blank', intervalHeader: 'short' },
+        columns: () => ({ number: false, sectors: false, microsectors: false, laps: false }),
+        options: { statusPlacement: 'name', tyres: 'current', edges: 'tight', lastLapSectors: 'on', bestLapSectors: 'on', gapDecimals: '1', leaderLabel: 'blank', intervalHeader: 'short' },
     },
     glance: {
         label: 'Glance',
-        columns: () => ({
-            number: false, team: false, status: true, gap: false, interval: true, bestLap: false,
+        columns: (kind) => ({
+            number: false, team: true, status: true, gap: kind !== 'race', interval: kind === 'race', bestLap: false,
             lastLap: false, sectors: false, microsectors: false, tyres: true, laps: false,
         }),
-        options: { driverColor: 'team', statusPlacement: 'name', tyres: 'current', gapDecimals: '1', lappedStyle: 'short', leaderLabel: 'blank', intervalHeader: 'short', edges: 'tight' },
+        options: { team: 'inline', statusPlacement: 'name', tyres: 'current', gapDecimals: '1', lappedStyle: 'short', leaderLabel: 'blank', intervalHeader: 'short', edges: 'tight' },
     },
 };
+const TIMED_SESSION_OPTIONS = { gapDecimals: '3', leaderLabel: 'time', statusPlacement: 'column' };
 const PHONE_MEDIA = '(max-width: 900px)';
 
 function deviceDefaultProfile() {
@@ -1813,9 +1867,13 @@ function sessionKindFromMeta(meta) {
     return 'race';
 }
 
-function optionDefault(name, kind) {
-    if (name === 'tyres') return kind === 'race' ? 'history' : 'current';
+function optionDefault(name) {
     return VIEW_OPTIONS[name].choices[0][0];
+}
+
+// The choices an option offers in this session (see leaderLabel).
+function optionChoices(name, kind) {
+    return VIEW_OPTIONS[name].choices.filter(([, , kinds]) => !kinds || kinds.includes(kind));
 }
 
 // What's actually shown in this session. Columns: Custom's changes, then the
@@ -1844,10 +1902,11 @@ function buildView(kind, profile, custom) {
     }
 
     const view = { kind, cols, profile };
+    const presetOptions = kind === 'race' ? preset.options : { ...preset.options, ...TIMED_SESSION_OPTIONS };
     for (const name of Object.keys(VIEW_OPTIONS)) {
-        const valid = (value) => VIEW_OPTIONS[name].choices.some(([choice]) => choice === value);
+        const valid = (value) => optionChoices(name, kind).some(([choice]) => choice === value);
         const saved = custom && custom.options[name];
-        view[name] = valid(saved) ? saved : valid(preset.options[name]) ? preset.options[name] : optionDefault(name, kind);
+        view[name] = valid(saved) ? saved : valid(presetOptions[name]) ? presetOptions[name] : optionDefault(name);
     }
     return view;
 }
@@ -1946,25 +2005,25 @@ function buildTableColumns(view) {
     // samples too, so the column is only as wide as it needs to be).
     if (cols.gap) {
         add('<th class="live-col-roomy live-num">Gap</th>',
-            (r) => `<td class="live-muted live-col-roomy live-num">${r.retired ? '' : gapCellDisplay(r.gapText, view)}</td>`,
-            { samples: ['Leader', '+100.000', '+20 Laps'].map((s) => gapCellDisplay(s, view)) });
+            (r) => `<td class="live-muted live-col-roomy live-num">${r.retired ? '' : gapCellDisplay(r.gapText, view, r.bestLap.Value)}</td>`,
+            { samples: ['Leader', '+100.000', '+20 Laps'].map((s) => gapCellDisplay(s, view, '1:40.000')) });
     }
 
     if (cols.interval) {
         add(`<th class="live-col-roomy live-num">${view.intervalHeader === 'short' ? 'Int' : 'Interval'}</th>`,
-            (r) => `<td class="live-muted live-col-roomy live-num">${r.retired ? '' : gapCellDisplay(r.intervalText, view)}</td>`,
-            { samples: ['Leader', '+40.000', '+20 Laps'].map((s) => gapCellDisplay(s, view)) });
+            (r) => `<td class="live-muted live-col-roomy live-num">${r.retired ? '' : gapCellDisplay(r.intervalText, view, r.bestLap.Value)}</td>`,
+            { samples: ['Leader', '+40.000', '+20 Laps'].map((s) => gapCellDisplay(s, view, '1:40.000')) });
     }
 
     if (cols.bestLap) {
         add(`<th class="live-col-best ${pad('bestLap')} live-num">Best Lap</th>`,
-            (r) => `<td class="live-col-best ${r.bestLapClass} ${pad('bestLap')} live-num">${lapCellContent(r.bestLap.Value ?? '-', view.bestLapSectors === 'on' && r.bestLap.Value ? lapSectorBarsHTML(r.num, bestLapSectors(r.num, r.bestLap.Value)) : '')}</td>`,
+            (r) => `<td class="live-col-best ${r.bestLapClass} ${pad('bestLap')} live-num">${lapCellContent(r.bestLap.Value ?? '-', view.bestLapSectors === 'on' && r.bestLap.Value ? bestLapBarsHTML(r.num, r.bestLap.Value) : '')}</td>`,
             { samples: ['1:40.000'] });
     }
 
     if (cols.lastLap) {
         add(`<th class="${pad('lastLap')} live-num">Last Lap</th>`,
-            (r) => `<td class="${r.retired ? '' : r.lapClass} ${pad('lastLap')} live-num">${r.retired ? '' : lapCellContent(r.lastLap.Value ?? '-', view.lastLapSectors === 'on' && r.lastLap.Value ? lapSectorBarsHTML(r.num, lastLapSectorTimes(r.line)) : '')}</td>`,
+            (r) => `<td class="${r.retired ? '' : r.lapClass} ${pad('lastLap')} live-num">${r.retired ? '' : lapCellContent(r.lastLap.Value ?? '-', view.lastLapSectors === 'on' && r.lastLap.Value ? lastLapBarsHTML(r.num, r.line) : '')}</td>`,
             { samples: ['1:40.000'] });
     }
 
@@ -2161,7 +2220,7 @@ function render() {
             // Whoever has already taken the chequered flag shows their final lap
             // (see relayFinishedLines); everyone else, the live line.
             const shown = shownTimingLine(num, line);
-            rememberBestLapSectors(num, shown);
+            rememberLapBars(num, shown);
             const lastLap = shown.LastLapTime || {};
             const bestLap = shown.BestLapTime || {};
             const bestMs = lapTimeToMs(bestLap.Value);
@@ -4584,13 +4643,15 @@ function currentSessionKind() {
 // How columns are grouped in the panel (the TABLE order is still
 // VIEW_COLUMNS'). Each format option goes right below what it
 // modifies: "Driver names" inside Driver, the Team style below
-// Team, the tyres style below Tyres.
+// Team, the tyres style below Tyres. What Gap and Interval share (decimals,
+// lapped cars, leader) goes below Gap, the column the timed sessions and
+// Glance's phones lean on; it still shows with only Interval on.
 const VIEW_PANEL_GROUPS = [
     { title: 'Driver', keys: ['pos', 'driver', 'number', 'team', 'status'] },
     { title: 'Timing', keys: ['gap', 'interval', 'bestLap', 'lastLap', 'sectors', 'microsectors'] },
     { title: 'Race', keys: ['delta', 'tyres', 'laps'] },
 ];
-const VIEW_OPTION_AFTER = { driver: ['driverName', 'driverColor'], team: ['team'], status: ['statusPlacement'], interval: ['intervalHeader', 'gapDecimals', 'lappedStyle', 'leaderLabel'], bestLap: ['bestLapSectors'], lastLap: ['lastLapSectors'], tyres: ['tyres'] };
+const VIEW_OPTION_AFTER = { driver: ['driverName', 'driverColor'], team: ['team'], status: ['statusPlacement'], gap: ['gapDecimals', 'lappedStyle', 'leaderLabel'], interval: ['intervalHeader'], bestLap: ['bestLapSectors'], lastLap: ['lastLapSectors'], tyres: ['tyres'] };
 
 // One row: name on the left, toggle on the right. The fixed ones
 // (Position, Driver) get a lock instead of the toggle; the ones that don't
@@ -4650,7 +4711,7 @@ function viewOptionHTML(name, view) {
         <div class="lvp-option"${attrs(opt.unlessOn ? { unless: opt.unlessOn } : {})}>
             <span class="lvp-option-label" id="lvp-label-${name}">${opt.label}</span>
             <div class="lvp-segmented" role="radiogroup" aria-labelledby="lvp-label-${name}">
-                ${opt.choices.map(([value, text]) => `
+                ${optionChoices(name, view.kind).map(([value, text]) => `
                     <label class="lvp-seg">
                         <input type="radio" name="lvp-${name}" data-option="${name}" value="${value}"${view[name] === value ? ' checked' : ''}>
                         <span>${text}</span>

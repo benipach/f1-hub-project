@@ -9,10 +9,14 @@
     "dev": "npm run dev -w site",
     "build": "npm run build -w site",
     "preview": "npm run preview -w site",
-    "check": "npm run check --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present"
+    "check": "tsc -p scripts && npm run check --workspaces --if-present",
+    "test": "node --test test/*.test.js && npm run test --workspaces --if-present"
   },
   "dependencies": {
     "cheerio": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.1",
+    "typescript": "~6.0.3"
   }
 }

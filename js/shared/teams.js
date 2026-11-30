@@ -16,7 +16,7 @@
 // trimming from the right never changes the team.
 //
 // It's a classic script (defines globals): loaded with <script defer> before
-// each page's script. scripts/build-careers.js reuses it as-is
+// each page's script. scripts/lib/data.ts (the data build scripts) reuses it as-is
 // so the precomputation and the frontend resolve exactly the same way.
 
 // Abbreviations and names that don't look like the teams.json ID. Everything else is
@@ -33,9 +33,12 @@ const TEAM_SLUG_ALIASES = {
     'mf1':                  'midland',
     'brawn':                'brawn-gp',
     'team-lotus':           'lotus',
+    'lotus-f1':             'lotus-f1-team', // 2012–15, Enstone; trimmed it fell into the classic Team Lotus
     'footwork':             'arrows',
     'euro-brun':            'eurobrun',
     'moda':                 'andrea-moda',
+    'lambo':                'modena',       // 1991: the Modena team raced the Lambo chassis
+    'venturi':              'larrousse',    // 1992: Larrousse ran as Venturi Larrousse
 };
 
 function slugifyTeam(rawTeam) {

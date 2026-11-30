@@ -7,6 +7,7 @@
       "sessions": [
         "fp1",
         "fp2",
+        "qualifying",
         "race"
       ],
       "driverChampion": {
@@ -30,6 +31,7 @@
       "sessions": [
         "fp1",
         "fp2",
+        "qualifying",
         "race"
       ],
       "driverChampion": {
@@ -53,6 +55,7 @@
       "sessions": [
         "fp1",
         "fp2",
+        "qualifying",
         "race"
       ],
       "driverChampion": {
@@ -76,6 +79,7 @@
       "sessions": [
         "fp1",
         "fp2",
+        "qualifying",
         "race"
       ],
       "driverChampion": {
@@ -428,9 +432,9 @@
         "teamName": "Ferrari"
       },
       "teamChampion": {
-        "id": "mclaren",
-        "name": "McLaren",
-        "points": 218
+        "id": "ferrari",
+        "name": "Ferrari",
+        "points": 204
       }
     },
     {
@@ -891,7 +895,7 @@
     {
       "year": 2026,
       "rounds": 23,
-      "raced": 16,
+      "raced": 22,
       "sessions": [
         "fp1",
         "fp2",
@@ -904,15 +908,15 @@
       "driverChampion": {
         "id": "kimi-antonelli",
         "name": "Kimi Antonelli",
-        "points": 320,
-        "wins": 8,
+        "points": 427,
+        "wins": 10,
         "teamId": "mercedes",
         "teamName": "Mercedes-AMG"
       },
       "teamChampion": {
         "id": "mercedes",
         "name": "Mercedes-AMG",
-        "points": 556
+        "points": 709
       }
     }
   ]

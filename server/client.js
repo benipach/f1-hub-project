@@ -14,14 +14,43 @@ import { fileURLToPath } from "url";
 import zlib from "node:zlib";
 import http from "node:http";
 import { updateFinishedLines } from "./finishers.js";
+import { mergeState } from "../js/shared/merge.js";
+import { sendOrDrop } from "./send.js";
+import { startHomeChannel } from "./home.js";
 import { TOPICS } from "./topics.js";
 import { loadSession, playSession, parsePlaybackTime, formatPlaybackTime } from "./replay/session.js";
+import { createRecorder } from "./replay/recorder.js";
 
 const URL = "https://livetiming.formula1.com/signalrcore";
 // The port can be set by the host it's deployed on (Render, Railway,
 // Fly and the like inject PORT); locally it's still 8080, so
 // ws://localhost:8080 doesn't change at all.
 const LOCAL_PORT = Number(process.env.PORT) || 8080;
+
+// ── COMMAND LINE ──────────────────────────────────────────────────────────
+//   node client.js                      live, from F1's feed
+//   node client.js --record <folder>    live, and records every session in the
+//                                       format --replay plays (replay/recorder.js)
+//   node client.js --replay <folder>    plays a recorded session instead (see REPLAY)
+//     --speed 4                         4x (the clock on screen drifts at speeds other than 1)
+//     --from 01:20:00 | start           skip to that point, or to a minute before the green flag
+function readArgs(args) {
+  const value = (name) => {
+    const i = args.indexOf(name);
+    return i >= 0 ? args[i + 1] : undefined;
+  };
+  return {
+    replay: value("--replay"),
+    record: value("--record"),
+    speed: Number(value("--speed") ?? 1),
+    from: value("--from") ?? "0",
+  };
+}
+const args = readArgs(process.argv.slice(2));
+const recorder = args.record ? createRecorder(path.resolve(args.record), TOPICS) : null;
+// Live, recording starts from Subscribe()'s snapshot (see subscribe), so the
+// deltas that arrive just before it don't start a recording of their own.
+let recording = false;
 
 // The topics to subscribe to (and what each one is for) live in topics.js,
 // shared with the replay tools.
@@ -274,10 +303,12 @@ const httpServer = http.createServer((req, res) => {
 const localServer = new WebSocketServer({
   server: httpServer,
   // Compress what goes to the pages (permessage-deflate, which browsers
-  // negotiate on their own). Every update resends its whole topic, and
-  // TimingData alone is ~27 KB about once a second: ~105 MB per hour of
-  // session per page uncompressed, ~20 times less compressed (measured with
-  // replay/ws-stats.js on a replayed race). Messages under 1 KB go as they are.
+  // negotiate on their own). It mattered most when every update resent its
+  // whole topic (TimingData alone is ~27 KB about once a second: ~105 MB
+  // per hour of session per page uncompressed, ~20 times less compressed,
+  // measured with replay/ws-stats.js on a replayed race); pages on ?proto=2
+  // now get deltas (see broadcastFeed), but snapshots and older pages still
+  // benefit. Messages under 1 KB go as they are.
   perMessageDeflate: { threshold: 1024 },
 });
 
@@ -287,11 +318,26 @@ httpServer.listen(LOCAL_PORT, "0.0.0.0", () => {
   console.log(`[local] listening on ws://localhost:${LOCAL_PORT} (health: http://localhost:${LOCAL_PORT}/health)`);
 });
 
-localServer.on("connection", (client) => {
-  console.log("[local] frontend connected");
+localServer.on("connection", (client, req) => {
+  // Pages that connect with ?proto=2 get the feed's deltas as they come
+  // (see broadcastFeed); older pages still get whole topics.
+  const params = new URLSearchParams((req.url || "").split("?")[1]);
+  // The homepage (?proto=home) gets only its small summary, never the feed
+  // (see home.js and homeChannel below).
+  if (params.get("proto") === "home") {
+    client.wantsHome = true;
+    console.log("[local] homepage connected");
+    client.send(homeChannel.hello());
+    client.on("close", () => console.log("[local] homepage disconnected"));
+    return;
+  }
+  client.wantsDeltas = params.get("proto") === "2";
+  // ...and with &gzip=1, snapshots gzipped (see snapshotFor).
+  client.wantsGzip = client.wantsDeltas && params.get("gzip") === "1";
+  console.log(`[local] frontend connected${client.wantsDeltas ? " (deltas)" : ""}${client.wantsGzip ? " (gzip)" : ""}`);
   // Catch the new client up with everything we have so far — frozen
   // results if we're between sessions, live state otherwise.
-  client.send(JSON.stringify({ type: "snapshot", state: getDisplayState() }));
+  client.send(snapshotFor(client, {}));
 
   client.on("close", () => console.log("[local] frontend disconnected"));
 });
@@ -302,13 +348,37 @@ localServer.on("connection", (client) => {
 refreshCurrentGP();
 setInterval(refreshCurrentGP, 15 * 60 * 1000);
 
+// The homepage's summary, once a second when it changed (home.js).
+const homeChannel = startHomeChannel({
+  getState: getDisplayState,
+  clients: () => [...localServer.clients].filter((c) => c.wantsHome && c.readyState === WebSocket.OPEN),
+  send: sendOrDrop,
+});
+
 function broadcast(topic) {
   // With no page open (or while a replay catches up, see startReplay), skip
   // the JSON.stringify of a whole topic: that's what costs here.
   if (catchingUp || !localServer.clients.size) return;
   const payload = JSON.stringify({ type: "update", topic, data: getDisplayState()[topic] });
   for (const client of localServer.clients) {
-    if (client.readyState === WebSocket.OPEN) client.send(payload);
+    if (client.readyState === WebSocket.OPEN && !client.wantsHome) sendOrDrop(client, payload);
+  }
+}
+
+// A topic straight from F1's feed: pages on ?proto=2 get just the delta,
+// which they merge with the same mergeState, so their copy of the state
+// stays identical to this one; older pages get the whole topic, as before.
+// TimingData whole is ~27 KB and, in a race, arrives 10–20 times a second
+// (Render logs, 2026 Brazilian GP); its deltas are a few hundred bytes.
+// While a past session is frozen on screen the feed keeps moving `state`,
+// but nothing on screen changes, so nothing is sent.
+function broadcastFeed(topic, patch) {
+  if (catchingUp || frozen || !localServer.clients.size) return;
+  let delta, whole;
+  for (const client of localServer.clients) {
+    if (client.readyState !== WebSocket.OPEN || client.wantsHome) continue;
+    if (client.wantsDeltas) sendOrDrop(client, delta ??= JSON.stringify({ type: "delta", topic, data: patch }));
+    else sendOrDrop(client, whole ??= JSON.stringify({ type: "update", topic, data: state[topic] }));
   }
 }
 
@@ -317,10 +387,21 @@ function broadcast(topic) {
 // update, since potentially everything changed (e.g. back to empty state).
 function broadcastFullSnapshot() {
   if (catchingUp || !localServer.clients.size) return;
-  const payload = JSON.stringify({ type: "snapshot", state: getDisplayState() });
+  const cache = {};
   for (const client of localServer.clients) {
-    if (client.readyState === WebSocket.OPEN) client.send(payload);
+    if (client.readyState === WebSocket.OPEN && !client.wantsHome) sendOrDrop(client, snapshotFor(client, cache));
   }
+}
+
+// The whole display state for one page: JSON text, or gzipped JSON as a
+// binary frame for pages on &gzip=1. Render's proxy strips permessage-deflate,
+// so without this a snapshot crosses the network whole (~92 KB in a race,
+// ~10 KB gzipped), on every connection and every reconnection.
+// `cache` shares the work between the pages of one broadcast.
+function snapshotFor(client, cache) {
+  cache.json ??= JSON.stringify({ type: "snapshot", state: getDisplayState() });
+  if (!client.wantsGzip) return cache.json;
+  return (cache.gzip ??= zlib.gzipSync(cache.json));
 }
 
 // Catches the 24h expiry even during a quiet period with no incoming
@@ -330,41 +411,6 @@ setInterval(() => {
   updateDisplayState();
   if (wasFrozen && !frozen) broadcastFullSnapshot();
 }, 10 * 60 * 1000);
-
-/**
- * Recursively merges a partial update into the local state.
- * F1's feed sends deltas: only the fields that changed, nested
- * the same way as the full snapshot (e.g. Lines["44"].GapToLeader).
- * Arrays are replaced wholesale (F1 doesn't send array deltas).
- */
-function mergeState(target, patch) {
-  for (const key of Object.keys(patch)) {
-    const value = patch[key];
-    const current = target[key];
-
-    // CAREFUL with arrays: F1 sends some collections as arrays in the
-    // initial snapshot (e.g. TimingAppData.Lines[n].Stints = [{Compound:
-    // "SOFT", ...}]) and their deltas as indexed objects ({"0": {TotalLaps:
-    // 4}}). The previous version excluded arrays from the merge, so the
-    // first delta REPLACED the whole stint and the Compound was lost,
-    // which is why tyres showed up as "unknown" in the table.
-    // Now an object patch is also merged onto an array (numeric indexes
-    // work the same as keys); only a patch that IS an array
-    // replaces it outright, which is how F1 sends complete lists.
-    if (
-      value &&
-      typeof value === "object" &&
-      !Array.isArray(value) &&
-      current &&
-      typeof current === "object"
-    ) {
-      mergeState(current, value);
-    } else {
-      target[key] = value;
-    }
-  }
-  return target;
-}
 
 // Called BEFORE merging a new SessionInfo into `state`: if F1 moved on to
 // another session, the previous one is frozen exactly as it ended, before
@@ -376,7 +422,7 @@ function freezeIfNewSession(sessionInfoPatch) {
   console.log(`[session] new session (key=${nextKey}) not live yet, freezing results of key=${lastLiveKey} for 24h`);
 }
 
-function onUpdate(topic, feedTimestamp) {
+function onUpdate(topic, patch, feedTimestamp) {
   const wasFrozen = !!frozen;
   updateDisplayState();
   updateSessionTiming();
@@ -389,31 +435,7 @@ function onUpdate(topic, feedTimestamp) {
   if (wasFrozen && !frozen) broadcastFullSnapshot();
   else {
     if (finishedChanged) broadcast("FinishedLines");
-    broadcast(topic);
-  }
-
-  if (catchingUp) return;
-
-  // TEMP DEBUG — confirm the real shape of these three topics against your
-  // live feed, then delete these three blocks once verified.
-  if (topic === "ExtrapolatedClock") {
-    console.log("[debug] ExtrapolatedClock:", JSON.stringify(state.ExtrapolatedClock));
-  }
-  if (topic === "SessionData") {
-    console.log("[debug] SessionData:", JSON.stringify(state.SessionData).slice(0, 800));
-  }
-  if (topic === "TrackStatus") {
-    console.log("[debug] TrackStatus:", JSON.stringify(state.TrackStatus));
-  }
-
-  // Sanity check in the console: current gap of the first car in the list.
-  const line = state.TimingData?.Lines;
-  if (topic === "TimingData" && line) {
-    const sample = Object.entries(line)[0];
-    if (sample) {
-      const [num, data] = sample;
-      console.log(`  car #${num} -> gap: ${data.GapToLeader ?? "?"}, laps: ${data.NumberOfLaps ?? "?"}`);
-    }
+    broadcastFeed(topic, patch);
   }
 }
 
@@ -449,10 +471,6 @@ function applyFeedMessage(topic, rawPatch, timestamp) {
   const patch = decodeIfCompressed(topic, rawPatch);
   if (patch == null) return;
 
-  if (topic === "DriverList" && !catchingUp) {
-    console.log("[debug] DriverList raw:", JSON.stringify(patch).slice(0, 1500));
-  }
-
   if (topic === "SessionInfo") freezeIfNewSession(patch);
 
   if (!state[topic]) {
@@ -462,77 +480,111 @@ function applyFeedMessage(topic, rawPatch, timestamp) {
     mergeState(state[topic], patch);
     if (!catchingUp) console.log(`[${timestamp}] ${topic} updated`);
   }
-  onUpdate(topic, timestamp);
+  if (recording) record(() => recorder.record(topic, rawPatch, state));
+  onUpdate(topic, patch, timestamp);
   // A new session can belong to another GP (the first one of the next weekend).
   if (topic === "SessionInfo") refreshCurrentGP();
+}
+
+// A failed write (full disk, folder removed) is reported, but the relay keeps going.
+function record(write) {
+  try {
+    write();
+  } catch (err) {
+    console.error("[record] couldn't write:", err.message);
+  }
 }
 
 // The server invokes a client-side method called "feed" for every update.
 // Args are positional: (topic, data, timestamp).
 connection.on("feed", applyFeedMessage);
 
+// A dropped connection is retried by withAutomaticReconnect. F1 forgets the
+// subscription along with the old connection, so each new one subscribes
+// again: without it the relay stays connected but no "feed" ever arrives.
 connection.onreconnecting((err) => {
   console.log("[ws] reconnecting...", err?.message ?? "");
 });
 
+connection.onreconnected(async () => {
+  console.log("[ws] reconnected");
+  try {
+    await subscribe();
+  } catch (err) {
+    console.error("[ws] couldn't subscribe again:", err.message);
+    connection.stop(); // onclose starts over
+  }
+});
+
+// Closed for good (the automatic retries ran out, or stop() above): start over.
 connection.onclose((err) => {
   console.log("[ws] connection closed.", err?.message ?? "");
+  retry();
 });
+
+function retry() {
+  console.log("Retrying in 5s...");
+  setTimeout(main, 5000);
+}
 
 async function main() {
   try {
     await connection.start();
-    console.log("[ws] connected, subscribing to:", TOPICS.join(", "));
-
-    // Subscribe() itself returns the full current snapshot for every
-    // topic — "feed" only gives deltas AFTER this point. Static or
-    // rarely-changing fields (driver names, starting tyre compound, etc.)
-    // would otherwise never arrive if we joined mid-session.
-    const initial = await connection.invoke("Subscribe", TOPICS);
-    if (initial && typeof initial === "object") {
-      if (initial.SessionInfo) freezeIfNewSession(initial.SessionInfo);
-      for (const topic of Object.keys(initial)) {
-        const decoded = decodeIfCompressed(topic, initial[topic]);
-        if (decoded == null) continue;
-        state[topic] = decoded;
-        console.log(`[state] ${topic} seeded from Subscribe() snapshot`);
-      }
-      // The snapshot overwrites whatever the deltas that arrived
-      // between start() and Subscribe() left behind, so it has to be resent: otherwise
-      // an already connected frontend is stuck with the partial state from before.
-      updateDisplayState();
-      updateSessionTiming();
-      updateFinishedLines(state);
-      // The snapshot replaced SessionInfo: the GP is recomputed before sending,
-      // so the frontend doesn't get the new session with the previous GP.
-      refreshCurrentGP();
-      broadcastFullSnapshot();
-    }
+    console.log("[ws] connected");
   } catch (err) {
     console.error("[main] connection error:", err.message);
-    console.log("Retrying in 5s...");
-    setTimeout(main, 5000);
+    retry();
+    return;
+  }
+  try {
+    await subscribe();
+  } catch (err) {
+    console.error("[main] couldn't subscribe:", err.message);
+    connection.stop(); // onclose starts over
+  }
+}
+
+// Subscribe() returns the full current state of every topic; "feed" only
+// sends deltas after it. Static or rarely-changing fields (driver names,
+// starting tyre compound, etc.) would otherwise never arrive when joining
+// mid-session, or after a reconnect.
+async function subscribe() {
+  console.log("[ws] subscribing to:", TOPICS.join(", "));
+  const initial = await connection.invoke("Subscribe", TOPICS);
+  if (!initial || typeof initial !== "object") return;
+  if (initial.SessionInfo) freezeIfNewSession(initial.SessionInfo);
+  for (const topic of Object.keys(initial)) {
+    const decoded = decodeIfCompressed(topic, initial[topic]);
+    if (decoded == null) continue;
+    state[topic] = decoded;
+    console.log(`[state] ${topic} seeded from Subscribe() snapshot`);
+  }
+  // The snapshot overwrites whatever the deltas that arrived before it left
+  // behind, so it has to be resent: otherwise an already connected frontend
+  // is stuck with the partial state from before.
+  updateDisplayState();
+  updateSessionTiming();
+  updateFinishedLines(state);
+  // The snapshot replaced SessionInfo: the GP is recomputed before sending,
+  // so the frontend doesn't get the new session with the previous GP.
+  refreshCurrentGP();
+  broadcastFullSnapshot();
+  // A replaced state starts a new recording (next to the previous one, after
+  // a reconnect): a replay can only merge, so continuing the old file would
+  // keep whatever the snapshot dropped.
+  if (recorder) {
+    record(() => recorder.restart(state));
+    recording = true;
   }
 }
 
 // ── REPLAY (node client.js --replay <folder>) ─────────────────────────────
-// Plays back a past session downloaded by replay/download.js instead of
-// connecting to F1, so the live page can be worked on any day of the week.
-//   --speed 4               4x (the clock on screen drifts at speeds other than 1)
-//   --from 01:20:00         skip to that point of the recording
-//   --from start            one minute before the session goes green
-// Playback starts when the first page connects.
-function parseReplayArgs(args) {
-  const value = (name) => {
-    const i = args.indexOf(name);
-    return i >= 0 ? args[i + 1] : undefined;
-  };
-  const dir = value("--replay");
-  if (!dir) return null;
-  return { dir: path.resolve(dir), speed: Number(value("--speed") ?? 1), from: value("--from") ?? "0" };
-}
-
-function startReplay({ dir, speed, from }) {
+// Plays back a recorded session instead of connecting to F1, so the live page
+// can be worked on any day of the week. Playback starts when the first page
+// connects. With --record too, the replay is recorded again (that's how the
+// recorder is tested: the copy must play back to the same state).
+function startReplay({ replay, speed, from }) {
+  const dir = path.resolve(replay);
   const session = loadSession(dir, TOPICS);
   const fromMs = from === "start"
     ? Math.max(0, (session.greenOffsetMs ?? 0) - 60_000)
@@ -549,6 +601,7 @@ function startReplay({ dir, speed, from }) {
 
   localServer.once("connection", () => {
     console.log(`[replay] playing from ${formatPlaybackTime(fromMs)} at ${speed}x`);
+    recording = !!recorder;
     catchingUp = fromMs > 0;
     const finishCatchingUp = () => {
       if (!catchingUp) return;
@@ -569,6 +622,5 @@ function startReplay({ dir, speed, from }) {
   });
 }
 
-const replayOptions = parseReplayArgs(process.argv.slice(2));
-if (replayOptions) startReplay(replayOptions);
+if (args.replay) startReplay(args);
 else main();
