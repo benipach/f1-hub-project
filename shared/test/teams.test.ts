@@ -1,6 +1,6 @@
 // The TypeScript resolveTeamId() must answer exactly like the legacy one in
-// js/shared/teams.js, which the old pages and scripts/build-careers.js still
-// use. Rather than a handful of examples, this runs both over every `team`
+// js/shared/teams.js, which the old pages and the data scripts
+// (scripts/lib/data.ts) still use. Rather than a handful of examples, this runs both over every `team`
 // value in the season files, with and without the teams.json catalog.
 
 import { readdirSync, readFileSync } from 'node:fs';
@@ -20,20 +20,11 @@ type LegacyTeams = {
 };
 
 // teams.js is a classic browser script (top-level consts, no exports), so it's
-// evaluated as-is, the same way scripts/build-careers.js loads it.
+// evaluated as-is, the same way scripts/lib/data.ts loads it.
 const legacy = new Function(
     readFileSync(new URL('js/shared/teams.js', ROOT), 'utf8')
         + '\nreturn { resolveTeamId, teamSlug, TEAM_SLUG_ALIASES };',
 )() as LegacyTeams;
-
-// Aliases that reached main with fix/data-catalogs (12/10) but not the legacy
-// file on this branch yet. The big merge brings them; when it does, the
-// "legacy aliases" test below starts failing as a reminder to empty this list.
-const PENDING_FROM_MAIN = ['lambo', 'venturi'];
-
-// Taken before the parity tests add PENDING_FROM_MAIN to the legacy object
-// (describe bodies run at collection time, before any test).
-const legacyAliasKeys = Object.keys(legacy.TEAM_SLUG_ALIASES);
 
 const teams = readJson('data/teams.json') as Record<string, unknown>;
 
@@ -53,24 +44,12 @@ const rawTeams = (() => {
 })();
 
 describe('legacy aliases', () => {
-    it('the port has every alias of the legacy file, with the same target', () => {
-        for (const [alias, id] of Object.entries(legacy.TEAM_SLUG_ALIASES)) {
-            expect(TEAM_SLUG_ALIASES[alias], alias).toBe(id);
-        }
-    });
-
-    it('the legacy file only lacks the aliases still pending from main', () => {
-        const missing = Object.keys(TEAM_SLUG_ALIASES).filter((alias) => !legacyAliasKeys.includes(alias));
-        expect(missing).toEqual(PENDING_FROM_MAIN);
+    it('the port has exactly the aliases of the legacy file, with the same targets', () => {
+        expect({ ...TEAM_SLUG_ALIASES }).toEqual(legacy.TEAM_SLUG_ALIASES);
     });
 });
 
 describe('same answers as js/shared/teams.js', () => {
-    // Compare against the legacy logic with the pending aliases added, so the
-    // only thing under test is the algorithm.
-    const legacyAliases = legacy.TEAM_SLUG_ALIASES;
-    for (const alias of PENDING_FROM_MAIN) legacyAliases[alias] ??= TEAM_SLUG_ALIASES[alias]!;
-
     it('finds the team values in data/', () => {
         expect(rawTeams.length).toBeGreaterThan(150);
     });

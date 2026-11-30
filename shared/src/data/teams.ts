@@ -2,8 +2,8 @@
 //
 // Port of resolveTeamId() in js/shared/teams.js, with the same behaviour
 // (test/teams.test.ts runs both over every team value in data/ and
-// requires the same answer). The legacy file stays as it is while old pages
-// and scripts/build-careers.js still load it.
+// requires the same answer). The legacy file stays as it is while the old
+// pages and the data scripts (scripts/lib/data.ts) still load it.
 //
 // Season files store the team in several ways depending on who loaded the
 // race:
@@ -31,11 +31,10 @@ export const TEAM_SLUG_ALIASES: Readonly<Record<string, string>> = {
     'mf1': 'midland',
     'brawn': 'brawn-gp',
     'team-lotus': 'lotus',
+    'lotus-f1': 'lotus-f1-team', // 2012–15, Enstone; trimmed, it fell into the classic Team Lotus
     'footwork': 'arrows',
     'euro-brun': 'eurobrun',
     'moda': 'andrea-moda',
-    // Added on main by fix/data-catalogs (12/10). The legacy teams.js on
-    // `next` gets them with the big merge; see the parity test.
     'lambo': 'modena', // 1991: the Modena team raced the Lambo chassis
     'venturi': 'larrousse', // 1992: Larrousse ran as Venturi Larrousse
 };

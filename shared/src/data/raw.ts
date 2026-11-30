@@ -15,11 +15,9 @@ import * as z from 'zod';
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const isoDate = z.iso.date();
 
-// Two conventions live side by side: 1990–2025 come from Ergast in UTC
-// ("2025-03-16T04:00:00Z", endDate with milliseconds), while 2026 is written
-// by the OpenF1 adapter in Argentina time (UTC−3) with no offset
-// ("2026-03-08T01:00:00"). `local: true` accepts both.
-const dateTime = z.iso.datetime({ local: true });
+// Always UTC: "2026-03-08T04:00:00Z", or with milliseconds in the end dates
+// Ergast makes up ("2025-03-16T08:00:00.000Z"; see dates.ts).
+const dateTime = z.iso.datetime();
 
 // "1:20.267", and "53.377" for laps under a minute (Sakhir 2020, on
 // Bahrain's outer loop). Also "24:34.899": the whole race in Australia 1991.
@@ -33,10 +31,9 @@ const lapTime = z.string().regex(new RegExp(`^${LAP}$`));
 const GAP = String.raw`\+(?:\d+:\d{2}|\d+)\.\d{3}s?`;
 
 // The race `time` field carries the winner's time, a gap, laps behind or
-// a status. There's no separate status field. Five winners' times only have
-// hours and minutes ("1:31", 1998 and 2002).
+// a status. There's no separate status field.
 const raceTime = z.string().regex(
-    new RegExp(`^(?:\\d+:\\d{2}:\\d{2}\\.\\d{3}|\\d+:\\d{2}|${LAP}|${GAP}|\\+\\d+ Laps?|DNF|DNS|DSQ)$`),
+    new RegExp(`^(?:\\d+:\\d{2}:\\d{2}\\.\\d{3}|${LAP}|${GAP}|\\+\\d+ Laps?|DNF|DNS|DSQ)$`),
 );
 
 // laps is a number up to 2025 and a numeric string in 2026 (OpenF1 adapter).
@@ -156,7 +153,13 @@ export const RawTeams = catalog(
         name: z.string().min(1),
         base: slug.optional(), // a cities.json id
         color: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(),
+        // The lineage: the team this one took over, and the first season under
+        // the new name (Sauber → Alfa Romeo in 2019).
+        predecessors: z.array(z.strictObject({ team: slug, year: z.number().int() })).optional(),
     }),
+).refine(
+    (teams) => Object.values(teams).every((team) => (team.predecessors ?? []).every((p) => p.team in teams)),
+    { message: 'a predecessor is not in teams.json' },
 );
 
 // Covers 154 drivers; results name 156 more who aren't here. One key has a
@@ -248,7 +251,7 @@ export const RawNames = z.strictObject({
     countries: names,
 });
 
-// data/careers.json, written by scripts/build-careers.js from the season
+// data/careers.json, written by scripts/build-careers.ts from the season
 // files: one entry per driver with a race start since 1990, keyed by driver
 // id. What the driver profile reads; checked on 29/10 over all 205 entries.
 const stint = {
@@ -324,7 +327,7 @@ export const RawCareers = z.record(
     }),
 );
 
-// data/seasons-index.json (scripts/build-seasons-index.js): one line per season.
+// data/seasons-index.json (scripts/build-seasons-index.ts): one line per season.
 export const RawSeasonsIndex = z.strictObject({
     seasons: z.array(z.strictObject({
         year: z.number().int(),
