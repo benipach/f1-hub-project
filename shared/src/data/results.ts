@@ -45,8 +45,8 @@ export function parseGap(raw: string): number {
  * status word.
  */
 export type RaceOutcome =
-    /** The winner's total time. null for the five times Ergast cut to "h:mm". */
-    | { readonly kind: 'time'; readonly time: number | null }
+    /** The winner's total time. */
+    | { readonly kind: 'time'; readonly time: number }
     /** Gap to the winner. */
     | { readonly kind: 'gap'; readonly gap: number }
     /**
@@ -58,7 +58,6 @@ export type RaceOutcome =
     | { readonly kind: 'dns' }
     | { readonly kind: 'dsq' };
 
-const CUT_RACE_TIME = /^\d+:\d{2}$/;
 const LAPS_BEHIND = /^\+(\d+) Laps?$/;
 
 /** A race or sprint row's `time` as a RaceOutcome. */
@@ -69,9 +68,9 @@ export function parseRaceOutcome(raw: string): RaceOutcome {
     const lapped = LAPS_BEHIND.exec(raw);
     if (lapped) return { kind: 'lapped', laps: Number(lapped[1]) };
     if (raw.startsWith('+')) return { kind: 'gap', gap: parseGap(raw) };
-    // Fixed in data/ on main (fix/data-catalogs); null until the big merge brings it.
-    if (CUT_RACE_TIME.test(raw)) return { kind: 'time', time: null };
-    return { kind: 'time', time: parseLapTime(raw) };
+    const time = parseLapTime(raw);
+    if (time === null) throw new Error(`Not a race outcome: "${raw}"`);
+    return { kind: 'time', time };
 }
 
 /** The timing fields of a practice row, in either of its two shapes. */

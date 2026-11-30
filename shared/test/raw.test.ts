@@ -63,7 +63,7 @@ describe('the schemas reject what they should', () => {
     const gp = (race: object) => ({
         'australian-gp': {
             round: 1, name: 'Australian Grand Prix', sprint: false, cancelled: false,
-            sessions: { race: { date: '2026-03-08T01:00:00', results: [race] } },
+            sessions: { race: { date: '2026-03-08T04:00:00Z', results: [race] } },
         },
     });
 

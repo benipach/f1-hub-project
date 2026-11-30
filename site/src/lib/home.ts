@@ -138,7 +138,7 @@ export type SeasonPoster = {
 /** "+7.335s", "+1:08.358", "+2 Laps", "DNF", in the page's language. */
 export function outcomeText(outcome: RaceOutcome, { t, plural }: I18n): string {
     switch (outcome.kind) {
-        case 'time': return outcome.time === null ? '—' : formatLapTime(outcome.time);
+        case 'time': return formatLapTime(outcome.time);
         case 'gap': return outcome.gap < 60_000 ? `+${formatLapTime(outcome.gap)}s` : `+${formatLapTime(outcome.gap)}`;
         case 'lapped': return plural(t.outcome.lapped, outcome.laps);
         case 'dnf': return t.outcome.dnf;

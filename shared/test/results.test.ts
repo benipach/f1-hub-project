@@ -121,7 +121,6 @@ describe('parseRaceOutcome', () => {
     it.each([
         ['1:52:32.829', { kind: 'time', time: 6_752_829 }],
         ['24:34.899', { kind: 'time', time: 1_474_899 }],
-        ['1:31', { kind: 'time', time: null }],
         ['+8.685', { kind: 'gap', gap: 8_685 }],
         ['+2.974s', { kind: 'gap', gap: 2_974 }],
         ['+1 Lap', { kind: 'lapped', laps: 1 }],
@@ -146,19 +145,6 @@ describe('parseRaceOutcome', () => {
     it('only the winner has a total time, and every winner has one', () => {
         const off = raced.filter((r) => (parseRaceOutcome(r.row['time'] as string).kind === 'time') !== (r.row['pos'] === 1));
         expect(off.map(where)).toEqual([]);
-    });
-
-    // Fixed on main by fix/data-catalogs (B.4). When the big merge brings
-    // those season files, this fails: then drop the cut-time case from
-    // parseRaceOutcome and this test.
-    it('the only cut winner times are the five still pending from main', () => {
-        const cut = raced.filter((r) => {
-            const outcome = parseRaceOutcome(r.row['time'] as string);
-            return outcome.kind === 'time' && outcome.time === null;
-        });
-        expect(cut.map((r) => `${r.year} ${r.gp}`)).toEqual([
-            '1998 australian-gp', '1998 french-gp', '1998 austrian-gp', '1998 german-gp', '2002 united-states-gp',
-        ]);
     });
 });
 
@@ -195,7 +181,7 @@ describe('practiceBestLaps', () => {
     }
 
     it('finds every practice session', () => {
-        expect(sessions.size).toBe(1755); // on 2026-10-12; grows with each new practice session
+        expect(sessions.size).toBeGreaterThanOrEqual(1765); // on 2026-11-13; grows with each new practice session
     });
 
     // Errors in the source data, not in practiceBestLaps (found 2026-10-12,

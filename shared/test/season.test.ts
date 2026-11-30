@@ -39,11 +39,6 @@ function results(gps: readonly GrandPrix[]): SessionResult[] {
     return gps.flatMap((g) => g.sessions.flatMap((s): readonly SessionResult[] => s.results));
 }
 
-// Teams in the results that aren't in teams.json yet. Added on main by
-// fix/data-catalogs (B.2): when the big merge brings that teams.json, this
-// fails as a reminder to empty the list.
-const TEAMS_PENDING_FROM_MAIN = ['leyton-house', 'leyton-house-ilmor', 'leyton-house-judd', 'onyx', 'onyx-ford'];
-
 describe('every season', () => {
     it('loads, validated and normalized', () => {
         // On 2026-10-12: 37 seasons, 690 GPs, 3,049 sessions, 65,401 results.
@@ -94,9 +89,9 @@ describe('every season', () => {
         }
     });
 
-    it('every team resolves to teams.json, except the ones still pending from main', () => {
+    it('every team resolves to teams.json', () => {
         const unresolved = new Set(results(all).map((r) => r.teamId).filter((id) => !(id in teams)));
-        expect([...unresolved].sort()).toEqual(TEAMS_PENDING_FROM_MAIN);
+        expect([...unresolved].sort()).toEqual([]);
     });
 
     it('2026 weekends with times are sorted by when each session starts', () => {
@@ -131,10 +126,10 @@ describe('Azerbaijan 2026', () => {
 });
 
 describe('historical weekends', () => {
-    it('1998 Australia: the race only has a day, and the cut winner time is null', () => {
+    it('1998 Australia: the race only has a day, and the winner his full time', () => {
         const race = session(gp(1998, 'australian-gp'), 'race');
         expect(race.time).toEqual({ kind: 'date', date: '1998-03-08' });
-        expect(race.results[0]?.outcome).toEqual({ kind: 'time', time: null });
+        expect(race.results[0]?.outcome).toEqual({ kind: 'time', time: 5_505_996 }); // 1:31:45.996
     });
 
     it('2021 Britain (first sprint): undated practice, so the usual order', () => {
