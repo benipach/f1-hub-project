@@ -537,7 +537,8 @@
             "team": "ferrari",
             "laps": 58,
             "pts": 10,
-            "time": "1:34:01.987"
+            "time": "1:34:01.987",
+            "grid": 3
           },
           {
             "pos": 2,
@@ -546,7 +547,8 @@
             "team": "ferrari",
             "laps": 58,
             "pts": 6,
-            "time": "+11.415"
+            "time": "+11.415",
+            "grid": 4
           },
           {
             "pos": 3,
@@ -555,7 +557,8 @@
             "team": "williams",
             "laps": 58,
             "pts": 4,
-            "time": "+20.009"
+            "time": "+20.009",
+            "grid": 11
           },
           {
             "pos": 4,
@@ -564,7 +567,8 @@
             "team": "bar",
             "laps": 58,
             "pts": 3,
-            "time": "+44.447"
+            "time": "+44.447",
+            "grid": 8
           },
           {
             "pos": 5,
@@ -573,7 +577,8 @@
             "team": "benetton",
             "laps": 58,
             "pts": 2,
-            "time": "+45.165"
+            "time": "+45.165",
+            "grid": 9
           },
           {
             "pos": 6,
@@ -582,7 +587,8 @@
             "team": "bar",
             "laps": 58,
             "pts": 1,
-            "time": "+46.468"
+            "time": "+46.468",
+            "grid": 16
           },
           {
             "pos": 7,
@@ -591,7 +597,8 @@
             "team": "benetton",
             "laps": 58,
             "pts": 0,
-            "time": "+46.915"
+            "time": "+46.915",
+            "grid": 14
           },
           {
             "pos": 8,
@@ -600,7 +607,8 @@
             "team": "minardi",
             "laps": 57,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 18
           },
           {
             "pos": 9,
@@ -609,7 +617,8 @@
             "team": "prost",
             "laps": 56,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 15
           },
           {
             "pos": 10,
@@ -618,7 +627,8 @@
             "team": "sauber",
             "laps": 58,
             "pts": 0,
-            "time": "DNF"
+            "time": "DSQ",
+            "grid": 10
           },
           {
             "pos": 11,
@@ -627,7 +637,8 @@
             "team": "williams",
             "laps": 46,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 21
           },
           {
             "pos": 12,
@@ -636,7 +647,8 @@
             "team": "sauber",
             "laps": 41,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 19
           },
           {
             "pos": 13,
@@ -645,7 +657,8 @@
             "team": "minardi",
             "laps": 40,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 22
           },
           {
             "pos": 14,
@@ -654,7 +667,8 @@
             "team": "jordan",
             "laps": 39,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 5
           },
           {
             "pos": 15,
@@ -663,7 +677,8 @@
             "team": "jordan",
             "laps": 35,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 6
           },
           {
             "pos": 16,
@@ -672,7 +687,8 @@
             "team": "prost",
             "laps": 27,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 17
           },
           {
             "pos": 17,
@@ -681,7 +697,8 @@
             "team": "mclaren",
             "laps": 18,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 1
           },
           {
             "pos": 18,
@@ -690,7 +707,8 @@
             "team": "arrows",
             "laps": 16,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 13
           },
           {
             "pos": 19,
@@ -699,7 +717,8 @@
             "team": "mclaren",
             "laps": 11,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 2
           },
           {
             "pos": 20,
@@ -708,7 +727,8 @@
             "team": "arrows",
             "laps": 6,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 12
           },
           {
             "pos": 21,
@@ -717,7 +737,8 @@
             "team": "jaguar",
             "laps": 6,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 7
           },
           {
             "pos": 22,
@@ -726,7 +747,8 @@
             "team": "jaguar",
             "laps": 1,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 20
           }
         ]
       }
@@ -739,6 +761,166 @@
     "sprint": false,
     "cancelled": false,
     "sessions": {
+      "qualifying": {
+        "date": null,
+        "endDate": null,
+        "results": [
+          {
+            "pos": 1,
+            "driver": "mika-hakkinen",
+            "number": 1,
+            "team": "mclaren",
+            "lapTime": "1:14.111"
+          },
+          {
+            "pos": 2,
+            "driver": "david-coulthard",
+            "number": 2,
+            "team": "mclaren",
+            "lapTime": "1:14.285"
+          },
+          {
+            "pos": 3,
+            "driver": "michael-schumacher",
+            "number": 3,
+            "team": "ferrari",
+            "lapTime": "1:14.508"
+          },
+          {
+            "pos": 4,
+            "driver": "rubens-barrichello",
+            "number": 4,
+            "team": "ferrari",
+            "lapTime": "1:14.636"
+          },
+          {
+            "pos": 5,
+            "driver": "giancarlo-fisichella",
+            "number": 11,
+            "team": "benetton",
+            "lapTime": "1:15.375"
+          },
+          {
+            "pos": 6,
+            "driver": "eddie-irvine",
+            "number": 7,
+            "team": "jaguar",
+            "lapTime": "1:15.425"
+          },
+          {
+            "pos": 7,
+            "driver": "heinz-harald-frentzen",
+            "number": 5,
+            "team": "jordan",
+            "lapTime": "1:15.455"
+          },
+          {
+            "pos": 8,
+            "driver": "ricardo-zonta",
+            "number": 23,
+            "team": "bar",
+            "lapTime": "1:15.484"
+          },
+          {
+            "pos": 9,
+            "driver": "jenson-button",
+            "number": 10,
+            "team": "williams",
+            "lapTime": "1:15.490"
+          },
+          {
+            "pos": 10,
+            "driver": "jacques-villeneuve",
+            "number": 22,
+            "team": "bar",
+            "lapTime": "1:15.515"
+          },
+          {
+            "pos": 11,
+            "driver": "ralf-schumacher",
+            "number": 9,
+            "team": "williams",
+            "lapTime": "1:15.561"
+          },
+          {
+            "pos": 12,
+            "driver": "jarno-trulli",
+            "number": 6,
+            "team": "jordan",
+            "lapTime": "1:15.627"
+          },
+          {
+            "pos": 13,
+            "driver": "alexander-wurz",
+            "number": 12,
+            "team": "benetton",
+            "lapTime": "1:15.664"
+          },
+          {
+            "pos": 14,
+            "driver": "jos-verstappen",
+            "number": 19,
+            "team": "arrows",
+            "lapTime": "1:15.704"
+          },
+          {
+            "pos": 15,
+            "driver": "jean-alesi",
+            "number": 14,
+            "team": "prost",
+            "lapTime": "1:15.715"
+          },
+          {
+            "pos": 16,
+            "driver": "pedro-de-la-rosa",
+            "number": 18,
+            "team": "arrows",
+            "lapTime": "1:16.002"
+          },
+          {
+            "pos": 17,
+            "driver": "johnny-herbert",
+            "number": 8,
+            "team": "jaguar",
+            "lapTime": "1:16.250"
+          },
+          {
+            "pos": 18,
+            "driver": "marc-gene",
+            "number": 20,
+            "team": "minardi",
+            "lapTime": "1:16.380"
+          },
+          {
+            "pos": 19,
+            "driver": "nick-heidfeld",
+            "number": 15,
+            "team": "prost",
+            "lapTime": "1:17.112"
+          },
+          {
+            "pos": 20,
+            "driver": "pedro-diniz",
+            "number": 16,
+            "team": "sauber-petronas",
+            "lapTime": "1:17.178"
+          },
+          {
+            "pos": 21,
+            "driver": "gaston-mazzacane",
+            "number": 21,
+            "team": "minardi",
+            "lapTime": "1:17.512"
+          },
+          {
+            "pos": 22,
+            "driver": "mika-salo",
+            "number": 17,
+            "team": "sauber-petronas",
+            "lapTime": "1:18.703"
+          }
+        ]
+      },
       "fp1": {
         "results": [
           {
@@ -1110,7 +1292,8 @@
             "team": "ferrari",
             "laps": 71,
             "pts": 10,
-            "time": "1:31:35.271"
+            "time": "1:31:35.271",
+            "grid": 3
           },
           {
             "pos": 2,
@@ -1119,7 +1302,8 @@
             "team": "benetton",
             "laps": 71,
             "pts": 6,
-            "time": "+39.898"
+            "time": "+39.898",
+            "grid": 5
           },
           {
             "pos": 3,
@@ -1128,7 +1312,8 @@
             "team": "jordan",
             "laps": 71,
             "pts": 4,
-            "time": "+42.268"
+            "time": "+42.268",
+            "grid": 7
           },
           {
             "pos": 4,
@@ -1137,7 +1322,8 @@
             "team": "jordan",
             "laps": 71,
             "pts": 3,
-            "time": "+1:12.780"
+            "time": "+1:12.780",
+            "grid": 12
           },
           {
             "pos": 5,
@@ -1146,7 +1332,8 @@
             "team": "williams",
             "laps": 70,
             "pts": 2,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 11
           },
           {
             "pos": 6,
@@ -1155,7 +1342,8 @@
             "team": "williams",
             "laps": 70,
             "pts": 1,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 9
           },
           {
             "pos": 7,
@@ -1164,7 +1352,8 @@
             "team": "arrows",
             "laps": 70,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 14
           },
           {
             "pos": 8,
@@ -1173,7 +1362,8 @@
             "team": "arrows",
             "laps": 70,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 16
           },
           {
             "pos": 9,
@@ -1182,7 +1372,8 @@
             "team": "bar",
             "laps": 69,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 8
           },
           {
             "pos": 10,
@@ -1191,7 +1382,8 @@
             "team": "minardi",
             "laps": 69,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 20
           },
           {
             "pos": 11,
@@ -1200,7 +1392,8 @@
             "team": "mclaren",
             "laps": 71,
             "pts": 0,
-            "time": "DNF"
+            "time": "DSQ",
+            "grid": 2
           },
           {
             "pos": 12,
@@ -1209,7 +1402,8 @@
             "team": "jaguar",
             "laps": 51,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 17
           },
           {
             "pos": 13,
@@ -1218,7 +1412,8 @@
             "team": "minardi",
             "laps": 31,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 18
           },
           {
             "pos": 14,
@@ -1227,7 +1422,8 @@
             "team": "mclaren",
             "laps": 30,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 1
           },
           {
             "pos": 15,
@@ -1236,7 +1432,8 @@
             "team": "ferrari",
             "laps": 27,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 4
           },
           {
             "pos": 16,
@@ -1245,7 +1442,8 @@
             "team": "jaguar",
             "laps": 20,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 6
           },
           {
             "pos": 17,
@@ -1254,7 +1452,8 @@
             "team": "bar",
             "laps": 16,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 10
           },
           {
             "pos": 18,
@@ -1263,7 +1462,8 @@
             "team": "prost",
             "laps": 11,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 15
           },
           {
             "pos": 19,
@@ -1272,7 +1472,8 @@
             "team": "prost",
             "laps": 9,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 19
           },
           {
             "pos": 20,
@@ -1281,25 +1482,8 @@
             "team": "benetton",
             "laps": 6,
             "pts": 0,
-            "time": "DNF"
-          },
-          {
-            "pos": 21,
-            "driver": "pedro-diniz",
-            "number": 16,
-            "team": "sauber",
-            "laps": 0,
-            "pts": 0,
-            "time": "DNF"
-          },
-          {
-            "pos": 22,
-            "driver": "mika-salo",
-            "number": 17,
-            "team": "sauber",
-            "laps": 0,
-            "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 13
           }
         ]
       }
@@ -1842,7 +2026,8 @@
             "team": "ferrari",
             "laps": 62,
             "pts": 10,
-            "time": "1:31:39.776"
+            "time": "1:31:39.776",
+            "grid": 2
           },
           {
             "pos": 2,
@@ -1851,7 +2036,8 @@
             "team": "mclaren",
             "laps": 62,
             "pts": 6,
-            "time": "+1.168"
+            "time": "+1.168",
+            "grid": 1
           },
           {
             "pos": 3,
@@ -1860,7 +2046,8 @@
             "team": "mclaren",
             "laps": 62,
             "pts": 4,
-            "time": "+51.008"
+            "time": "+51.008",
+            "grid": 3
           },
           {
             "pos": 4,
@@ -1869,7 +2056,8 @@
             "team": "ferrari",
             "laps": 62,
             "pts": 3,
-            "time": "+1:29.276"
+            "time": "+1:29.276",
+            "grid": 4
           },
           {
             "pos": 5,
@@ -1878,7 +2066,8 @@
             "team": "bar",
             "laps": 61,
             "pts": 2,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 9
           },
           {
             "pos": 6,
@@ -1887,7 +2076,8 @@
             "team": "sauber",
             "laps": 61,
             "pts": 1,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 12
           },
           {
             "pos": 7,
@@ -1896,7 +2086,8 @@
             "team": "jaguar",
             "laps": 61,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 7
           },
           {
             "pos": 8,
@@ -1905,7 +2096,8 @@
             "team": "sauber",
             "laps": 61,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 10
           },
           {
             "pos": 9,
@@ -1914,7 +2106,8 @@
             "team": "benetton",
             "laps": 61,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 11
           },
           {
             "pos": 10,
@@ -1923,7 +2116,8 @@
             "team": "jaguar",
             "laps": 61,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 17
           },
           {
             "pos": 11,
@@ -1932,7 +2126,8 @@
             "team": "benetton",
             "laps": 61,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 19
           },
           {
             "pos": 12,
@@ -1941,7 +2136,8 @@
             "team": "bar",
             "laps": 61,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 14
           },
           {
             "pos": 13,
@@ -1950,7 +2146,8 @@
             "team": "minardi",
             "laps": 60,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 20
           },
           {
             "pos": 14,
@@ -1959,7 +2156,8 @@
             "team": "arrows",
             "laps": 59,
             "pts": 0,
-            "time": "+3 Laps"
+            "time": "+3 Laps",
+            "grid": 16
           },
           {
             "pos": 15,
@@ -1968,7 +2166,8 @@
             "team": "jordan",
             "laps": 58,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 8
           },
           {
             "pos": 16,
@@ -1977,7 +2176,8 @@
             "team": "arrows",
             "laps": 49,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 13
           },
           {
             "pos": 17,
@@ -1986,7 +2186,8 @@
             "team": "williams",
             "laps": 45,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 5
           },
           {
             "pos": 18,
@@ -1995,7 +2196,8 @@
             "team": "prost",
             "laps": 25,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 15
           },
           {
             "pos": 19,
@@ -2004,7 +2206,8 @@
             "team": "prost",
             "laps": 22,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 22
           },
           {
             "pos": 20,
@@ -2013,7 +2216,8 @@
             "team": "williams",
             "laps": 5,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 18
           },
           {
             "pos": 21,
@@ -2022,7 +2226,8 @@
             "team": "minardi",
             "laps": 5,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 21
           },
           {
             "pos": 22,
@@ -2031,7 +2236,8 @@
             "team": "jordan",
             "laps": 4,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 6
           }
         ]
       }
@@ -2575,7 +2781,8 @@
             "team": "mclaren",
             "laps": 60,
             "pts": 10,
-            "time": "1:28:50.108"
+            "time": "1:28:50.108",
+            "grid": 4
           },
           {
             "pos": 2,
@@ -2584,7 +2791,8 @@
             "team": "mclaren",
             "laps": 60,
             "pts": 6,
-            "time": "+1.477"
+            "time": "+1.477",
+            "grid": 3
           },
           {
             "pos": 3,
@@ -2593,7 +2801,8 @@
             "team": "ferrari",
             "laps": 60,
             "pts": 4,
-            "time": "+19.917"
+            "time": "+19.917",
+            "grid": 5
           },
           {
             "pos": 4,
@@ -2602,7 +2811,8 @@
             "team": "williams",
             "laps": 60,
             "pts": 3,
-            "time": "+41.312"
+            "time": "+41.312",
+            "grid": 7
           },
           {
             "pos": 5,
@@ -2611,7 +2821,8 @@
             "team": "williams",
             "laps": 60,
             "pts": 2,
-            "time": "+57.759"
+            "time": "+57.759",
+            "grid": 6
           },
           {
             "pos": 6,
@@ -2620,7 +2831,8 @@
             "team": "jordan",
             "laps": 60,
             "pts": 1,
-            "time": "+1:19.273"
+            "time": "+1:19.273",
+            "grid": 11
           },
           {
             "pos": 7,
@@ -2629,7 +2841,8 @@
             "team": "benetton",
             "laps": 59,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 12
           },
           {
             "pos": 8,
@@ -2638,7 +2851,8 @@
             "team": "sauber",
             "laps": 59,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 18
           },
           {
             "pos": 9,
@@ -2647,7 +2861,8 @@
             "team": "benetton",
             "laps": 59,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 20
           },
           {
             "pos": 10,
@@ -2656,7 +2871,8 @@
             "team": "prost",
             "laps": 59,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 15
           },
           {
             "pos": 11,
@@ -2665,7 +2881,8 @@
             "team": "sauber",
             "laps": 59,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 13
           },
           {
             "pos": 12,
@@ -2674,7 +2891,8 @@
             "team": "jaguar",
             "laps": 59,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 14
           },
           {
             "pos": 13,
@@ -2683,7 +2901,8 @@
             "team": "jaguar",
             "laps": 59,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 9
           },
           {
             "pos": 14,
@@ -2692,7 +2911,8 @@
             "team": "minardi",
             "laps": 59,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 21
           },
           {
             "pos": 15,
@@ -2701,7 +2921,8 @@
             "team": "minardi",
             "laps": 59,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 22
           },
           {
             "pos": 16,
@@ -2710,7 +2931,8 @@
             "team": "bar",
             "laps": 56,
             "pts": 0,
-            "time": "+4 Laps"
+            "time": "DNF",
+            "grid": 10
           },
           {
             "pos": 17,
@@ -2719,7 +2941,8 @@
             "team": "jordan",
             "laps": 54,
             "pts": 0,
-            "time": "+6 Laps"
+            "time": "DNF",
+            "grid": 2
           },
           {
             "pos": 18,
@@ -2728,7 +2951,8 @@
             "team": "prost",
             "laps": 51,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 17
           },
           {
             "pos": 19,
@@ -2737,7 +2961,8 @@
             "team": "bar",
             "laps": 36,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 16
           },
           {
             "pos": 20,
@@ -2746,7 +2971,8 @@
             "team": "ferrari",
             "laps": 35,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 1
           },
           {
             "pos": 21,
@@ -2755,7 +2981,8 @@
             "team": "arrows",
             "laps": 26,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 19
           },
           {
             "pos": 22,
@@ -2764,7 +2991,8 @@
             "team": "arrows",
             "laps": 20,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 8
           }
         ]
       }
@@ -2777,6 +3005,166 @@
     "sprint": false,
     "cancelled": false,
     "sessions": {
+      "qualifying": {
+        "date": null,
+        "endDate": null,
+        "results": [
+          {
+            "pos": 1,
+            "driver": "michael-schumacher",
+            "number": 3,
+            "team": "ferrari",
+            "lapTime": "1:20.974"
+          },
+          {
+            "pos": 2,
+            "driver": "mika-hakkinen",
+            "number": 1,
+            "team": "mclaren",
+            "lapTime": "1:21.052"
+          },
+          {
+            "pos": 3,
+            "driver": "rubens-barrichello",
+            "number": 4,
+            "team": "ferrari",
+            "lapTime": "1:21.416"
+          },
+          {
+            "pos": 4,
+            "driver": "david-coulthard",
+            "number": 2,
+            "team": "mclaren",
+            "lapTime": "1:21.422"
+          },
+          {
+            "pos": 5,
+            "driver": "ralf-schumacher",
+            "number": 9,
+            "team": "williams",
+            "lapTime": "1:21.605"
+          },
+          {
+            "pos": 6,
+            "driver": "jacques-villeneuve",
+            "number": 22,
+            "team": "bar",
+            "lapTime": "1:21.963"
+          },
+          {
+            "pos": 7,
+            "driver": "jarno-trulli",
+            "number": 6,
+            "team": "jordan",
+            "lapTime": "1:22.006"
+          },
+          {
+            "pos": 8,
+            "driver": "heinz-harald-frentzen",
+            "number": 5,
+            "team": "jordan",
+            "lapTime": "1:22.135"
+          },
+          {
+            "pos": 9,
+            "driver": "pedro-de-la-rosa",
+            "number": 18,
+            "team": "arrows",
+            "lapTime": "1:22.185"
+          },
+          {
+            "pos": 10,
+            "driver": "eddie-irvine",
+            "number": 7,
+            "team": "jaguar",
+            "lapTime": "1:22.370"
+          },
+          {
+            "pos": 11,
+            "driver": "jenson-button",
+            "number": 10,
+            "team": "williams",
+            "lapTime": "1:22.385"
+          },
+          {
+            "pos": 12,
+            "driver": "jos-verstappen",
+            "number": 19,
+            "team": "arrows",
+            "lapTime": "1:22.421"
+          },
+          {
+            "pos": 13,
+            "driver": "mika-salo",
+            "number": 17,
+            "team": "sauber",
+            "lapTime": "1:22.443"
+          },
+          {
+            "pos": 14,
+            "driver": "giancarlo-fisichella",
+            "number": 11,
+            "team": "benetton",
+            "lapTime": "1:22.569"
+          },
+          {
+            "pos": 15,
+            "driver": "johnny-herbert",
+            "number": 8,
+            "team": "jaguar",
+            "lapTime": "1:22.781"
+          },
+          {
+            "pos": 16,
+            "driver": "pedro-diniz",
+            "number": 16,
+            "team": "sauber",
+            "lapTime": "1:22.841"
+          },
+          {
+            "pos": 17,
+            "driver": "ricardo-zonta",
+            "number": 23,
+            "team": "bar",
+            "lapTime": "1:22.882"
+          },
+          {
+            "pos": 18,
+            "driver": "jean-alesi",
+            "number": 14,
+            "team": "prost",
+            "lapTime": "1:22.894"
+          },
+          {
+            "pos": 19,
+            "driver": "alexander-wurz",
+            "number": 12,
+            "team": "benetton",
+            "lapTime": "1:23.010"
+          },
+          {
+            "pos": 20,
+            "driver": "nick-heidfeld",
+            "number": 15,
+            "team": "prost",
+            "lapTime": "1:23.033"
+          },
+          {
+            "pos": 21,
+            "driver": "marc-gene",
+            "number": 20,
+            "team": "minardi",
+            "lapTime": "1:23.486"
+          },
+          {
+            "pos": 22,
+            "driver": "gaston-mazzacane",
+            "number": 21,
+            "team": "minardi",
+            "lapTime": "1:24.257"
+          }
+        ]
+      },
       "fp1": {
         "results": [
           {
@@ -3148,7 +3536,8 @@
             "team": "mclaren",
             "laps": 65,
             "pts": 10,
-            "time": "1:33:55.390"
+            "time": "1:33:55.390",
+            "grid": 2
           },
           {
             "pos": 2,
@@ -3157,7 +3546,8 @@
             "team": "mclaren",
             "laps": 65,
             "pts": 6,
-            "time": "+16.066"
+            "time": "+16.066",
+            "grid": 4
           },
           {
             "pos": 3,
@@ -3166,7 +3556,8 @@
             "team": "ferrari",
             "laps": 65,
             "pts": 4,
-            "time": "+29.112"
+            "time": "+29.112",
+            "grid": 3
           },
           {
             "pos": 4,
@@ -3175,7 +3566,8 @@
             "team": "williams",
             "laps": 65,
             "pts": 3,
-            "time": "+37.311"
+            "time": "+37.311",
+            "grid": 5
           },
           {
             "pos": 5,
@@ -3184,7 +3576,8 @@
             "team": "ferrari",
             "laps": 65,
             "pts": 2,
-            "time": "+47.983"
+            "time": "+47.983",
+            "grid": 1
           },
           {
             "pos": 6,
@@ -3193,7 +3586,8 @@
             "team": "jordan",
             "laps": 65,
             "pts": 1,
-            "time": "+1:21.925"
+            "time": "+1:21.925",
+            "grid": 8
           },
           {
             "pos": 7,
@@ -3202,7 +3596,8 @@
             "team": "sauber",
             "laps": 64,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 12
           },
           {
             "pos": 8,
@@ -3211,7 +3606,8 @@
             "team": "bar",
             "laps": 64,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 16
           },
           {
             "pos": 9,
@@ -3220,7 +3616,8 @@
             "team": "benetton",
             "laps": 64,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 13
           },
           {
             "pos": 10,
@@ -3229,7 +3626,8 @@
             "team": "benetton",
             "laps": 64,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 18
           },
           {
             "pos": 11,
@@ -3238,7 +3636,8 @@
             "team": "jaguar",
             "laps": 64,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 9
           },
           {
             "pos": 12,
@@ -3247,7 +3646,8 @@
             "team": "jordan",
             "laps": 64,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 7
           },
           {
             "pos": 13,
@@ -3256,7 +3656,8 @@
             "team": "jaguar",
             "laps": 64,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 14
           },
           {
             "pos": 14,
@@ -3265,7 +3666,8 @@
             "team": "minardi",
             "laps": 63,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 20
           },
           {
             "pos": 15,
@@ -3274,7 +3676,8 @@
             "team": "minardi",
             "laps": 63,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 21
           },
           {
             "pos": 16,
@@ -3283,7 +3686,8 @@
             "team": "prost",
             "laps": 62,
             "pts": 0,
-            "time": "+3 Laps"
+            "time": "+3 Laps",
+            "grid": 19
           },
           {
             "pos": 17,
@@ -3292,7 +3696,8 @@
             "team": "williams",
             "laps": 61,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 10
           },
           {
             "pos": 18,
@@ -3301,7 +3706,8 @@
             "team": "arrows",
             "laps": 25,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 11
           },
           {
             "pos": 19,
@@ -3310,7 +3716,8 @@
             "team": "bar",
             "laps": 21,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 6
           },
           {
             "pos": 20,
@@ -3319,7 +3726,8 @@
             "team": "prost",
             "laps": 1,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 17
           },
           {
             "pos": 21,
@@ -3328,7 +3736,8 @@
             "team": "arrows",
             "laps": 1,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 22
           },
           {
             "pos": 22,
@@ -3337,7 +3746,8 @@
             "team": "sauber",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 15
           }
         ]
       }
@@ -3349,6 +3759,159 @@
     "sprint": false,
     "cancelled": false,
     "sessions": {
+      "qualifying": {
+        "date": null,
+        "endDate": null,
+        "results": [
+          {
+            "pos": 1,
+            "driver": "david-coulthard",
+            "number": 2,
+            "team": "mclaren",
+            "lapTime": "1:17.529"
+          },
+          {
+            "pos": 2,
+            "driver": "michael-schumacher",
+            "number": 3,
+            "team": "ferrari",
+            "lapTime": "1:17.667"
+          },
+          {
+            "pos": 3,
+            "driver": "mika-hakkinen",
+            "number": 1,
+            "team": "mclaren",
+            "lapTime": "1:17.785"
+          },
+          {
+            "pos": 4,
+            "driver": "rubens-barrichello",
+            "number": 4,
+            "team": "ferrari",
+            "lapTime": "1:18.227"
+          },
+          {
+            "pos": 5,
+            "driver": "ralf-schumacher",
+            "number": 9,
+            "team": "williams",
+            "lapTime": "1:18.515"
+          },
+          {
+            "pos": 6,
+            "driver": "jarno-trulli",
+            "number": 6,
+            "team": "jordan",
+            "lapTime": "1:18.612"
+          },
+          {
+            "pos": 7,
+            "driver": "giancarlo-fisichella",
+            "number": 11,
+            "team": "benetton",
+            "lapTime": "1:18.697"
+          },
+          {
+            "pos": 8,
+            "driver": "eddie-irvine",
+            "number": 7,
+            "team": "jaguar",
+            "lapTime": "1:18.703"
+          },
+          {
+            "pos": 9,
+            "driver": "jacques-villeneuve",
+            "number": 22,
+            "team": "bar",
+            "lapTime": "1:18.742"
+          },
+          {
+            "pos": 10,
+            "driver": "heinz-harald-frentzen",
+            "number": 5,
+            "team": "jordan",
+            "lapTime": "1:18.830"
+          },
+          {
+            "pos": 11,
+            "driver": "jenson-button",
+            "number": 10,
+            "team": "williams",
+            "lapTime": "1:18.887"
+          },
+          {
+            "pos": 12,
+            "driver": "pedro-de-la-rosa",
+            "number": 18,
+            "team": "arrows",
+            "lapTime": "1:19.024"
+          },
+          {
+            "pos": 13,
+            "driver": "jos-verstappen",
+            "number": 19,
+            "team": "arrows",
+            "lapTime": "1:19.190"
+          },
+          {
+            "pos": 14,
+            "driver": "alexander-wurz",
+            "number": 12,
+            "team": "benetton",
+            "lapTime": "1:19.378"
+          },
+          {
+            "pos": 15,
+            "driver": "pedro-diniz",
+            "number": 16,
+            "team": "sauber",
+            "lapTime": "1:19.422"
+          },
+          {
+            "pos": 16,
+            "driver": "johnny-herbert",
+            "number": 8,
+            "team": "jaguar",
+            "lapTime": "1:19.638"
+          },
+          {
+            "pos": 17,
+            "driver": "jean-alesi",
+            "number": 14,
+            "team": "prost",
+            "lapTime": "1:19.651"
+          },
+          {
+            "pos": 18,
+            "driver": "ricardo-zonta",
+            "number": 23,
+            "team": "bar",
+            "lapTime": "1:19.766"
+          },
+          {
+            "pos": 19,
+            "driver": "mika-salo",
+            "number": 17,
+            "team": "sauber",
+            "lapTime": "1:19.814"
+          },
+          {
+            "pos": 20,
+            "driver": "marc-gene",
+            "number": 20,
+            "team": "minardi",
+            "lapTime": "1:20.162"
+          },
+          {
+            "pos": 21,
+            "driver": "gaston-mazzacane",
+            "number": 21,
+            "team": "minardi",
+            "lapTime": "1:21.015"
+          }
+        ]
+      },
       "fp1": {
         "results": [
           {
@@ -3720,7 +4283,8 @@
             "team": "ferrari",
             "laps": 67,
             "pts": 10,
-            "time": "1:42:00.307"
+            "time": "1:42:00.307",
+            "grid": 2
           },
           {
             "pos": 2,
@@ -3729,7 +4293,8 @@
             "team": "mclaren",
             "laps": 67,
             "pts": 6,
-            "time": "+13.822"
+            "time": "+13.822",
+            "grid": 3
           },
           {
             "pos": 3,
@@ -3738,7 +4303,8 @@
             "team": "mclaren",
             "laps": 66,
             "pts": 4,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 1
           },
           {
             "pos": 4,
@@ -3747,7 +4313,8 @@
             "team": "ferrari",
             "laps": 66,
             "pts": 3,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 4
           },
           {
             "pos": 5,
@@ -3756,7 +4323,8 @@
             "team": "benetton",
             "laps": 66,
             "pts": 2,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 7
           },
           {
             "pos": 6,
@@ -3765,7 +4333,8 @@
             "team": "arrows",
             "laps": 66,
             "pts": 1,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 12
           },
           {
             "pos": 7,
@@ -3774,7 +4343,8 @@
             "team": "sauber",
             "laps": 65,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 15
           },
           {
             "pos": 8,
@@ -3783,7 +4353,8 @@
             "team": "minardi",
             "laps": 65,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 21
           },
           {
             "pos": 9,
@@ -3792,7 +4363,8 @@
             "team": "prost",
             "laps": 65,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 17
           },
           {
             "pos": 10,
@@ -3801,7 +4373,8 @@
             "team": "williams",
             "laps": 62,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 11
           },
           {
             "pos": 11,
@@ -3810,7 +4383,8 @@
             "team": "jaguar",
             "laps": 61,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 16
           },
           {
             "pos": 12,
@@ -3819,7 +4393,8 @@
             "team": "benetton",
             "laps": 61,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 14
           },
           {
             "pos": 13,
@@ -3828,7 +4403,8 @@
             "team": "bar",
             "laps": 51,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 18
           },
           {
             "pos": 14,
@@ -3837,7 +4413,8 @@
             "team": "minardi",
             "laps": 47,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 20
           },
           {
             "pos": 15,
@@ -3846,7 +4423,8 @@
             "team": "bar",
             "laps": 46,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 9
           },
           {
             "pos": 16,
@@ -3855,7 +4433,8 @@
             "team": "jaguar",
             "laps": 29,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 8
           },
           {
             "pos": 17,
@@ -3864,7 +4443,8 @@
             "team": "arrows",
             "laps": 29,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 13
           },
           {
             "pos": 18,
@@ -3873,7 +4453,8 @@
             "team": "williams",
             "laps": 29,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 5
           },
           {
             "pos": 19,
@@ -3882,7 +4463,8 @@
             "team": "sauber",
             "laps": 27,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 19
           },
           {
             "pos": 20,
@@ -3891,7 +4473,8 @@
             "team": "jordan",
             "laps": 2,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 10
           },
           {
             "pos": 21,
@@ -3900,7 +4483,8 @@
             "team": "jordan",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 6
           }
         ]
       }
@@ -3913,6 +4497,166 @@
     "sprint": false,
     "cancelled": false,
     "sessions": {
+      "qualifying": {
+        "date": null,
+        "endDate": null,
+        "results": [
+          {
+            "pos": 1,
+            "driver": "michael-schumacher",
+            "number": 3,
+            "team": "ferrari",
+            "lapTime": "1:19.475"
+          },
+          {
+            "pos": 2,
+            "driver": "jarno-trulli",
+            "number": 6,
+            "team": "jordan",
+            "lapTime": "1:19.746"
+          },
+          {
+            "pos": 3,
+            "driver": "david-coulthard",
+            "number": 2,
+            "team": "mclaren",
+            "lapTime": "1:19.888"
+          },
+          {
+            "pos": 4,
+            "driver": "heinz-harald-frentzen",
+            "number": 5,
+            "team": "jordan",
+            "lapTime": "1:19.961"
+          },
+          {
+            "pos": 5,
+            "driver": "mika-hakkinen",
+            "number": 1,
+            "team": "mclaren",
+            "lapTime": "1:20.241"
+          },
+          {
+            "pos": 6,
+            "driver": "rubens-barrichello",
+            "number": 4,
+            "team": "ferrari",
+            "lapTime": "1:20.416"
+          },
+          {
+            "pos": 7,
+            "driver": "jean-alesi",
+            "number": 14,
+            "team": "prost",
+            "lapTime": "1:20.494"
+          },
+          {
+            "pos": 8,
+            "driver": "giancarlo-fisichella",
+            "number": 11,
+            "team": "benetton",
+            "lapTime": "1:20.703"
+          },
+          {
+            "pos": 9,
+            "driver": "ralf-schumacher",
+            "number": 9,
+            "team": "williams",
+            "lapTime": "1:20.742"
+          },
+          {
+            "pos": 10,
+            "driver": "eddie-irvine",
+            "number": 7,
+            "team": "jaguar",
+            "lapTime": "1:20.743"
+          },
+          {
+            "pos": 11,
+            "driver": "johnny-herbert",
+            "number": 8,
+            "team": "jaguar",
+            "lapTime": "1:20.792"
+          },
+          {
+            "pos": 12,
+            "driver": "alexander-wurz",
+            "number": 12,
+            "team": "benetton",
+            "lapTime": "1:20.871"
+          },
+          {
+            "pos": 13,
+            "driver": "mika-salo",
+            "number": 17,
+            "team": "sauber",
+            "lapTime": "1:21.561"
+          },
+          {
+            "pos": 14,
+            "driver": "jenson-button",
+            "number": 10,
+            "team": "williams",
+            "lapTime": "1:21.605"
+          },
+          {
+            "pos": 15,
+            "driver": "jos-verstappen",
+            "number": 19,
+            "team": "arrows",
+            "lapTime": "1:21.738"
+          },
+          {
+            "pos": 16,
+            "driver": "pedro-de-la-rosa",
+            "number": 18,
+            "team": "arrows",
+            "lapTime": "1:21.832"
+          },
+          {
+            "pos": 17,
+            "driver": "jacques-villeneuve",
+            "number": 22,
+            "team": "bar",
+            "lapTime": "1:21.848"
+          },
+          {
+            "pos": 18,
+            "driver": "nick-heidfeld",
+            "number": 15,
+            "team": "prost",
+            "lapTime": "1:22.017"
+          },
+          {
+            "pos": 19,
+            "driver": "pedro-diniz",
+            "number": 16,
+            "team": "sauber",
+            "lapTime": "1:22.136"
+          },
+          {
+            "pos": 20,
+            "driver": "ricardo-zonta",
+            "number": 23,
+            "team": "bar",
+            "lapTime": "1:22.324"
+          },
+          {
+            "pos": 21,
+            "driver": "marc-gene",
+            "number": 20,
+            "team": "minardi",
+            "lapTime": "1:23.721"
+          },
+          {
+            "pos": 22,
+            "driver": "gaston-mazzacane",
+            "number": 21,
+            "team": "minardi",
+            "lapTime": "1:23.794"
+          }
+        ]
+      },
       "fp1": {
         "results": [
           {
@@ -4284,7 +5028,8 @@
             "team": "mclaren",
             "laps": 78,
             "pts": 10,
-            "time": "1:49:28.213"
+            "time": "1:49:28.213",
+            "grid": 3
           },
           {
             "pos": 2,
@@ -4293,7 +5038,8 @@
             "team": "ferrari",
             "laps": 78,
             "pts": 6,
-            "time": "+15.889"
+            "time": "+15.889",
+            "grid": 6
           },
           {
             "pos": 3,
@@ -4302,7 +5048,8 @@
             "team": "benetton",
             "laps": 78,
             "pts": 4,
-            "time": "+18.522"
+            "time": "+18.522",
+            "grid": 8
           },
           {
             "pos": 4,
@@ -4311,7 +5058,8 @@
             "team": "jaguar",
             "laps": 78,
             "pts": 3,
-            "time": "+1:05.924"
+            "time": "+1:05.924",
+            "grid": 10
           },
           {
             "pos": 5,
@@ -4320,7 +5068,8 @@
             "team": "sauber",
             "laps": 78,
             "pts": 2,
-            "time": "+1:20.775"
+            "time": "+1:20.775",
+            "grid": 13
           },
           {
             "pos": 6,
@@ -4329,7 +5078,8 @@
             "team": "mclaren",
             "laps": 77,
             "pts": 1,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 5
           },
           {
             "pos": 7,
@@ -4338,7 +5088,8 @@
             "team": "bar",
             "laps": 77,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 17
           },
           {
             "pos": 8,
@@ -4347,7 +5098,8 @@
             "team": "prost",
             "laps": 77,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 18
           },
           {
             "pos": 9,
@@ -4356,7 +5108,8 @@
             "team": "jaguar",
             "laps": 76,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 11
           },
           {
             "pos": 10,
@@ -4365,7 +5118,8 @@
             "team": "jordan",
             "laps": 70,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 4
           },
           {
             "pos": 11,
@@ -4374,7 +5128,8 @@
             "team": "arrows",
             "laps": 60,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 15
           },
           {
             "pos": 12,
@@ -4383,7 +5138,8 @@
             "team": "ferrari",
             "laps": 55,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 1
           },
           {
             "pos": 13,
@@ -4392,7 +5148,8 @@
             "team": "bar",
             "laps": 48,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 20
           },
           {
             "pos": 14,
@@ -4401,7 +5158,8 @@
             "team": "williams",
             "laps": 37,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 9
           },
           {
             "pos": 15,
@@ -4410,7 +5168,8 @@
             "team": "jordan",
             "laps": 36,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 2
           },
           {
             "pos": 16,
@@ -4419,7 +5178,8 @@
             "team": "sauber",
             "laps": 30,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 19
           },
           {
             "pos": 17,
@@ -4428,7 +5188,8 @@
             "team": "prost",
             "laps": 29,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 7
           },
           {
             "pos": 18,
@@ -4437,7 +5198,8 @@
             "team": "minardi",
             "laps": 22,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 22
           },
           {
             "pos": 19,
@@ -4446,7 +5208,8 @@
             "team": "minardi",
             "laps": 21,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 21
           },
           {
             "pos": 20,
@@ -4455,7 +5218,8 @@
             "team": "benetton",
             "laps": 18,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 12
           },
           {
             "pos": 21,
@@ -4464,7 +5228,8 @@
             "team": "williams",
             "laps": 16,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 14
           },
           {
             "pos": 22,
@@ -4473,7 +5238,8 @@
             "team": "arrows",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 16
           }
         ]
       }
@@ -4486,6 +5252,166 @@
     "sprint": false,
     "cancelled": false,
     "sessions": {
+      "qualifying": {
+        "date": null,
+        "endDate": null,
+        "results": [
+          {
+            "pos": 1,
+            "driver": "michael-schumacher",
+            "number": 3,
+            "team": "ferrari",
+            "lapTime": "1:18.439"
+          },
+          {
+            "pos": 2,
+            "driver": "david-coulthard",
+            "number": 2,
+            "team": "mclaren",
+            "lapTime": "1:18.537"
+          },
+          {
+            "pos": 3,
+            "driver": "rubens-barrichello",
+            "number": 4,
+            "team": "ferrari",
+            "lapTime": "1:18.801"
+          },
+          {
+            "pos": 4,
+            "driver": "mika-hakkinen",
+            "number": 1,
+            "team": "mclaren",
+            "lapTime": "1:18.985"
+          },
+          {
+            "pos": 5,
+            "driver": "heinz-harald-frentzen",
+            "number": 5,
+            "team": "jordan",
+            "lapTime": "1:19.483"
+          },
+          {
+            "pos": 6,
+            "driver": "jacques-villeneuve",
+            "number": 22,
+            "team": "bar",
+            "lapTime": "1:19.544"
+          },
+          {
+            "pos": 7,
+            "driver": "jarno-trulli",
+            "number": 6,
+            "team": "jordan",
+            "lapTime": "1:19.581"
+          },
+          {
+            "pos": 8,
+            "driver": "ricardo-zonta",
+            "number": 23,
+            "team": "bar",
+            "lapTime": "1:19.742"
+          },
+          {
+            "pos": 9,
+            "driver": "pedro-de-la-rosa",
+            "number": 18,
+            "team": "arrows",
+            "lapTime": "1:19.912"
+          },
+          {
+            "pos": 10,
+            "driver": "giancarlo-fisichella",
+            "number": 11,
+            "team": "benetton",
+            "lapTime": "1:19.932"
+          },
+          {
+            "pos": 11,
+            "driver": "johnny-herbert",
+            "number": 8,
+            "team": "jaguar",
+            "lapTime": "1:19.954"
+          },
+          {
+            "pos": 12,
+            "driver": "ralf-schumacher",
+            "number": 9,
+            "team": "williams",
+            "lapTime": "1:20.073"
+          },
+          {
+            "pos": 13,
+            "driver": "jos-verstappen",
+            "number": 19,
+            "team": "arrows",
+            "lapTime": "1:20.107"
+          },
+          {
+            "pos": 14,
+            "driver": "alexander-wurz",
+            "number": 12,
+            "team": "benetton",
+            "lapTime": "1:20.113"
+          },
+          {
+            "pos": 15,
+            "driver": "mika-salo",
+            "number": 17,
+            "team": "sauber",
+            "lapTime": "1:20.445"
+          },
+          {
+            "pos": 16,
+            "driver": "eddie-irvine",
+            "number": 7,
+            "team": "jaguar",
+            "lapTime": "1:20.500"
+          },
+          {
+            "pos": 17,
+            "driver": "jean-alesi",
+            "number": 14,
+            "team": "prost",
+            "lapTime": "1:20.512"
+          },
+          {
+            "pos": 18,
+            "driver": "jenson-button",
+            "number": 10,
+            "team": "williams",
+            "lapTime": "1:20.534"
+          },
+          {
+            "pos": 19,
+            "driver": "pedro-diniz",
+            "number": 16,
+            "team": "sauber",
+            "lapTime": "1:20.692"
+          },
+          {
+            "pos": 20,
+            "driver": "marc-gene",
+            "number": 20,
+            "team": "minardi",
+            "lapTime": "1:21.058"
+          },
+          {
+            "pos": 21,
+            "driver": "nick-heidfeld",
+            "number": 15,
+            "team": "prost",
+            "lapTime": "1:21.680"
+          },
+          {
+            "pos": 22,
+            "driver": "gaston-mazzacane",
+            "number": 21,
+            "team": "minardi",
+            "lapTime": "1:22.091"
+          }
+        ]
+      },
       "fp1": {
         "results": [
           {
@@ -4857,7 +5783,8 @@
             "team": "ferrari",
             "laps": 69,
             "pts": 10,
-            "time": "1:41:12.313"
+            "time": "1:41:12.313",
+            "grid": 1
           },
           {
             "pos": 2,
@@ -4866,7 +5793,8 @@
             "team": "ferrari",
             "laps": 69,
             "pts": 6,
-            "time": "+0.174"
+            "time": "+0.174",
+            "grid": 3
           },
           {
             "pos": 3,
@@ -4875,7 +5803,8 @@
             "team": "benetton",
             "laps": 69,
             "pts": 4,
-            "time": "+15.365"
+            "time": "+15.365",
+            "grid": 10
           },
           {
             "pos": 4,
@@ -4884,7 +5813,8 @@
             "team": "mclaren",
             "laps": 69,
             "pts": 3,
-            "time": "+18.561"
+            "time": "+18.561",
+            "grid": 4
           },
           {
             "pos": 5,
@@ -4893,7 +5823,8 @@
             "team": "arrows",
             "laps": 69,
             "pts": 2,
-            "time": "+52.208"
+            "time": "+52.208",
+            "grid": 13
           },
           {
             "pos": 6,
@@ -4902,7 +5833,8 @@
             "team": "jordan",
             "laps": 69,
             "pts": 1,
-            "time": "+1:01.687"
+            "time": "+1:01.687",
+            "grid": 7
           },
           {
             "pos": 7,
@@ -4911,7 +5843,8 @@
             "team": "mclaren",
             "laps": 69,
             "pts": 0,
-            "time": "+1:02.216"
+            "time": "+1:02.216",
+            "grid": 2
           },
           {
             "pos": 8,
@@ -4920,7 +5853,8 @@
             "team": "bar",
             "laps": 69,
             "pts": 0,
-            "time": "+1:10.455"
+            "time": "+1:10.455",
+            "grid": 8
           },
           {
             "pos": 9,
@@ -4929,7 +5863,8 @@
             "team": "benetton",
             "laps": 69,
             "pts": 0,
-            "time": "+1:19.899"
+            "time": "+1:19.899",
+            "grid": 14
           },
           {
             "pos": 10,
@@ -4938,7 +5873,8 @@
             "team": "sauber",
             "laps": 69,
             "pts": 0,
-            "time": "+1:54.544"
+            "time": "+1:54.544",
+            "grid": 19
           },
           {
             "pos": 11,
@@ -4947,7 +5883,8 @@
             "team": "williams",
             "laps": 68,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 18
           },
           {
             "pos": 12,
@@ -4956,7 +5893,8 @@
             "team": "minardi",
             "laps": 68,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 22
           },
           {
             "pos": 13,
@@ -4965,7 +5903,8 @@
             "team": "jaguar",
             "laps": 66,
             "pts": 0,
-            "time": "+3 Laps"
+            "time": "+3 Laps",
+            "grid": 16
           },
           {
             "pos": 14,
@@ -4974,7 +5913,8 @@
             "team": "williams",
             "laps": 64,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 12
           },
           {
             "pos": 15,
@@ -4983,7 +5923,8 @@
             "team": "bar",
             "laps": 64,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 6
           },
           {
             "pos": 16,
@@ -4992,7 +5933,8 @@
             "team": "minardi",
             "laps": 64,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 20
           },
           {
             "pos": 17,
@@ -5001,7 +5943,8 @@
             "team": "arrows",
             "laps": 48,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 9
           },
           {
             "pos": 18,
@@ -5010,7 +5953,8 @@
             "team": "sauber",
             "laps": 42,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 15
           },
           {
             "pos": 19,
@@ -5019,7 +5963,8 @@
             "team": "prost",
             "laps": 38,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 17
           },
           {
             "pos": 20,
@@ -5028,7 +5973,8 @@
             "team": "prost",
             "laps": 34,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 21
           },
           {
             "pos": 21,
@@ -5037,7 +5983,8 @@
             "team": "jordan",
             "laps": 32,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 5
           },
           {
             "pos": 22,
@@ -5046,7 +5993,8 @@
             "team": "jaguar",
             "laps": 14,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 11
           }
         ]
       }
@@ -5058,6 +6006,166 @@
     "sprint": false,
     "cancelled": false,
     "sessions": {
+      "qualifying": {
+        "date": null,
+        "endDate": null,
+        "results": [
+          {
+            "pos": 1,
+            "driver": "michael-schumacher",
+            "number": 3,
+            "team": "ferrari",
+            "lapTime": "1:15.632"
+          },
+          {
+            "pos": 2,
+            "driver": "david-coulthard",
+            "number": 2,
+            "team": "mclaren",
+            "lapTime": "1:15.734"
+          },
+          {
+            "pos": 3,
+            "driver": "rubens-barrichello",
+            "number": 4,
+            "team": "ferrari",
+            "lapTime": "1:16.047"
+          },
+          {
+            "pos": 4,
+            "driver": "mika-hakkinen",
+            "number": 1,
+            "team": "mclaren",
+            "lapTime": "1:16.050"
+          },
+          {
+            "pos": 5,
+            "driver": "ralf-schumacher",
+            "number": 9,
+            "team": "williams",
+            "lapTime": "1:16.291"
+          },
+          {
+            "pos": 6,
+            "driver": "eddie-irvine",
+            "number": 7,
+            "team": "jaguar",
+            "lapTime": "1:16.399"
+          },
+          {
+            "pos": 7,
+            "driver": "jacques-villeneuve",
+            "number": 22,
+            "team": "bar",
+            "lapTime": "1:16.653"
+          },
+          {
+            "pos": 8,
+            "driver": "heinz-harald-frentzen",
+            "number": 5,
+            "team": "jordan",
+            "lapTime": "1:16.658"
+          },
+          {
+            "pos": 9,
+            "driver": "jarno-trulli",
+            "number": 6,
+            "team": "jordan",
+            "lapTime": "1:16.669"
+          },
+          {
+            "pos": 10,
+            "driver": "jenson-button",
+            "number": 10,
+            "team": "williams",
+            "lapTime": "1:16.905"
+          },
+          {
+            "pos": 11,
+            "driver": "johnny-herbert",
+            "number": 8,
+            "team": "jaguar",
+            "lapTime": "1:17.176"
+          },
+          {
+            "pos": 12,
+            "driver": "mika-salo",
+            "number": 17,
+            "team": "sauber",
+            "lapTime": "1:17.223"
+          },
+          {
+            "pos": 13,
+            "driver": "pedro-de-la-rosa",
+            "number": 18,
+            "team": "arrows",
+            "lapTime": "1:17.279"
+          },
+          {
+            "pos": 14,
+            "driver": "giancarlo-fisichella",
+            "number": 11,
+            "team": "benetton",
+            "lapTime": "1:17.317"
+          },
+          {
+            "pos": 15,
+            "driver": "pedro-diniz",
+            "number": 16,
+            "team": "sauber",
+            "lapTime": "1:17.361"
+          },
+          {
+            "pos": 16,
+            "driver": "nick-heidfeld",
+            "number": 15,
+            "team": "prost",
+            "lapTime": "1:17.374"
+          },
+          {
+            "pos": 17,
+            "driver": "alexander-wurz",
+            "number": 12,
+            "team": "benetton",
+            "lapTime": "1:17.408"
+          },
+          {
+            "pos": 18,
+            "driver": "jean-alesi",
+            "number": 14,
+            "team": "prost",
+            "lapTime": "1:17.569"
+          },
+          {
+            "pos": 19,
+            "driver": "ricardo-zonta",
+            "number": 23,
+            "team": "bar",
+            "lapTime": "1:17.668"
+          },
+          {
+            "pos": 20,
+            "driver": "jos-verstappen",
+            "number": 19,
+            "team": "arrows",
+            "lapTime": "1:17.933"
+          },
+          {
+            "pos": 21,
+            "driver": "marc-gene",
+            "number": 20,
+            "team": "minardi",
+            "lapTime": "1:18.130"
+          },
+          {
+            "pos": 22,
+            "driver": "gaston-mazzacane",
+            "number": 21,
+            "team": "minardi",
+            "lapTime": "1:18.302"
+          }
+        ]
+      },
       "fp1": {
         "results": [
           {
@@ -5429,7 +6537,8 @@
             "team": "mclaren",
             "laps": 72,
             "pts": 10,
-            "time": "1:38:05.538"
+            "time": "1:38:05.538",
+            "grid": 2
           },
           {
             "pos": 2,
@@ -5438,7 +6547,8 @@
             "team": "mclaren",
             "laps": 72,
             "pts": 6,
-            "time": "+14.748"
+            "time": "+14.748",
+            "grid": 4
           },
           {
             "pos": 3,
@@ -5447,7 +6557,8 @@
             "team": "ferrari",
             "laps": 72,
             "pts": 4,
-            "time": "+32.409"
+            "time": "+32.409",
+            "grid": 3
           },
           {
             "pos": 4,
@@ -5456,7 +6567,8 @@
             "team": "bar",
             "laps": 72,
             "pts": 3,
-            "time": "+1:01.322"
+            "time": "+1:01.322",
+            "grid": 7
           },
           {
             "pos": 5,
@@ -5465,7 +6577,8 @@
             "team": "williams",
             "laps": 72,
             "pts": 2,
-            "time": "+1:03.981"
+            "time": "+1:03.981",
+            "grid": 5
           },
           {
             "pos": 6,
@@ -5474,7 +6587,8 @@
             "team": "jordan",
             "laps": 72,
             "pts": 1,
-            "time": "+1:15.605"
+            "time": "+1:15.605",
+            "grid": 9
           },
           {
             "pos": 7,
@@ -5483,7 +6597,8 @@
             "team": "jordan",
             "laps": 71,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 8
           },
           {
             "pos": 8,
@@ -5492,7 +6607,8 @@
             "team": "williams",
             "laps": 71,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 10
           },
           {
             "pos": 9,
@@ -5501,7 +6617,8 @@
             "team": "benetton",
             "laps": 71,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 14
           },
           {
             "pos": 10,
@@ -5510,7 +6627,8 @@
             "team": "sauber",
             "laps": 71,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 12
           },
           {
             "pos": 11,
@@ -5519,7 +6637,8 @@
             "team": "sauber",
             "laps": 71,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 15
           },
           {
             "pos": 12,
@@ -5528,7 +6647,8 @@
             "team": "prost",
             "laps": 71,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 16
           },
           {
             "pos": 13,
@@ -5537,7 +6657,8 @@
             "team": "jaguar",
             "laps": 70,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 6
           },
           {
             "pos": 14,
@@ -5546,7 +6667,8 @@
             "team": "prost",
             "laps": 70,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 18
           },
           {
             "pos": 15,
@@ -5555,7 +6677,8 @@
             "team": "minardi",
             "laps": 70,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 21
           },
           {
             "pos": 16,
@@ -5564,7 +6687,8 @@
             "team": "ferrari",
             "laps": 58,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 1
           },
           {
             "pos": 17,
@@ -5573,7 +6697,8 @@
             "team": "arrows",
             "laps": 45,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 13
           },
           {
             "pos": 18,
@@ -5582,7 +6707,8 @@
             "team": "benetton",
             "laps": 34,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 17
           },
           {
             "pos": 19,
@@ -5591,7 +6717,8 @@
             "team": "minardi",
             "laps": 31,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 22
           },
           {
             "pos": 20,
@@ -5600,7 +6727,8 @@
             "team": "arrows",
             "laps": 25,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 20
           },
           {
             "pos": 21,
@@ -5609,7 +6737,8 @@
             "team": "jaguar",
             "laps": 20,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 11
           },
           {
             "pos": 22,
@@ -5618,7 +6747,8 @@
             "team": "bar",
             "laps": 16,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 19
           }
         ]
       }
@@ -5631,6 +6761,166 @@
     "sprint": false,
     "cancelled": false,
     "sessions": {
+      "qualifying": {
+        "date": null,
+        "endDate": null,
+        "results": [
+          {
+            "pos": 1,
+            "driver": "mika-hakkinen",
+            "number": 1,
+            "team": "mclaren",
+            "lapTime": "1:10.410"
+          },
+          {
+            "pos": 2,
+            "driver": "david-coulthard",
+            "number": 2,
+            "team": "mclaren",
+            "lapTime": "1:10.795"
+          },
+          {
+            "pos": 3,
+            "driver": "rubens-barrichello",
+            "number": 4,
+            "team": "ferrari",
+            "lapTime": "1:10.844"
+          },
+          {
+            "pos": 4,
+            "driver": "michael-schumacher",
+            "number": 3,
+            "team": "ferrari",
+            "lapTime": "1:11.046"
+          },
+          {
+            "pos": 5,
+            "driver": "jarno-trulli",
+            "number": 6,
+            "team": "jordan",
+            "lapTime": "1:11.640"
+          },
+          {
+            "pos": 6,
+            "driver": "ricardo-zonta",
+            "number": 23,
+            "team": "bar",
+            "lapTime": "1:11.647"
+          },
+          {
+            "pos": 7,
+            "driver": "jacques-villeneuve",
+            "number": 22,
+            "team": "bar",
+            "lapTime": "1:11.649"
+          },
+          {
+            "pos": 8,
+            "driver": "giancarlo-fisichella",
+            "number": 11,
+            "team": "benetton",
+            "lapTime": "1:11.658"
+          },
+          {
+            "pos": 9,
+            "driver": "mika-salo",
+            "number": 17,
+            "team": "sauber",
+            "lapTime": "1:11.761"
+          },
+          {
+            "pos": 10,
+            "driver": "jos-verstappen",
+            "number": 19,
+            "team": "arrows",
+            "lapTime": "1:11.905"
+          },
+          {
+            "pos": 11,
+            "driver": "pedro-diniz",
+            "number": 16,
+            "team": "sauber",
+            "lapTime": "1:11.931"
+          },
+          {
+            "pos": 12,
+            "driver": "pedro-de-la-rosa",
+            "number": 18,
+            "team": "arrows",
+            "lapTime": "1:11.978"
+          },
+          {
+            "pos": 13,
+            "driver": "nick-heidfeld",
+            "number": 15,
+            "team": "prost",
+            "lapTime": "1:12.037"
+          },
+          {
+            "pos": 14,
+            "driver": "alexander-wurz",
+            "number": 12,
+            "team": "benetton",
+            "lapTime": "1:12.038"
+          },
+          {
+            "pos": 15,
+            "driver": "heinz-harald-frentzen",
+            "number": 5,
+            "team": "jordan",
+            "lapTime": "1:12.043"
+          },
+          {
+            "pos": 16,
+            "driver": "johnny-herbert",
+            "number": 8,
+            "team": "jaguar",
+            "lapTime": "1:12.238"
+          },
+          {
+            "pos": 17,
+            "driver": "jean-alesi",
+            "number": 14,
+            "team": "prost",
+            "lapTime": "1:12.304"
+          },
+          {
+            "pos": 18,
+            "driver": "jenson-button",
+            "number": 10,
+            "team": "williams",
+            "lapTime": "1:12.337"
+          },
+          {
+            "pos": 19,
+            "driver": "ralf-schumacher",
+            "number": 9,
+            "team": "williams",
+            "lapTime": "1:12.347"
+          },
+          {
+            "pos": 20,
+            "driver": "marc-gene",
+            "number": 20,
+            "team": "minardi",
+            "lapTime": "1:12.722"
+          },
+          {
+            "pos": 21,
+            "driver": "luciano-burti",
+            "number": 7,
+            "team": "jaguar",
+            "lapTime": "1:12.822"
+          },
+          {
+            "pos": 22,
+            "driver": "gaston-mazzacane",
+            "number": 21,
+            "team": "minardi",
+            "lapTime": "1:13.419"
+          }
+        ]
+      },
       "fp1": {
         "results": [
           {
@@ -6002,7 +7292,8 @@
             "team": "mclaren",
             "laps": 71,
             "pts": 10,
-            "time": "1:28:15.818"
+            "time": "1:28:15.818",
+            "grid": 1
           },
           {
             "pos": 2,
@@ -6011,7 +7302,8 @@
             "team": "mclaren",
             "laps": 71,
             "pts": 6,
-            "time": "+12.535"
+            "time": "+12.535",
+            "grid": 2
           },
           {
             "pos": 3,
@@ -6020,7 +7312,8 @@
             "team": "ferrari",
             "laps": 71,
             "pts": 4,
-            "time": "+30.795"
+            "time": "+30.795",
+            "grid": 3
           },
           {
             "pos": 4,
@@ -6029,7 +7322,8 @@
             "team": "bar",
             "laps": 70,
             "pts": 3,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 7
           },
           {
             "pos": 5,
@@ -6038,7 +7332,8 @@
             "team": "williams",
             "laps": 70,
             "pts": 2,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 18
           },
           {
             "pos": 6,
@@ -6047,7 +7342,8 @@
             "team": "sauber",
             "laps": 70,
             "pts": 1,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 9
           },
           {
             "pos": 7,
@@ -6056,7 +7352,8 @@
             "team": "jaguar",
             "laps": 70,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 16
           },
           {
             "pos": 8,
@@ -6065,7 +7362,8 @@
             "team": "minardi",
             "laps": 70,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 20
           },
           {
             "pos": 9,
@@ -6074,7 +7372,8 @@
             "team": "sauber",
             "laps": 70,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 11
           },
           {
             "pos": 10,
@@ -6083,7 +7382,8 @@
             "team": "benetton",
             "laps": 70,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 14
           },
           {
             "pos": 11,
@@ -6092,7 +7392,8 @@
             "team": "jaguar",
             "laps": 69,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 21
           },
           {
             "pos": 12,
@@ -6101,7 +7402,8 @@
             "team": "minardi",
             "laps": 68,
             "pts": 0,
-            "time": "+3 Laps"
+            "time": "+3 Laps",
+            "grid": 22
           },
           {
             "pos": 13,
@@ -6110,7 +7412,8 @@
             "team": "bar",
             "laps": 58,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 6
           },
           {
             "pos": 14,
@@ -6119,7 +7422,8 @@
             "team": "williams",
             "laps": 52,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 19
           },
           {
             "pos": 15,
@@ -6128,7 +7432,8 @@
             "team": "prost",
             "laps": 41,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 13
           },
           {
             "pos": 16,
@@ -6137,7 +7442,8 @@
             "team": "prost",
             "laps": 41,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 17
           },
           {
             "pos": 17,
@@ -6146,7 +7452,8 @@
             "team": "arrows",
             "laps": 32,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 12
           },
           {
             "pos": 18,
@@ -6155,7 +7462,8 @@
             "team": "arrows",
             "laps": 14,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 10
           },
           {
             "pos": 19,
@@ -6164,7 +7472,8 @@
             "team": "jordan",
             "laps": 4,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 15
           },
           {
             "pos": 20,
@@ -6173,7 +7482,8 @@
             "team": "ferrari",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 4
           },
           {
             "pos": 21,
@@ -6182,7 +7492,8 @@
             "team": "jordan",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 5
           },
           {
             "pos": 22,
@@ -6191,7 +7502,8 @@
             "team": "benetton",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 8
           }
         ]
       }
@@ -6203,6 +7515,166 @@
     "sprint": false,
     "cancelled": false,
     "sessions": {
+      "qualifying": {
+        "date": null,
+        "endDate": null,
+        "results": [
+          {
+            "pos": 1,
+            "driver": "david-coulthard",
+            "number": 2,
+            "team": "mclaren",
+            "lapTime": "1:45.697"
+          },
+          {
+            "pos": 2,
+            "driver": "michael-schumacher",
+            "number": 3,
+            "team": "ferrari",
+            "lapTime": "1:47.063"
+          },
+          {
+            "pos": 3,
+            "driver": "giancarlo-fisichella",
+            "number": 11,
+            "team": "benetton",
+            "lapTime": "1:47.130"
+          },
+          {
+            "pos": 4,
+            "driver": "mika-hakkinen",
+            "number": 1,
+            "team": "mclaren",
+            "lapTime": "1:47.162"
+          },
+          {
+            "pos": 5,
+            "driver": "pedro-de-la-rosa",
+            "number": 18,
+            "team": "arrows",
+            "lapTime": "1:47.786"
+          },
+          {
+            "pos": 6,
+            "driver": "jarno-trulli",
+            "number": 6,
+            "team": "jordan",
+            "lapTime": "1:47.833"
+          },
+          {
+            "pos": 7,
+            "driver": "alexander-wurz",
+            "number": 12,
+            "team": "benetton",
+            "lapTime": "1:48.037"
+          },
+          {
+            "pos": 8,
+            "driver": "johnny-herbert",
+            "number": 8,
+            "team": "jaguar",
+            "lapTime": "1:48.078"
+          },
+          {
+            "pos": 9,
+            "driver": "jacques-villeneuve",
+            "number": 22,
+            "team": "bar",
+            "lapTime": "1:48.121"
+          },
+          {
+            "pos": 10,
+            "driver": "eddie-irvine",
+            "number": 7,
+            "team": "jaguar",
+            "lapTime": "1:48.305"
+          },
+          {
+            "pos": 11,
+            "driver": "jos-verstappen",
+            "number": 19,
+            "team": "arrows",
+            "lapTime": "1:48.321"
+          },
+          {
+            "pos": 12,
+            "driver": "ricardo-zonta",
+            "number": 23,
+            "team": "bar",
+            "lapTime": "1:48.665"
+          },
+          {
+            "pos": 13,
+            "driver": "nick-heidfeld",
+            "number": 15,
+            "team": "prost",
+            "lapTime": "1:48.690"
+          },
+          {
+            "pos": 14,
+            "driver": "ralf-schumacher",
+            "number": 9,
+            "team": "williams",
+            "lapTime": "1:48.841"
+          },
+          {
+            "pos": 15,
+            "driver": "mika-salo",
+            "number": 17,
+            "team": "sauber",
+            "lapTime": "1:49.204"
+          },
+          {
+            "pos": 16,
+            "driver": "jenson-button",
+            "number": 10,
+            "team": "williams",
+            "lapTime": "1:49.215"
+          },
+          {
+            "pos": 17,
+            "driver": "heinz-harald-frentzen",
+            "number": 5,
+            "team": "jordan",
+            "lapTime": "1:49.280"
+          },
+          {
+            "pos": 18,
+            "driver": "rubens-barrichello",
+            "number": 4,
+            "team": "ferrari",
+            "lapTime": "1:49.544"
+          },
+          {
+            "pos": 19,
+            "driver": "pedro-diniz",
+            "number": 16,
+            "team": "sauber",
+            "lapTime": "1:49.936"
+          },
+          {
+            "pos": 20,
+            "driver": "jean-alesi",
+            "number": 14,
+            "team": "prost",
+            "lapTime": "1:50.289"
+          },
+          {
+            "pos": 21,
+            "driver": "gaston-mazzacane",
+            "number": 21,
+            "team": "minardi",
+            "lapTime": "1:51.611"
+          },
+          {
+            "pos": 22,
+            "driver": "marc-gene",
+            "number": 20,
+            "team": "minardi",
+            "lapTime": "1:53.094"
+          }
+        ]
+      },
       "fp1": {
         "results": [
           {
@@ -6574,7 +8046,8 @@
             "team": "ferrari",
             "laps": 45,
             "pts": 10,
-            "time": "1:25:34.418"
+            "time": "1:25:34.418",
+            "grid": 18
           },
           {
             "pos": 2,
@@ -6583,7 +8056,8 @@
             "team": "mclaren",
             "laps": 45,
             "pts": 6,
-            "time": "+7.452"
+            "time": "+7.452",
+            "grid": 4
           },
           {
             "pos": 3,
@@ -6592,7 +8066,8 @@
             "team": "mclaren",
             "laps": 45,
             "pts": 4,
-            "time": "+21.168"
+            "time": "+21.168",
+            "grid": 1
           },
           {
             "pos": 4,
@@ -6601,7 +8076,8 @@
             "team": "williams",
             "laps": 45,
             "pts": 3,
-            "time": "+22.685"
+            "time": "+22.685",
+            "grid": 16
           },
           {
             "pos": 5,
@@ -6610,7 +8086,8 @@
             "team": "sauber",
             "laps": 45,
             "pts": 2,
-            "time": "+27.112"
+            "time": "+27.112",
+            "grid": 15
           },
           {
             "pos": 6,
@@ -6619,7 +8096,8 @@
             "team": "arrows",
             "laps": 45,
             "pts": 1,
-            "time": "+29.080"
+            "time": "+29.080",
+            "grid": 5
           },
           {
             "pos": 7,
@@ -6628,7 +8106,8 @@
             "team": "williams",
             "laps": 45,
             "pts": 0,
-            "time": "+30.898"
+            "time": "+30.898",
+            "grid": 14
           },
           {
             "pos": 8,
@@ -6637,7 +8116,8 @@
             "team": "bar",
             "laps": 45,
             "pts": 0,
-            "time": "+47.537"
+            "time": "+47.537",
+            "grid": 9
           },
           {
             "pos": 9,
@@ -6646,7 +8126,8 @@
             "team": "jordan",
             "laps": 45,
             "pts": 0,
-            "time": "+50.901"
+            "time": "+50.901",
+            "grid": 6
           },
           {
             "pos": 10,
@@ -6655,7 +8136,8 @@
             "team": "jaguar",
             "laps": 45,
             "pts": 0,
-            "time": "+1:19.664"
+            "time": "+1:19.664",
+            "grid": 10
           },
           {
             "pos": 11,
@@ -6664,7 +8146,8 @@
             "team": "minardi",
             "laps": 45,
             "pts": 0,
-            "time": "+1:29.504"
+            "time": "+1:29.504",
+            "grid": 21
           },
           {
             "pos": 12,
@@ -6673,7 +8156,8 @@
             "team": "prost",
             "laps": 40,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 13
           },
           {
             "pos": 13,
@@ -6682,7 +8166,8 @@
             "team": "jordan",
             "laps": 39,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 17
           },
           {
             "pos": 14,
@@ -6691,7 +8176,8 @@
             "team": "arrows",
             "laps": 39,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 11
           },
           {
             "pos": 15,
@@ -6700,7 +8186,8 @@
             "team": "bar",
             "laps": 37,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 12
           },
           {
             "pos": 16,
@@ -6709,7 +8196,8 @@
             "team": "minardi",
             "laps": 33,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 22
           },
           {
             "pos": 17,
@@ -6718,7 +8206,8 @@
             "team": "benetton",
             "laps": 31,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 7
           },
           {
             "pos": 18,
@@ -6727,7 +8216,8 @@
             "team": "sauber",
             "laps": 29,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 19
           },
           {
             "pos": 19,
@@ -6736,7 +8226,8 @@
             "team": "prost",
             "laps": 29,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 20
           },
           {
             "pos": 20,
@@ -6745,7 +8236,8 @@
             "team": "jaguar",
             "laps": 12,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 8
           },
           {
             "pos": 21,
@@ -6754,7 +8246,8 @@
             "team": "ferrari",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 2
           },
           {
             "pos": 22,
@@ -6763,7 +8256,8 @@
             "team": "benetton",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 3
           }
         ]
       }
@@ -6776,6 +8270,166 @@
     "sprint": false,
     "cancelled": false,
     "sessions": {
+      "qualifying": {
+        "date": null,
+        "endDate": null,
+        "results": [
+          {
+            "pos": 1,
+            "driver": "michael-schumacher",
+            "number": 3,
+            "team": "ferrari",
+            "lapTime": "1:17.514"
+          },
+          {
+            "pos": 2,
+            "driver": "david-coulthard",
+            "number": 2,
+            "team": "mclaren",
+            "lapTime": "1:17.886"
+          },
+          {
+            "pos": 3,
+            "driver": "mika-hakkinen",
+            "number": 1,
+            "team": "mclaren",
+            "lapTime": "1:17.922"
+          },
+          {
+            "pos": 4,
+            "driver": "ralf-schumacher",
+            "number": 9,
+            "team": "williams",
+            "lapTime": "1:18.321"
+          },
+          {
+            "pos": 5,
+            "driver": "rubens-barrichello",
+            "number": 4,
+            "team": "ferrari",
+            "lapTime": "1:18.330"
+          },
+          {
+            "pos": 6,
+            "driver": "heinz-harald-frentzen",
+            "number": 5,
+            "team": "jordan",
+            "lapTime": "1:18.523"
+          },
+          {
+            "pos": 7,
+            "driver": "giancarlo-fisichella",
+            "number": 11,
+            "team": "benetton",
+            "lapTime": "1:18.607"
+          },
+          {
+            "pos": 8,
+            "driver": "jenson-button",
+            "number": 10,
+            "team": "williams",
+            "lapTime": "1:18.699"
+          },
+          {
+            "pos": 9,
+            "driver": "mika-salo",
+            "number": 17,
+            "team": "sauber",
+            "lapTime": "1:18.748"
+          },
+          {
+            "pos": 10,
+            "driver": "eddie-irvine",
+            "number": 7,
+            "team": "jaguar",
+            "lapTime": "1:19.008"
+          },
+          {
+            "pos": 11,
+            "driver": "alexander-wurz",
+            "number": 12,
+            "team": "benetton",
+            "lapTime": "1:19.259"
+          },
+          {
+            "pos": 12,
+            "driver": "jarno-trulli",
+            "number": 6,
+            "team": "jordan",
+            "lapTime": "1:19.266"
+          },
+          {
+            "pos": 13,
+            "driver": "pedro-diniz",
+            "number": 16,
+            "team": "sauber",
+            "lapTime": "1:19.451"
+          },
+          {
+            "pos": 14,
+            "driver": "jean-alesi",
+            "number": 14,
+            "team": "prost",
+            "lapTime": "1:19.626"
+          },
+          {
+            "pos": 15,
+            "driver": "pedro-de-la-rosa",
+            "number": 18,
+            "team": "arrows",
+            "lapTime": "1:19.897"
+          },
+          {
+            "pos": 16,
+            "driver": "jacques-villeneuve",
+            "number": 22,
+            "team": "bar",
+            "lapTime": "1:19.937"
+          },
+          {
+            "pos": 17,
+            "driver": "johnny-herbert",
+            "number": 8,
+            "team": "jaguar",
+            "lapTime": "1:19.956"
+          },
+          {
+            "pos": 18,
+            "driver": "ricardo-zonta",
+            "number": 23,
+            "team": "bar",
+            "lapTime": "1:20.272"
+          },
+          {
+            "pos": 19,
+            "driver": "nick-heidfeld",
+            "number": 15,
+            "team": "prost",
+            "lapTime": "1:20.481"
+          },
+          {
+            "pos": 20,
+            "driver": "jos-verstappen",
+            "number": 19,
+            "team": "arrows",
+            "lapTime": "1:20.609"
+          },
+          {
+            "pos": 21,
+            "driver": "marc-gene",
+            "number": 20,
+            "team": "minardi",
+            "lapTime": "1:20.654"
+          },
+          {
+            "pos": 22,
+            "driver": "gaston-mazzacane",
+            "number": 21,
+            "team": "minardi",
+            "lapTime": "1:20.905"
+          }
+        ]
+      },
       "fp1": {
         "results": [
           {
@@ -7147,7 +8801,8 @@
             "team": "mclaren",
             "laps": 77,
             "pts": 10,
-            "time": "1:45:33.869"
+            "time": "1:45:33.869",
+            "grid": 3
           },
           {
             "pos": 2,
@@ -7156,7 +8811,8 @@
             "team": "ferrari",
             "laps": 77,
             "pts": 6,
-            "time": "+7.917"
+            "time": "+7.917",
+            "grid": 1
           },
           {
             "pos": 3,
@@ -7165,7 +8821,8 @@
             "team": "mclaren",
             "laps": 77,
             "pts": 4,
-            "time": "+8.455"
+            "time": "+8.455",
+            "grid": 2
           },
           {
             "pos": 4,
@@ -7174,7 +8831,8 @@
             "team": "ferrari",
             "laps": 77,
             "pts": 3,
-            "time": "+44.157"
+            "time": "+44.157",
+            "grid": 5
           },
           {
             "pos": 5,
@@ -7183,7 +8841,8 @@
             "team": "williams",
             "laps": 77,
             "pts": 2,
-            "time": "+50.437"
+            "time": "+50.437",
+            "grid": 4
           },
           {
             "pos": 6,
@@ -7192,7 +8851,8 @@
             "team": "jordan",
             "laps": 77,
             "pts": 1,
-            "time": "+1:08.099"
+            "time": "+1:08.099",
+            "grid": 6
           },
           {
             "pos": 7,
@@ -7201,7 +8861,8 @@
             "team": "jordan",
             "laps": 76,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 12
           },
           {
             "pos": 8,
@@ -7210,7 +8871,8 @@
             "team": "jaguar",
             "laps": 76,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 10
           },
           {
             "pos": 9,
@@ -7219,7 +8881,8 @@
             "team": "williams",
             "laps": 76,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 8
           },
           {
             "pos": 10,
@@ -7228,7 +8891,8 @@
             "team": "sauber",
             "laps": 76,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 9
           },
           {
             "pos": 11,
@@ -7237,7 +8901,8 @@
             "team": "benetton",
             "laps": 76,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 11
           },
           {
             "pos": 12,
@@ -7246,7 +8911,8 @@
             "team": "bar",
             "laps": 75,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 16
           },
           {
             "pos": 13,
@@ -7255,7 +8921,8 @@
             "team": "arrows",
             "laps": 75,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 20
           },
           {
             "pos": 14,
@@ -7264,7 +8931,8 @@
             "team": "bar",
             "laps": 75,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 18
           },
           {
             "pos": 15,
@@ -7273,7 +8941,8 @@
             "team": "minardi",
             "laps": 74,
             "pts": 0,
-            "time": "+3 Laps"
+            "time": "+3 Laps",
+            "grid": 21
           },
           {
             "pos": 16,
@@ -7282,7 +8951,8 @@
             "team": "arrows",
             "laps": 73,
             "pts": 0,
-            "time": "+4 Laps"
+            "time": "+4 Laps",
+            "grid": 15
           },
           {
             "pos": 17,
@@ -7291,7 +8961,8 @@
             "team": "minardi",
             "laps": 68,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 22
           },
           {
             "pos": 18,
@@ -7300,7 +8971,8 @@
             "team": "jaguar",
             "laps": 67,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 17
           },
           {
             "pos": 19,
@@ -7309,7 +8981,8 @@
             "team": "sauber",
             "laps": 62,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 13
           },
           {
             "pos": 20,
@@ -7318,7 +8991,8 @@
             "team": "benetton",
             "laps": 31,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 7
           },
           {
             "pos": 21,
@@ -7327,7 +9001,8 @@
             "team": "prost",
             "laps": 22,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 19
           },
           {
             "pos": 22,
@@ -7336,7 +9011,8 @@
             "team": "prost",
             "laps": 11,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 14
           }
         ]
       }
@@ -7349,6 +9025,166 @@
     "sprint": false,
     "cancelled": false,
     "sessions": {
+      "qualifying": {
+        "date": null,
+        "endDate": null,
+        "results": [
+          {
+            "pos": 1,
+            "driver": "mika-hakkinen",
+            "number": 1,
+            "team": "mclaren",
+            "lapTime": "1:50.646"
+          },
+          {
+            "pos": 2,
+            "driver": "jarno-trulli",
+            "number": 6,
+            "team": "jordan",
+            "lapTime": "1:51.419"
+          },
+          {
+            "pos": 3,
+            "driver": "jenson-button",
+            "number": 10,
+            "team": "williams",
+            "lapTime": "1:51.444"
+          },
+          {
+            "pos": 4,
+            "driver": "michael-schumacher",
+            "number": 3,
+            "team": "ferrari",
+            "lapTime": "1:51.552"
+          },
+          {
+            "pos": 5,
+            "driver": "david-coulthard",
+            "number": 2,
+            "team": "mclaren",
+            "lapTime": "1:51.587"
+          },
+          {
+            "pos": 6,
+            "driver": "ralf-schumacher",
+            "number": 9,
+            "team": "williams",
+            "lapTime": "1:51.743"
+          },
+          {
+            "pos": 7,
+            "driver": "jacques-villeneuve",
+            "number": 22,
+            "team": "bar",
+            "lapTime": "1:51.799"
+          },
+          {
+            "pos": 8,
+            "driver": "heinz-harald-frentzen",
+            "number": 5,
+            "team": "jordan",
+            "lapTime": "1:51.926"
+          },
+          {
+            "pos": 9,
+            "driver": "johnny-herbert",
+            "number": 8,
+            "team": "jaguar",
+            "lapTime": "1:52.242"
+          },
+          {
+            "pos": 10,
+            "driver": "rubens-barrichello",
+            "number": 4,
+            "team": "ferrari",
+            "lapTime": "1:52.444"
+          },
+          {
+            "pos": 11,
+            "driver": "giancarlo-fisichella",
+            "number": 11,
+            "team": "benetton",
+            "lapTime": "1:52.756"
+          },
+          {
+            "pos": 12,
+            "driver": "eddie-irvine",
+            "number": 7,
+            "team": "jaguar",
+            "lapTime": "1:52.885"
+          },
+          {
+            "pos": 13,
+            "driver": "ricardo-zonta",
+            "number": 23,
+            "team": "bar",
+            "lapTime": "1:53.002"
+          },
+          {
+            "pos": 14,
+            "driver": "nick-heidfeld",
+            "number": 15,
+            "team": "prost",
+            "lapTime": "1:53.193"
+          },
+          {
+            "pos": 15,
+            "driver": "pedro-diniz",
+            "number": 16,
+            "team": "sauber",
+            "lapTime": "1:53.211"
+          },
+          {
+            "pos": 16,
+            "driver": "pedro-de-la-rosa",
+            "number": 18,
+            "team": "arrows",
+            "lapTime": "1:53.237"
+          },
+          {
+            "pos": 17,
+            "driver": "jean-alesi",
+            "number": 14,
+            "team": "prost",
+            "lapTime": "1:53.309"
+          },
+          {
+            "pos": 18,
+            "driver": "mika-salo",
+            "number": 17,
+            "team": "sauber",
+            "lapTime": "1:53.357"
+          },
+          {
+            "pos": 19,
+            "driver": "alexander-wurz",
+            "number": 12,
+            "team": "benetton",
+            "lapTime": "1:53.403"
+          },
+          {
+            "pos": 20,
+            "driver": "jos-verstappen",
+            "number": 19,
+            "team": "arrows",
+            "lapTime": "1:53.912"
+          },
+          {
+            "pos": 21,
+            "driver": "marc-gene",
+            "number": 20,
+            "team": "minardi",
+            "lapTime": "1:54.680"
+          },
+          {
+            "pos": 22,
+            "driver": "gaston-mazzacane",
+            "number": 21,
+            "team": "minardi",
+            "lapTime": "1:54.784"
+          }
+        ]
+      },
       "fp1": {
         "results": [
           {
@@ -7720,7 +9556,8 @@
             "team": "mclaren",
             "laps": 44,
             "pts": 10,
-            "time": "1:28:14.494"
+            "time": "1:28:14.494",
+            "grid": 1
           },
           {
             "pos": 2,
@@ -7729,7 +9566,8 @@
             "team": "ferrari",
             "laps": 44,
             "pts": 6,
-            "time": "+1.104"
+            "time": "+1.104",
+            "grid": 4
           },
           {
             "pos": 3,
@@ -7738,7 +9576,8 @@
             "team": "williams",
             "laps": 44,
             "pts": 4,
-            "time": "+38.096"
+            "time": "+38.096",
+            "grid": 6
           },
           {
             "pos": 4,
@@ -7747,7 +9586,8 @@
             "team": "mclaren",
             "laps": 44,
             "pts": 3,
-            "time": "+43.281"
+            "time": "+43.281",
+            "grid": 5
           },
           {
             "pos": 5,
@@ -7756,7 +9596,8 @@
             "team": "williams",
             "laps": 44,
             "pts": 2,
-            "time": "+49.914"
+            "time": "+49.914",
+            "grid": 3
           },
           {
             "pos": 6,
@@ -7765,7 +9606,8 @@
             "team": "jordan",
             "laps": 44,
             "pts": 1,
-            "time": "+55.984"
+            "time": "+55.984",
+            "grid": 8
           },
           {
             "pos": 7,
@@ -7774,7 +9616,8 @@
             "team": "bar",
             "laps": 44,
             "pts": 0,
-            "time": "+1:12.380"
+            "time": "+1:12.380",
+            "grid": 7
           },
           {
             "pos": 8,
@@ -7783,7 +9626,8 @@
             "team": "jaguar",
             "laps": 44,
             "pts": 0,
-            "time": "+1:27.808"
+            "time": "+1:27.808",
+            "grid": 9
           },
           {
             "pos": 9,
@@ -7792,7 +9636,8 @@
             "team": "sauber",
             "laps": 44,
             "pts": 0,
-            "time": "+1:28.670"
+            "time": "+1:28.670",
+            "grid": 18
           },
           {
             "pos": 10,
@@ -7801,7 +9646,8 @@
             "team": "jaguar",
             "laps": 44,
             "pts": 0,
-            "time": "+1:31.555"
+            "time": "+1:31.555",
+            "grid": 12
           },
           {
             "pos": 11,
@@ -7810,7 +9656,8 @@
             "team": "sauber",
             "laps": 44,
             "pts": 0,
-            "time": "+1:34.123"
+            "time": "+1:34.123",
+            "grid": 15
           },
           {
             "pos": 12,
@@ -7819,7 +9666,8 @@
             "team": "bar",
             "laps": 43,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 13
           },
           {
             "pos": 13,
@@ -7828,7 +9676,8 @@
             "team": "benetton",
             "laps": 43,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 19
           },
           {
             "pos": 14,
@@ -7837,7 +9686,8 @@
             "team": "minardi",
             "laps": 43,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 21
           },
           {
             "pos": 15,
@@ -7846,7 +9696,8 @@
             "team": "arrows",
             "laps": 43,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 20
           },
           {
             "pos": 16,
@@ -7855,7 +9706,8 @@
             "team": "arrows",
             "laps": 42,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 16
           },
           {
             "pos": 17,
@@ -7864,7 +9716,8 @@
             "team": "minardi",
             "laps": 42,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 22
           },
           {
             "pos": 18,
@@ -7873,7 +9726,8 @@
             "team": "ferrari",
             "laps": 32,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 10
           },
           {
             "pos": 19,
@@ -7882,7 +9736,8 @@
             "team": "prost",
             "laps": 32,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 17
           },
           {
             "pos": 20,
@@ -7891,7 +9746,8 @@
             "team": "prost",
             "laps": 12,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 14
           },
           {
             "pos": 21,
@@ -7900,7 +9756,8 @@
             "team": "benetton",
             "laps": 8,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 11
           },
           {
             "pos": 22,
@@ -7909,7 +9766,8 @@
             "team": "jordan",
             "laps": 4,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 2
           }
         ]
       }
@@ -7922,6 +9780,166 @@
     "sprint": false,
     "cancelled": false,
     "sessions": {
+      "qualifying": {
+        "date": null,
+        "endDate": null,
+        "results": [
+          {
+            "pos": 1,
+            "driver": "michael-schumacher",
+            "number": 3,
+            "team": "ferrari",
+            "lapTime": "1:23.770"
+          },
+          {
+            "pos": 2,
+            "driver": "rubens-barrichello",
+            "number": 4,
+            "team": "ferrari",
+            "lapTime": "1:23.797"
+          },
+          {
+            "pos": 3,
+            "driver": "mika-hakkinen",
+            "number": 1,
+            "team": "mclaren",
+            "lapTime": "1:23.967"
+          },
+          {
+            "pos": 4,
+            "driver": "jacques-villeneuve",
+            "number": 22,
+            "team": "bar",
+            "lapTime": "1:24.238"
+          },
+          {
+            "pos": 5,
+            "driver": "david-coulthard",
+            "number": 2,
+            "team": "mclaren",
+            "lapTime": "1:24.290"
+          },
+          {
+            "pos": 6,
+            "driver": "jarno-trulli",
+            "number": 6,
+            "team": "jordan",
+            "lapTime": "1:24.477"
+          },
+          {
+            "pos": 7,
+            "driver": "ralf-schumacher",
+            "number": 9,
+            "team": "williams",
+            "lapTime": "1:24.516"
+          },
+          {
+            "pos": 8,
+            "driver": "heinz-harald-frentzen",
+            "number": 5,
+            "team": "jordan",
+            "lapTime": "1:24.786"
+          },
+          {
+            "pos": 9,
+            "driver": "giancarlo-fisichella",
+            "number": 11,
+            "team": "benetton",
+            "lapTime": "1:24.789"
+          },
+          {
+            "pos": 10,
+            "driver": "pedro-de-la-rosa",
+            "number": 18,
+            "team": "arrows",
+            "lapTime": "1:24.814"
+          },
+          {
+            "pos": 11,
+            "driver": "jos-verstappen",
+            "number": 19,
+            "team": "arrows",
+            "lapTime": "1:24.820"
+          },
+          {
+            "pos": 12,
+            "driver": "jenson-button",
+            "number": 10,
+            "team": "williams",
+            "lapTime": "1:24.907"
+          },
+          {
+            "pos": 13,
+            "driver": "alexander-wurz",
+            "number": 12,
+            "team": "benetton",
+            "lapTime": "1:25.150"
+          },
+          {
+            "pos": 14,
+            "driver": "eddie-irvine",
+            "number": 7,
+            "team": "jaguar",
+            "lapTime": "1:25.251"
+          },
+          {
+            "pos": 15,
+            "driver": "mika-salo",
+            "number": 17,
+            "team": "sauber",
+            "lapTime": "1:25.322"
+          },
+          {
+            "pos": 16,
+            "driver": "pedro-diniz",
+            "number": 16,
+            "team": "sauber",
+            "lapTime": "1:25.324"
+          },
+          {
+            "pos": 17,
+            "driver": "ricardo-zonta",
+            "number": 23,
+            "team": "bar",
+            "lapTime": "1:25.337"
+          },
+          {
+            "pos": 18,
+            "driver": "johnny-herbert",
+            "number": 8,
+            "team": "jaguar",
+            "lapTime": "1:25.388"
+          },
+          {
+            "pos": 19,
+            "driver": "jean-alesi",
+            "number": 14,
+            "team": "prost",
+            "lapTime": "1:25.558"
+          },
+          {
+            "pos": 20,
+            "driver": "nick-heidfeld",
+            "number": 15,
+            "team": "prost",
+            "lapTime": "1:25.625"
+          },
+          {
+            "pos": 21,
+            "driver": "marc-gene",
+            "number": 20,
+            "team": "minardi",
+            "lapTime": "1:26.336"
+          },
+          {
+            "pos": 22,
+            "driver": "gaston-mazzacane",
+            "number": 21,
+            "team": "minardi",
+            "lapTime": "1:27.360"
+          }
+        ]
+      },
       "fp1": {
         "results": [
           {
@@ -8293,7 +10311,8 @@
             "team": "ferrari",
             "laps": 53,
             "pts": 10,
-            "time": "1:27:31.638"
+            "time": "1:27:31.638",
+            "grid": 1
           },
           {
             "pos": 2,
@@ -8302,7 +10321,8 @@
             "team": "mclaren",
             "laps": 53,
             "pts": 6,
-            "time": "+3.810"
+            "time": "+3.810",
+            "grid": 3
           },
           {
             "pos": 3,
@@ -8311,7 +10331,8 @@
             "team": "williams",
             "laps": 53,
             "pts": 4,
-            "time": "+52.432"
+            "time": "+52.432",
+            "grid": 7
           },
           {
             "pos": 4,
@@ -8320,7 +10341,8 @@
             "team": "arrows",
             "laps": 53,
             "pts": 3,
-            "time": "+59.938"
+            "time": "+59.938",
+            "grid": 11
           },
           {
             "pos": 5,
@@ -8329,7 +10351,8 @@
             "team": "benetton",
             "laps": 53,
             "pts": 2,
-            "time": "+1:07.426"
+            "time": "+1:07.426",
+            "grid": 13
           },
           {
             "pos": 6,
@@ -8338,7 +10361,8 @@
             "team": "bar",
             "laps": 53,
             "pts": 1,
-            "time": "+1:09.293"
+            "time": "+1:09.293",
+            "grid": 17
           },
           {
             "pos": 7,
@@ -8347,7 +10371,8 @@
             "team": "sauber",
             "laps": 52,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 15
           },
           {
             "pos": 8,
@@ -8356,7 +10381,8 @@
             "team": "sauber",
             "laps": 52,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 16
           },
           {
             "pos": 9,
@@ -8365,7 +10391,8 @@
             "team": "minardi",
             "laps": 52,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 21
           },
           {
             "pos": 10,
@@ -8374,7 +10401,8 @@
             "team": "minardi",
             "laps": 52,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 22
           },
           {
             "pos": 11,
@@ -8383,7 +10411,8 @@
             "team": "benetton",
             "laps": 52,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 9
           },
           {
             "pos": 12,
@@ -8392,7 +10421,8 @@
             "team": "prost",
             "laps": 51,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 19
           },
           {
             "pos": 13,
@@ -8401,7 +10431,8 @@
             "team": "prost",
             "laps": 15,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 20
           },
           {
             "pos": 14,
@@ -8410,7 +10441,8 @@
             "team": "bar",
             "laps": 14,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 4
           },
           {
             "pos": 15,
@@ -8419,7 +10451,8 @@
             "team": "williams",
             "laps": 10,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 12
           },
           {
             "pos": 16,
@@ -8428,7 +10461,8 @@
             "team": "jaguar",
             "laps": 1,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 18
           },
           {
             "pos": 17,
@@ -8437,7 +10471,8 @@
             "team": "ferrari",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 2
           },
           {
             "pos": 18,
@@ -8446,7 +10481,8 @@
             "team": "mclaren",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 5
           },
           {
             "pos": 19,
@@ -8455,7 +10491,8 @@
             "team": "jordan",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 6
           },
           {
             "pos": 20,
@@ -8464,7 +10501,8 @@
             "team": "jordan",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 8
           },
           {
             "pos": 21,
@@ -8473,7 +10511,8 @@
             "team": "arrows",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 10
           },
           {
             "pos": 22,
@@ -8482,7 +10521,8 @@
             "team": "jaguar",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 14
           }
         ]
       }
@@ -8494,6 +10534,166 @@
     "sprint": false,
     "cancelled": false,
     "sessions": {
+      "qualifying": {
+        "date": null,
+        "endDate": null,
+        "results": [
+          {
+            "pos": 1,
+            "driver": "michael-schumacher",
+            "number": 3,
+            "team": "ferrari",
+            "lapTime": "1:14.266"
+          },
+          {
+            "pos": 2,
+            "driver": "david-coulthard",
+            "number": 2,
+            "team": "mclaren",
+            "lapTime": "1:14.392"
+          },
+          {
+            "pos": 3,
+            "driver": "mika-hakkinen",
+            "number": 1,
+            "team": "mclaren",
+            "lapTime": "1:14.428"
+          },
+          {
+            "pos": 4,
+            "driver": "rubens-barrichello",
+            "number": 4,
+            "team": "ferrari",
+            "lapTime": "1:14.600"
+          },
+          {
+            "pos": 5,
+            "driver": "jarno-trulli",
+            "number": 6,
+            "team": "jordan",
+            "lapTime": "1:15.006"
+          },
+          {
+            "pos": 6,
+            "driver": "jenson-button",
+            "number": 10,
+            "team": "williams",
+            "lapTime": "1:15.017"
+          },
+          {
+            "pos": 7,
+            "driver": "heinz-harald-frentzen",
+            "number": 5,
+            "team": "jordan",
+            "lapTime": "1:15.067"
+          },
+          {
+            "pos": 8,
+            "driver": "jacques-villeneuve",
+            "number": 22,
+            "team": "bar",
+            "lapTime": "1:15.317"
+          },
+          {
+            "pos": 9,
+            "driver": "pedro-diniz",
+            "number": 16,
+            "team": "sauber",
+            "lapTime": "1:15.418"
+          },
+          {
+            "pos": 10,
+            "driver": "ralf-schumacher",
+            "number": 9,
+            "team": "williams",
+            "lapTime": "1:15.484"
+          },
+          {
+            "pos": 11,
+            "driver": "alexander-wurz",
+            "number": 12,
+            "team": "benetton",
+            "lapTime": "1:15.762"
+          },
+          {
+            "pos": 12,
+            "driver": "ricardo-zonta",
+            "number": 23,
+            "team": "bar",
+            "lapTime": "1:15.784"
+          },
+          {
+            "pos": 13,
+            "driver": "jos-verstappen",
+            "number": 19,
+            "team": "arrows",
+            "lapTime": "1:15.808"
+          },
+          {
+            "pos": 14,
+            "driver": "mika-salo",
+            "number": 17,
+            "team": "sauber",
+            "lapTime": "1:15.881"
+          },
+          {
+            "pos": 15,
+            "driver": "giancarlo-fisichella",
+            "number": 11,
+            "team": "benetton",
+            "lapTime": "1:15.907"
+          },
+          {
+            "pos": 16,
+            "driver": "nick-heidfeld",
+            "number": 15,
+            "team": "prost",
+            "lapTime": "1:16.060"
+          },
+          {
+            "pos": 17,
+            "driver": "eddie-irvine",
+            "number": 7,
+            "team": "jaguar",
+            "lapTime": "1:16.098"
+          },
+          {
+            "pos": 18,
+            "driver": "pedro-de-la-rosa",
+            "number": 18,
+            "team": "arrows",
+            "lapTime": "1:16.143"
+          },
+          {
+            "pos": 19,
+            "driver": "johnny-herbert",
+            "number": 8,
+            "team": "jaguar",
+            "lapTime": "1:16.225"
+          },
+          {
+            "pos": 20,
+            "driver": "jean-alesi",
+            "number": 14,
+            "team": "prost",
+            "lapTime": "1:16.471"
+          },
+          {
+            "pos": 21,
+            "driver": "gaston-mazzacane",
+            "number": 21,
+            "team": "minardi",
+            "lapTime": "1:16.809"
+          },
+          {
+            "pos": 22,
+            "driver": "marc-gene",
+            "number": 20,
+            "team": "minardi",
+            "lapTime": "1:17.161"
+          }
+        ]
+      },
       "fp1": {
         "results": [
           {
@@ -8865,7 +11065,8 @@
             "team": "ferrari",
             "laps": 73,
             "pts": 10,
-            "time": "1:36:30.883"
+            "time": "1:36:30.883",
+            "grid": 1
           },
           {
             "pos": 2,
@@ -8874,7 +11075,8 @@
             "team": "ferrari",
             "laps": 73,
             "pts": 6,
-            "time": "+12.118"
+            "time": "+12.118",
+            "grid": 4
           },
           {
             "pos": 3,
@@ -8883,7 +11085,8 @@
             "team": "jordan",
             "laps": 73,
             "pts": 4,
-            "time": "+17.368"
+            "time": "+17.368",
+            "grid": 7
           },
           {
             "pos": 4,
@@ -8892,7 +11095,8 @@
             "team": "bar",
             "laps": 73,
             "pts": 3,
-            "time": "+17.936"
+            "time": "+17.936",
+            "grid": 8
           },
           {
             "pos": 5,
@@ -8901,7 +11105,8 @@
             "team": "mclaren",
             "laps": 73,
             "pts": 2,
-            "time": "+28.813"
+            "time": "+28.813",
+            "grid": 2
           },
           {
             "pos": 6,
@@ -8910,7 +11115,8 @@
             "team": "bar",
             "laps": 73,
             "pts": 1,
-            "time": "+51.694"
+            "time": "+51.694",
+            "grid": 12
           },
           {
             "pos": 7,
@@ -8919,7 +11125,8 @@
             "team": "jaguar",
             "laps": 73,
             "pts": 0,
-            "time": "+1:11.115"
+            "time": "+1:11.115",
+            "grid": 17
           },
           {
             "pos": 8,
@@ -8928,7 +11135,8 @@
             "team": "sauber",
             "laps": 72,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 9
           },
           {
             "pos": 9,
@@ -8937,7 +11145,8 @@
             "team": "prost",
             "laps": 72,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 16
           },
           {
             "pos": 10,
@@ -8946,7 +11155,8 @@
             "team": "benetton",
             "laps": 72,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 11
           },
           {
             "pos": 11,
@@ -8955,7 +11165,8 @@
             "team": "jaguar",
             "laps": 72,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 19
           },
           {
             "pos": 12,
@@ -8964,7 +11175,8 @@
             "team": "minardi",
             "laps": 72,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 22
           },
           {
             "pos": 13,
@@ -8973,7 +11185,8 @@
             "team": "prost",
             "laps": 64,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 20
           },
           {
             "pos": 14,
@@ -8982,7 +11195,8 @@
             "team": "minardi",
             "laps": 59,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 21
           },
           {
             "pos": 15,
@@ -8991,7 +11205,8 @@
             "team": "williams",
             "laps": 58,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 10
           },
           {
             "pos": 16,
@@ -9000,7 +11215,8 @@
             "team": "arrows",
             "laps": 45,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 18
           },
           {
             "pos": 17,
@@ -9009,7 +11225,8 @@
             "team": "benetton",
             "laps": 44,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 15
           },
           {
             "pos": 18,
@@ -9018,7 +11235,8 @@
             "team": "arrows",
             "laps": 34,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 13
           },
           {
             "pos": 19,
@@ -9027,7 +11245,8 @@
             "team": "mclaren",
             "laps": 25,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 3
           },
           {
             "pos": 20,
@@ -9036,7 +11255,8 @@
             "team": "sauber",
             "laps": 18,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 14
           },
           {
             "pos": 21,
@@ -9045,7 +11265,8 @@
             "team": "williams",
             "laps": 14,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 6
           },
           {
             "pos": 22,
@@ -9054,7 +11275,8 @@
             "team": "jordan",
             "laps": 12,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 5
           }
         ]
       }
@@ -9598,7 +11820,8 @@
             "team": "ferrari",
             "laps": 53,
             "pts": 10,
-            "time": "1:29:53.435"
+            "time": "1:29:53.435",
+            "grid": 1
           },
           {
             "pos": 2,
@@ -9607,7 +11830,8 @@
             "team": "mclaren",
             "laps": 53,
             "pts": 6,
-            "time": "+1.837"
+            "time": "+1.837",
+            "grid": 2
           },
           {
             "pos": 3,
@@ -9616,7 +11840,8 @@
             "team": "mclaren",
             "laps": 53,
             "pts": 4,
-            "time": "+1:09.914"
+            "time": "+1:09.914",
+            "grid": 3
           },
           {
             "pos": 4,
@@ -9625,7 +11850,8 @@
             "team": "ferrari",
             "laps": 53,
             "pts": 3,
-            "time": "+1:19.191"
+            "time": "+1:19.191",
+            "grid": 4
           },
           {
             "pos": 5,
@@ -9634,7 +11860,8 @@
             "team": "williams",
             "laps": 53,
             "pts": 2,
-            "time": "+1:25.694"
+            "time": "+1:25.694",
+            "grid": 5
           },
           {
             "pos": 6,
@@ -9643,7 +11870,8 @@
             "team": "bar",
             "laps": 52,
             "pts": 1,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 9
           },
           {
             "pos": 7,
@@ -9652,7 +11880,8 @@
             "team": "jaguar",
             "laps": 52,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 10
           },
           {
             "pos": 8,
@@ -9661,7 +11890,8 @@
             "team": "jaguar",
             "laps": 52,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 7
           },
           {
             "pos": 9,
@@ -9670,7 +11900,8 @@
             "team": "bar",
             "laps": 52,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 18
           },
           {
             "pos": 10,
@@ -9679,7 +11910,8 @@
             "team": "sauber",
             "laps": 52,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 19
           },
           {
             "pos": 11,
@@ -9688,7 +11920,8 @@
             "team": "sauber",
             "laps": 52,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 20
           },
           {
             "pos": 12,
@@ -9697,7 +11930,8 @@
             "team": "arrows",
             "laps": 52,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 13
           },
           {
             "pos": 13,
@@ -9706,7 +11940,8 @@
             "team": "jordan",
             "laps": 52,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 15
           },
           {
             "pos": 14,
@@ -9715,7 +11950,8 @@
             "team": "benetton",
             "laps": 52,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 12
           },
           {
             "pos": 15,
@@ -9724,7 +11960,8 @@
             "team": "minardi",
             "laps": 51,
             "pts": 0,
-            "time": "+2 Laps"
+            "time": "+2 Laps",
+            "grid": 22
           },
           {
             "pos": 16,
@@ -9733,7 +11970,8 @@
             "team": "minardi",
             "laps": 46,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 21
           },
           {
             "pos": 17,
@@ -9742,7 +11980,8 @@
             "team": "williams",
             "laps": 41,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 6
           },
           {
             "pos": 18,
@@ -9751,7 +11990,8 @@
             "team": "prost",
             "laps": 41,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 16
           },
           {
             "pos": 19,
@@ -9760,7 +12000,8 @@
             "team": "benetton",
             "laps": 37,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 11
           },
           {
             "pos": 20,
@@ -9769,7 +12010,8 @@
             "team": "jordan",
             "laps": 29,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 8
           },
           {
             "pos": 21,
@@ -9778,7 +12020,8 @@
             "team": "prost",
             "laps": 19,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 17
           },
           {
             "pos": 22,
@@ -9787,7 +12030,8 @@
             "team": "arrows",
             "laps": 9,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 14
           }
         ]
       }
@@ -9800,6 +12044,166 @@
     "sprint": false,
     "cancelled": false,
     "sessions": {
+      "qualifying": {
+        "date": null,
+        "endDate": null,
+        "results": [
+          {
+            "pos": 1,
+            "driver": "michael-schumacher",
+            "number": 3,
+            "team": "ferrari",
+            "lapTime": "1:37.397"
+          },
+          {
+            "pos": 2,
+            "driver": "mika-hakkinen",
+            "number": 1,
+            "team": "mclaren",
+            "lapTime": "1:37.860"
+          },
+          {
+            "pos": 3,
+            "driver": "david-coulthard",
+            "number": 2,
+            "team": "mclaren",
+            "lapTime": "1:37.889"
+          },
+          {
+            "pos": 4,
+            "driver": "rubens-barrichello",
+            "number": 4,
+            "team": "ferrari",
+            "lapTime": "1:37.896"
+          },
+          {
+            "pos": 5,
+            "driver": "alexander-wurz",
+            "number": 12,
+            "team": "benetton",
+            "lapTime": "1:38.644"
+          },
+          {
+            "pos": 6,
+            "driver": "jacques-villeneuve",
+            "number": 22,
+            "team": "bar",
+            "lapTime": "1:38.653"
+          },
+          {
+            "pos": 7,
+            "driver": "eddie-irvine",
+            "number": 7,
+            "team": "jaguar",
+            "lapTime": "1:38.696"
+          },
+          {
+            "pos": 8,
+            "driver": "ralf-schumacher",
+            "number": 9,
+            "team": "williams",
+            "lapTime": "1:38.739"
+          },
+          {
+            "pos": 9,
+            "driver": "jarno-trulli",
+            "number": 6,
+            "team": "jordan",
+            "lapTime": "1:38.909"
+          },
+          {
+            "pos": 10,
+            "driver": "heinz-harald-frentzen",
+            "number": 5,
+            "team": "jordan",
+            "lapTime": "1:38.988"
+          },
+          {
+            "pos": 11,
+            "driver": "ricardo-zonta",
+            "number": 23,
+            "team": "bar",
+            "lapTime": "1:39.158"
+          },
+          {
+            "pos": 12,
+            "driver": "johnny-herbert",
+            "number": 8,
+            "team": "jaguar",
+            "lapTime": "1:39.331"
+          },
+          {
+            "pos": 13,
+            "driver": "giancarlo-fisichella",
+            "number": 11,
+            "team": "benetton",
+            "lapTime": "1:39.387"
+          },
+          {
+            "pos": 14,
+            "driver": "pedro-de-la-rosa",
+            "number": 18,
+            "team": "arrows",
+            "lapTime": "1:39.443"
+          },
+          {
+            "pos": 15,
+            "driver": "jos-verstappen",
+            "number": 19,
+            "team": "arrows",
+            "lapTime": "1:39.489"
+          },
+          {
+            "pos": 16,
+            "driver": "jenson-button",
+            "number": 10,
+            "team": "williams",
+            "lapTime": "1:39.563"
+          },
+          {
+            "pos": 17,
+            "driver": "mika-salo",
+            "number": 17,
+            "team": "sauber",
+            "lapTime": "1:39.591"
+          },
+          {
+            "pos": 18,
+            "driver": "jean-alesi",
+            "number": 14,
+            "team": "prost",
+            "lapTime": "1:40.065"
+          },
+          {
+            "pos": 19,
+            "driver": "nick-heidfeld",
+            "number": 15,
+            "team": "prost",
+            "lapTime": "1:40.148"
+          },
+          {
+            "pos": 20,
+            "driver": "pedro-diniz",
+            "number": 16,
+            "team": "sauber",
+            "lapTime": "1:40.521"
+          },
+          {
+            "pos": 21,
+            "driver": "marc-gene",
+            "number": 20,
+            "team": "minardi",
+            "lapTime": "1:40.662"
+          },
+          {
+            "pos": 22,
+            "driver": "gaston-mazzacane",
+            "number": 21,
+            "team": "minardi",
+            "lapTime": "1:42.078"
+          }
+        ]
+      },
       "fp1": {
         "results": [
           {
@@ -10171,7 +12575,8 @@
             "team": "ferrari",
             "laps": 56,
             "pts": 10,
-            "time": "1:35:54.235"
+            "time": "1:35:54.235",
+            "grid": 1
           },
           {
             "pos": 2,
@@ -10180,7 +12585,8 @@
             "team": "mclaren",
             "laps": 56,
             "pts": 6,
-            "time": "+0.732"
+            "time": "+0.732",
+            "grid": 3
           },
           {
             "pos": 3,
@@ -10189,7 +12595,8 @@
             "team": "ferrari",
             "laps": 56,
             "pts": 4,
-            "time": "+18.444"
+            "time": "+18.444",
+            "grid": 4
           },
           {
             "pos": 4,
@@ -10198,7 +12605,8 @@
             "team": "mclaren",
             "laps": 56,
             "pts": 3,
-            "time": "+35.269"
+            "time": "+35.269",
+            "grid": 2
           },
           {
             "pos": 5,
@@ -10207,7 +12615,8 @@
             "team": "bar",
             "laps": 56,
             "pts": 2,
-            "time": "+1:10.692"
+            "time": "+1:10.692",
+            "grid": 6
           },
           {
             "pos": 6,
@@ -10216,7 +12625,8 @@
             "team": "jaguar",
             "laps": 56,
             "pts": 1,
-            "time": "+1:12.568"
+            "time": "+1:12.568",
+            "grid": 7
           },
           {
             "pos": 7,
@@ -10225,7 +12635,8 @@
             "team": "benetton",
             "laps": 56,
             "pts": 0,
-            "time": "+1:29.314"
+            "time": "+1:29.314",
+            "grid": 5
           },
           {
             "pos": 8,
@@ -10234,7 +12645,8 @@
             "team": "sauber",
             "laps": 55,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 17
           },
           {
             "pos": 9,
@@ -10243,7 +12655,8 @@
             "team": "benetton",
             "laps": 55,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 13
           },
           {
             "pos": 10,
@@ -10252,7 +12665,8 @@
             "team": "arrows",
             "laps": 55,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 15
           },
           {
             "pos": 11,
@@ -10261,7 +12675,8 @@
             "team": "prost",
             "laps": 55,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 18
           },
           {
             "pos": 12,
@@ -10270,7 +12685,8 @@
             "team": "jordan",
             "laps": 55,
             "pts": 0,
-            "time": "+1 Lap"
+            "time": "+1 Lap",
+            "grid": 9
           },
           {
             "pos": 13,
@@ -10279,7 +12695,8 @@
             "team": "minardi",
             "laps": 50,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 22
           },
           {
             "pos": 14,
@@ -10288,7 +12705,8 @@
             "team": "jaguar",
             "laps": 48,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 12
           },
           {
             "pos": 15,
@@ -10297,7 +12715,8 @@
             "team": "bar",
             "laps": 46,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 11
           },
           {
             "pos": 16,
@@ -10306,7 +12725,8 @@
             "team": "williams",
             "laps": 43,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 8
           },
           {
             "pos": 17,
@@ -10315,7 +12735,8 @@
             "team": "minardi",
             "laps": 36,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 21
           },
           {
             "pos": 18,
@@ -10324,7 +12745,8 @@
             "team": "williams",
             "laps": 18,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 16
           },
           {
             "pos": 19,
@@ -10333,7 +12755,8 @@
             "team": "jordan",
             "laps": 7,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 10
           },
           {
             "pos": 20,
@@ -10342,7 +12765,8 @@
             "team": "arrows",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 14
           },
           {
             "pos": 21,
@@ -10351,7 +12775,8 @@
             "team": "prost",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 19
           },
           {
             "pos": 22,
@@ -10360,7 +12785,8 @@
             "team": "sauber",
             "laps": 0,
             "pts": 0,
-            "time": "DNF"
+            "time": "DNF",
+            "grid": 20
           }
         ]
       }
