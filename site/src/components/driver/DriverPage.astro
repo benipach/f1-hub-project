@@ -125,7 +125,8 @@ const ribbon = years.map((y) => {
     if (!s) return { y, gap: true as const, tip: ribTip(`<span class="lbl mute">${y}</span><b class="rtip__name cond">${esc(J.noRaces)}</b>`), label: `${y} · ${J.noRaces}` };
     const runs: { k: string; n: number }[] = [];
     for (const r of s.rounds) {
-        const k = r.upcoming ? 'tbd' : r.missed ? 'off' : r.team!;
+        // A DNS isn't a race (as F1 counts "Grands Prix entered"): it goes with the ones not raced
+        const k = r.upcoming ? 'tbd' : r.missed || r.out === 'DNS' ? 'off' : r.team!;
         const last = runs.at(-1);
         if (last && last.k === k) last.n++;
         else runs.push({ k, n: 1 });

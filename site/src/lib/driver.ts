@@ -223,7 +223,7 @@ function buildSeason(dataDir: URL, year: number, ctx: Context): Season {
                 return { grid, pos: s.pos, out: outOf(s.outcome.kind), pts: s.points };
             };
             const rows = race.map((r): Row => {
-                // The grid from 2010; before, the qualifying position. 0 is a pit lane start: last
+                // The starting grid (1990 on); the qualifying position where a row has none. 0 is a pit lane start: last
                 let grid = r.grid ?? qpos.get(r.driver) ?? null;
                 if (grid === 0) grid = field;
                 const sp = sprintOf(r.driver);
@@ -372,7 +372,8 @@ export function buildDriver(dataDir: URL, id: string, locale: string): DriverPro
         });
         const raced = S.rounds.flatMap((r) => {
             const x = r.rows.find((row) => row.driver === id);
-            return x ? [{ r, x, mate: r.rows.find((y) => y.team === x.team && y.driver !== id) ?? null }] : [];
+            // A DNS isn't a race (as F1 counts "Grands Prix entered"): out of the counts and the duels
+            return x && x.out !== 'DNS' ? [{ r, x, mate: r.rows.find((y) => y.team === x.team && y.driver !== id && y.out !== 'DNS') ?? null }] : [];
         });
         // Head to head with the teammate who raced most alongside
         const together = new Map<string, number>();
