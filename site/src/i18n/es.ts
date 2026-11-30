@@ -310,6 +310,7 @@ export default {
         lastRaces: 'Últimas carreras',
         lastRacesEver: 'Últimas carreras en F1',
         resultPoints: 'Resultado · puntos',
+        gpShort: 'GP de {name}',
     },
     driverInfo: {
         kicker: 'El piloto',

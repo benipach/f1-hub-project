@@ -333,6 +333,7 @@ export default {
         lastRaces: 'Last races',
         lastRacesEver: 'Last races in F1',
         resultPoints: 'Result · points',
+        gpShort: '{name} GP',
     },
     driverInfo: {
         kicker: 'The driver',

@@ -119,9 +119,9 @@ const last = D.seasons.flatMap((s) => s.rounds.filter((r) => !r.upcoming && !r.m
                 <p class="col-h"><span>{D.active ? h.lastRaces : h.lastRacesEver}</span><span>{h.resultPoints}</span></p>
                 {last.map(({ year, r }) => (
                     <div class:list={['row', 'row--race', { 'row--win': r.pos === 1 && !r.out }]}>
-                        <span class:list={['row__pos', { 'row__pos--out': r.out }]}>{r.out ?? r.pos}</span>
                         {r.iso ? <img class="row__flag" src={href(`img/flags/${r.iso.toLowerCase()}.svg`)} alt="" width="26" height="18" loading="lazy" /> : <span></span>}
-                        <span class="row__drv">{r.short}{!D.active && <i> {year}</i>}</span>
+                        <span class="row__drv">{fill(h.gpShort, { name: r.short })}{!D.active && <i> {year}</i>}</span>
+                        <span class:list={['row__pos', { 'row__pos--out': r.out }]}>{r.out ?? `${r.pos}°`}</span>
                         <span class="row__gap">{r.pts ? `+${n(r.pts)}` : '0'}</span>
                     </div>
                 ))}

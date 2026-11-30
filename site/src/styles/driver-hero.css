@@ -28,8 +28,9 @@
 .hero--driver .session h2 small { display: block; margin-top: 8px; font: 11px 'F1', system-ui, sans-serif; text-transform: uppercase; color: var(--dim); }
 .bar--done i { background: rgba(255, 255, 255, .55); }
 
-/* last races: the timing table with the flag where the team logo goes */
-.row--race { grid-template-columns: 40px 26px minmax(0, 1fr) auto; height: 38px; }
+/* last races: flag, Grand Prix, the finish (plain text: the team page's without its box), points */
+.row--race { grid-template-columns: 26px minmax(0, 1fr) auto auto; height: 38px; }
+.row--race .row__pos { min-width: 34px; }
 .row--race:last-child { border-bottom: 0; }
 .row__pos--out { font-size: 13px; color: var(--dim); }
 .row__flag { width: 26px; height: auto; border-radius: 2px; }
