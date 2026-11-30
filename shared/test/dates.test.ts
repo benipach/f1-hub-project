@@ -1,10 +1,10 @@
 // Session dates: the conversion itself, and the assumptions it rests on,
 // checked against every session in data/ so a change in a producer (the
-// OpenF1 adapter, build-season.js) shows up here.
+// auto-fill, scripts/lib/jolpica.ts) shows up here.
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { isAdapterLocal, normalizeSessionTime, toUtc } from '../src/data/dates';
+import { isRealEnd, normalizeSessionTime, toUtc } from '../src/data/dates';
 
 const SEASONS = new URL('../../data/seasons/', import.meta.url);
 
@@ -27,26 +27,22 @@ const HOUR = 60 * 60 * 1000;
 
 describe('toUtc', () => {
     it.each([
-        // Adapter dates: Argentina time, no offset.
-        ['2026-03-08T01:00:00', '2026-03-08T04:00:00Z'], // Australia 2026, lights out at 04:00 UTC
-        ['2026-10-11T09:00:00', '2026-10-11T12:00:00Z'], // Singapore 2026, 20:00 local
-        ['2026-10-25T22:30:00', '2026-10-26T01:30:00Z'], // crosses midnight UTC
-        // Already UTC, or with an explicit offset.
-        ['2025-03-16T04:00:00Z', '2025-03-16T04:00:00Z'],
-        ['2025-03-16T08:00:00.000Z', '2025-03-16T08:00:00Z'],
-        ['2025-03-16T01:00:00-03:00', '2025-03-16T04:00:00Z'],
+        ['2026-03-08T04:00:00Z', '2026-03-08T04:00:00Z'], // Australia 2026, lights out
+        ['2025-03-16T08:00:00.000Z', '2025-03-16T08:00:00Z'], // Ergast end, with milliseconds
     ])('%s → %s', (raw, utc) => {
         expect(toUtc(raw)).toBe(utc);
     });
 
-    it('rejects what is not a date', () => {
-        expect(() => toUtc('soon')).toThrow('Not a date');
+    it('rejects what is not a date, or not in UTC', () => {
+        expect(() => toUtc('soon')).toThrow('Not a UTC date');
+        expect(() => toUtc('2026-03-08T01:00:00')).toThrow('Not a UTC date'); // local time, as before 13/10
+        expect(() => toUtc('2026-03-08T01:00:00-03:00')).toThrow('Not a UTC date');
     });
 });
 
 describe('normalizeSessionTime', () => {
-    it('adapter dates keep their real end', () => {
-        expect(normalizeSessionTime('2026-10-25T16:00:00', '2026-10-25T18:00:00')).toEqual({
+    it('OpenF1 dates keep their real end', () => {
+        expect(normalizeSessionTime('2026-10-25T19:00:00Z', '2026-10-25T21:00:00Z')).toEqual({
             kind: 'datetime', start: '2026-10-25T19:00:00Z', end: '2026-10-25T21:00:00Z',
         });
     });
@@ -54,6 +50,12 @@ describe('normalizeSessionTime', () => {
     it("Ergast dates drop the made-up end", () => {
         expect(normalizeSessionTime('2025-03-16T04:00:00Z', '2025-03-16T08:00:00.000Z')).toEqual({
             kind: 'datetime', start: '2025-03-16T04:00:00Z', end: null,
+        });
+    });
+
+    it('a session OpenF1 timed at midnight UTC keeps its time', () => {
+        expect(normalizeSessionTime('2026-06-14T00:00:00Z', '2026-06-14T01:00:00Z')).toEqual({
+            kind: 'datetime', start: '2026-06-14T00:00:00Z', end: '2026-06-14T01:00:00Z',
         });
     });
 
@@ -74,16 +76,20 @@ describe('the data still looks the way these rules assume', () => {
         expect(dated.length).toBeGreaterThan(1200); // 1213 on 2026-10-12
     });
 
-    it('only 2026 has dates without an offset (the adapter writes them in Argentina time)', () => {
-        const local = dated.filter((row) => isAdapterLocal(row.session.date!));
-        expect(new Set(local.map((row) => row.year))).toEqual(new Set([2026]));
-        const utcIn2026 = dated.filter((row) => row.year === 2026 && !isAdapterLocal(row.session.date!));
-        expect(utcIn2026.map((row) => `${row.gp} ${row.key}`)).toEqual([]);
+    it('every date and end is in UTC', () => {
+        const notUtc = dated.flatMap((row) => [row.session.date, row.session.endDate])
+            .filter((raw) => raw && !/(?:.d{3})?Z$/.test(raw));
+        expect(notUtc).toEqual([]);
+    });
+
+    it('real ends (to the second) only come from OpenF1, from 2026 on', () => {
+        const real = dated.filter((row) => isRealEnd(row.session.endDate));
+        expect(real.filter((row) => row.year < 2026).map((row) => `${row.year} ${row.gp} ${row.key}`)).toEqual([]);
     });
 
     it('Ergast end dates are made up: start + 1 h, or + 4 h for races', () => {
         const odd = dated
-            .filter((row) => row.session.endDate && !isAdapterLocal(row.session.date!))
+            .filter((row) => row.session.endDate && !isRealEnd(row.session.endDate))
             .filter((row) => {
                 const hours = (Date.parse(row.session.endDate!) - Date.parse(row.session.date!)) / HOUR;
                 return hours !== (row.key === 'race' ? 4 : 1);
