@@ -57,6 +57,19 @@
 .sess--done { opacity: .4; }
 .sess--next .sess__name, .sess--live .sess__name { color: #fff; font-weight: 700; }
 .sess--next .sess__day, .sess--next .sess__time, .sess--live .sess__day, .sess--live .sess__time { color: var(--red); }
+/* hover: a red bar grows on the left, a red glow fades in behind the row,
+   the day and the name slide in and light up */
+.sess { position: relative; isolation: isolate; }
+.sess::before, .sess::after { content: ''; position: absolute; pointer-events: none; }
+.sess::before { left: 0; top: 50%; width: 3px; height: 0; border-radius: 2px; background: var(--red); transform: translateY(-50%); transition: height .25s cubic-bezier(.2, .7, .2, 1); }
+.sess::after { inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(225, 6, 0, .16), rgba(225, 6, 0, 0) 75%); opacity: 0; transition: opacity .25s ease; }
+.sess__day, .sess__name { transition: transform .25s cubic-bezier(.2, .7, .2, 1), color .2s ease; }
+.sess__time { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.sess:hover::before { height: calc(100% - 14px); }
+.sess:hover::after { opacity: 1; }
+.sess:hover .sess__day, .sess:hover .sess__name { transform: translateX(14px); color: #fff; }
+.sess:hover .sess__time { transform: translateX(-6px); }
+.sess--done:hover { opacity: .75; }
 
 /* live session: name, clock, progress */
 .session { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-top: 14px; }
