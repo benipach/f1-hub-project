@@ -244,6 +244,7 @@ export default {
     // The homepage standings (_design/hero-f1/standings.html, approved 20/11/2026)
     standingsF1: {
         kicker: 'Championship',
+        champion: 'Champion',
         title: 'Standings',
         afterRound: 'After round',
         lead: 'Lead · {name}',

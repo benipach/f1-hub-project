@@ -228,6 +228,7 @@ export default {
 
     standingsF1: {
         kicker: 'Campeonato',
+        champion: 'Campeón',
         title: 'Posiciones',
         afterRound: 'Tras la ronda',
         lead: 'Ventaja · {name}',

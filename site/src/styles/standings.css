@@ -17,6 +17,26 @@
 .srow__name { text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .srow__gap { color: var(--dim); }
 .srow--lead { background: rgba(225, 6, 0, .12); }
+
+/* hover, in the team's color (--tc, teams.json): the rest of the table steps
+   back, a bar in the team's color grows on the left with its glow behind the
+   row, the logo and the name slide in, the gap to the leader lights up */
+.srow { --tc: #fff; position: relative; isolation: isolate; transition: opacity .25s ease; }
+.srow::before, .srow::after { content: ''; position: absolute; pointer-events: none; }
+.srow::before { left: 0; top: 50%; width: 3px; height: 0; border-radius: 2px; background: var(--tc); transform: translateY(-50%); transition: height .25s cubic-bezier(.2, .7, .2, 1); }
+.srow::after { inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 30%, transparent), transparent 80%); opacity: 0; transition: opacity .25s ease; }
+.srow__team, .srow__name { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.srow__gap { transition: color .2s ease; }
+.std__col:has(.srow:hover) .srow:not(:hover) { opacity: .4; }
+.srow:hover::before { height: calc(100% - 10px); }
+.srow:hover::after { opacity: 1; }
+.srow:hover .srow__team, .srow:hover .srow__name { transform: translateX(8px); }
+.srow:hover .srow__gap { color: #fff; }
+/* the champion, once no one can catch them: a gold crown drops into the gap
+   column on hover */
+.srow__gap:has(.srow__crown) { display: flex; align-items: center; justify-content: flex-end; align-self: stretch; }
+.srow__crown { display: block; width: 24px; height: 18px; fill: #f5c542; opacity: 0; transform: translateY(-8px); transition: opacity .25s ease, transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.srow:hover .srow__crown { opacity: 1; transform: none; }
 .std__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .std__links .btn { margin-top: 0; }
 

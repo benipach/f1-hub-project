@@ -11,9 +11,13 @@ export type StandingRow = {
     /** Driver's last name or team's name. */
     readonly name: string;
     readonly teamLogo: string | null;
+    /** The team's color (teams.json), for the row's hover. */
+    readonly teamColor: string | null;
     readonly points: number;
     /** Points behind the leader (0 for the leader). */
     readonly behind: number;
+    /** The leader, when no one can catch them any more (the crown on hover). */
+    readonly champion: boolean;
 };
 
 export type Standings = {
@@ -57,20 +61,31 @@ export function buildStandings(dataDir: URL): Standings {
         }
     }
 
-    // Points, then wins (the regulations go on down the places; wins settle every case here)
-    const rank = (tallies: Map<string, Tally>, name: (id: string) => string): StandingRow[] => {
+    // Still in play, under the current rules: a race is 25 for a driver and
+    // 43 for a team (1st + 2nd), a sprint 8 and 15. A weekend whose race hasn't
+    // run counts whole, its sprint too even if it already ran (on the safe side).
+    const left = gps.filter((gp) => !raced.includes(gp));
+    const sprints = left.filter((gp) => gp.sessions.some((s) => s.key === 'sprintRace')).length;
+    const inPlay = { drivers: left.length * 25 + sprints * 8, teams: left.length * 43 + sprints * 15 };
+
+    // Points, then wins (the regulations go on down the places; wins settle every case here).
+    // Champion: the leader's lead is more than what's still in play (level on points isn't enough).
+    const rank = (tallies: Map<string, Tally>, name: (id: string) => string, still: number): StandingRow[] => {
         const sorted = [...tallies].sort(([, a], [, b]) => b.points - a.points || b.wins - a.wins);
         const top = sorted[0]?.[1].points ?? 0;
+        const second = sorted[1]?.[1].points ?? 0;
         return sorted.map(([id, t], i) => ({
             pos: i + 1,
             name: name(id),
             teamLogo: teamLogo(repoRoot, t.team),
+            teamColor: teams[t.team]?.color ?? null,
             points: rounded(t.points),
             behind: rounded(top - t.points),
+            champion: i === 0 && raced.length > 0 && top - second > still,
         }));
     };
-    const driverRows = rank(byDriver, (id) => drivers[id]?.lastName ?? id);
-    const teamRows = rank(byTeam, (id) => teams[id]?.name ?? id);
+    const driverRows = rank(byDriver, (id) => drivers[id]?.lastName ?? id, inPlay.drivers);
+    const teamRows = rank(byTeam, (id) => teams[id]?.name ?? id, inPlay.teams);
 
     return {
         season,

@@ -40,12 +40,19 @@ const columns: { head: string; rows: readonly StandingRow[] }[] = [
                 <div class="std__col">
                     <p class="std__col-h"><span>{col.head}</span><span>{s.ptsBehind}</span></p>
                     {col.rows.map((r) => (
-                        <div class:list={['srow', { 'srow--lead': r.pos === 1 }]}>
+                        <div class:list={['srow', { 'srow--lead': r.pos === 1 }]} style={r.teamColor ? `--tc:${r.teamColor}` : undefined}>
                             <span class="srow__pos">{r.pos}</span>
                             {r.teamLogo ? <img class="srow__team" src={href(r.teamLogo)} alt="" width="22" height="22" loading="lazy" /> : <span />}
                             <span class="srow__name">{r.name}</span>
                             <span class="srow__pts">{r.points}</span>
-                            <span class="srow__gap">{r.behind > 0 ? `−${r.behind}` : ''}</span>
+                            <span class="srow__gap">
+                                {r.behind > 0 ? `−${r.behind}` : r.champion && (
+                                    <svg class="srow__crown" viewBox="0 0 24 18" role="img" aria-label={s.champion}>
+                                        <path d="M2 5.5 7.2 10 12 2l4.8 8L22 5.5 20 15H4L2 5.5Z" />
+                                        <rect x="4" y="16" width="16" height="2" rx="1" />
+                                    </svg>
+                                )}
+                            </span>
                         </div>
                     ))}
                 </div>
