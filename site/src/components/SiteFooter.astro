@@ -70,7 +70,7 @@ const social: [label: string, url: string][] = [
             <span>© {year} F1 Hub · {f.builtBy} <a href="https://benipach.dev" target="_blank" rel="noopener">Benicio Pacheco</a></span>
             <nav class="ft__social" aria-label="Benicio Pacheco">
                 {social.map(([label, url]) => <a href={url} target="_blank" rel="noopener">{label}</a>)}
-                <a href="#top" data-ft-top>{f.backToTop} ↑</a>
+                <a href="#top" data-ft-top>{f.backToTop} <span class="ft__up" aria-hidden="true">↑</span></a>
             </nav>
         </div>
     </div>
@@ -105,10 +105,20 @@ const social: [label: string, url: string][] = [
         display: flex; justify-content: space-between; align-items: center; padding: 9px 0;
         border-bottom: 1px solid var(--line); font-size: 15px; color: var(--text); text-decoration: none;
     }
-    .ft__col a:hover { color: var(--red); }
     .ft__col span { color: var(--dim); }
     .ft__col small { font-weight: 700; font-size: 11px; text-transform: uppercase; }
     .ft__col .ext::after { content: '↗'; font-size: 13px; color: var(--dim); }
+    /* hover on a section: a red line runs along its bottom edge, the name
+       turns white, a red arrow comes in on the right (an outside link's ↗
+       lifts off towards its corner instead) */
+    .ft__col a { position: relative; transition: color .25s ease; }
+    .ft__col a::before { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+    .ft__col a:not(.ext)::after { content: '→'; font-weight: 700; font-size: 15px; color: var(--red); opacity: 0; transform: translateX(-10px); transition: opacity .25s ease, transform .35s cubic-bezier(.2, .7, .2, 1); }
+    .ft__col .ext::after { transition: color .25s ease, transform .35s cubic-bezier(.2, .7, .2, 1); }
+    .ft__col a:hover { color: #fff; }
+    .ft__col a:hover::before { transform: scaleX(1); }
+    .ft__col a:not(.ext):hover::after { opacity: 1; transform: none; }
+    .ft__col .ext:hover::after { color: var(--red); transform: translate(3px, -3px); }
 
     .ft__mid {
         display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 16px 0;
@@ -117,15 +127,21 @@ const social: [label: string, url: string][] = [
     }
     .ft__mid b { color: #fff; }
     .ft__lang { display: flex; gap: 4px; }
-    .ft__lang a { padding: 6px 10px; border-radius: 6px; color: var(--dim); text-decoration: none; }
-    .ft__lang a:hover { color: #fff; }
+    .ft__lang a { padding: 6px 10px; border-radius: 6px; color: var(--dim); text-decoration: none; transition: background-color .25s ease, color .25s ease; }
+    .ft__lang a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
     .ft__lang a[aria-current] { background: var(--base-600); color: #fff; }
 
     .ft__legal { max-width: 980px; padding: 22px 0; font-size: 12px; line-height: 1.6; color: var(--dim); }
     .ft__legal p + p { margin-top: 8px; }
     .ft__bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0 26px; border-top: 1px solid var(--line); font-size: 13px; color: var(--dim); }
     .ft__bottom a { color: #fff; text-decoration: none; }
-    .ft__bottom a:hover { color: var(--red); }
+    /* the links at the bottom: a red underline grows from the left; back to
+       top, its arrow rises */
+    .ft__bottom a { position: relative; }
+    .ft__bottom a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+    .ft__bottom a:hover::after { transform: scaleX(1); }
+    .ft__up { display: inline-block; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+    .ft__bottom a:hover .ft__up { transform: translateY(-4px); }
     .ft__social { display: flex; flex-wrap: wrap; gap: 22px; font-weight: 700; font-size: 12px; text-transform: uppercase; }
     .ft a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
