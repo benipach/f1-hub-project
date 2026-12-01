@@ -42,5 +42,5 @@ const lines = split ? [split[1]!, split[2]!] : [gp.name];
             {gp.lapRecord && <div><dd>{gp.lapRecord.time}</dd><dt>{h.lapRecord}<br />{gp.lapRecord.driver} {gp.lapRecord.year}</dt></div>}
         </dl>
     </div>
-    {gp.layout && <div class="track" style={`--src: url(${href(gp.layout)})`} role="img" aria-label={gp.circuit ?? gp.name}></div>}
+    {gp.layout && <a class="track" href={href(`grandsprix/grandprix.html?gp=${gp.id}`)} style={`--src: url(${href(gp.layout)})`} aria-label={`${gp.circuit ?? gp.name} · ${h.guide}`}></a>}
 </div>
