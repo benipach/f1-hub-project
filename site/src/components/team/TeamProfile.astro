@@ -1,0 +1,32 @@
+---
+// A team's profile on the new look (layouts/Site.astro), built section by
+// section from 30/11/2026 as the driver's was: mockup, the owner's changes,
+// then Astro. Rendered by pages/team-preview/[id].astro (English) and
+// pages/[lang]/team-preview/[id].astro. Sections so far: the hero and the
+// lineage (only for a team that raced under more than one name).
+import Site from '../../layouts/Site.astro';
+import TeamHero from './TeamHero.astro';
+import TeamLineage from './TeamLineage.astro';
+import { DATA_DIR } from '../../lib/data';
+import { buildLineage, buildTeam } from '../../lib/team';
+import { useI18n, fill } from '../../i18n';
+
+interface Props {
+    id: string;
+}
+
+const { id } = Astro.props;
+const { locale, t } = useI18n(Astro.currentLocale);
+const T = buildTeam(DATA_DIR, id, locale);
+const lineage = buildLineage(DATA_DIR, id);
+---
+
+<Site
+    title={fill(t.team.meta, { name: T.name })}
+    description={fill(t.team.description, { name: T.name, races: T.totals.races, wins: T.totals.wins, podiums: T.totals.podiums })}
+    current="teams"
+    noindex
+>
+    <TeamHero team={T} />
+    {lineage && <TeamLineage id={id} lineage={lineage} />}
+</Site>

@@ -328,7 +328,8 @@ export type Context = {
 
 let cached: Context | null = null;
 
-function context(dataDir: URL): Context {
+/** The seasons and catalogs, read once per build; the team profile (lib/team.ts) reads them too. */
+export function context(dataDir: URL): Context {
     if (cached) return cached;
     const careers = loadCareers(dataDir);
     const index = loadSeasonsIndex(dataDir).seasons;

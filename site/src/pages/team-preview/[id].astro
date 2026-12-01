@@ -1,0 +1,17 @@
+---
+// A team's profile in English, one page per team that started a race in the
+// archive: /team-preview/<id>/. A preview while the new site is built (kept out
+// of search engines, not linked yet), like /driver-preview/<id>/: /teams/
+// belongs to the old pages (LEGACY_PATHS) until they go.
+import TeamProfile from '../../components/team/TeamProfile.astro';
+import { DATA_DIR } from '../../lib/data';
+import { teamIds } from '../../lib/team';
+
+export function getStaticPaths() {
+    return teamIds(DATA_DIR).map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+---
+
+<TeamProfile id={id} />

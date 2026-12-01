@@ -1,0 +1,94 @@
+---
+// The team profile's section 2, the lineage (approved 01/12/2026, mockup in
+// the owner's copy: _design/team-f1/lineage.html). Every name the team raced
+// under, one row each, on one shared line of years: it reads as a staircase,
+// each name starting where the one before stopped. A square a season (red, a
+// title; the card on hover: place, points, wins), and on the right its
+// seasons, wins and titles. This page's name has the white edge and the
+// lighter band; the others link to their page. Not shown for a team that
+// raced under one name only (buildLineage returns null).
+import '../../styles/team-lineage.css';
+import TeamMark from '../TeamMark.astro';
+import { localePath, useI18n } from '../../i18n';
+import type { Lineage } from '../../lib/team';
+
+interface Props {
+    id: string;
+    lineage: Lineage;
+}
+
+const { id, lineage: L } = Astro.props;
+const { locale, t, fill, plural, intl } = useI18n(Astro.currentLocale);
+const w = t.teamLineage;
+const h = t.teamHero;
+const num = new Intl.NumberFormat(intl);
+const n = (v: number) => num.format(v);
+const span = (a: number, b: number) => (a === b ? `${a}` : `${a}–${b}`);
+
+const cols = L.last - L.first + 1;
+const facts = [
+    { v: span(L.first, L.last), l: w.onTheGrid },
+    { v: n(L.names.length), l: plural(w.names, L.names.length) },
+    L.titles && { v: n(L.titles), l: plural(w.titles, L.titles) },
+    L.wins && { v: n(L.wins), l: plural(w.wins, L.wins) },
+].filter((x): x is { v: string; l: string } => Boolean(x));
+
+// The decades: labels on top, faint lines down the rows
+const decades: number[] = [];
+for (let y = Math.ceil(L.first / 10) * 10; y <= L.last; y += 10) decades.push(y);
+const at = (y: number) => `${(((y - L.first) / cols) * 100).toFixed(3)}%`;
+const pct = (x: number) => `${(x * 100).toFixed(2)}%`;
+---
+
+<section class="lineage" aria-labelledby="lineage-title">
+    <div class="wrap">
+        <div class="sec-head">
+            <div><p class="sec-k">{w.kicker}</p><h2 class="sec-title" id="lineage-title">{w.title}</h2></div>
+            <dl class="sec-facts">{facts.map((x) => <div><dd>{x.v}</dd><dt>{x.l}</dt></div>)}</dl>
+        </div>
+        <div class="ln-list" style={`--cols:${cols}`}>
+            <div class="ln ln--axis" aria-hidden="true">
+                <span></span>
+                <span class="ln__track">{decades.map((y) => <em style={`left:${at(y)}`}>{y}</em>)}</span>
+                <span class="ln__h">{w.seasons}</span><span class="ln__h">{w.winsCol}</span><span class="ln__h">{w.titlesCol}</span>
+            </div>
+            {L.names.map((x) => {
+                const here = x.id === id;
+                const Tag = here || !x.linked ? 'div' : 'a';
+                return (
+                    <Tag class:list={['ln', { 'ln--here': here }]} href={Tag === 'a' ? localePath(locale, `team-preview/${x.id}/`) : undefined} aria-current={here ? 'page' : undefined}>
+                        <span class="ln__id">
+                            {x.logo ? <TeamMark logo={x.logo} color={null} size={32} /> : <span class="team-mark" aria-hidden="true"></span>}
+                            <span>
+                                <b>{x.name}</b>
+                                <small>{x.eras.map((e) => (e.from == null ? fill(w.until, { year: e.to }) : span(e.from, e.to))).join(' · ')}</small>
+                            </span>
+                        </span>
+                        <span class="ln__track">
+                            {decades.map((y) => <i style={`left:${at(y)}`}></i>)}
+                            <span class="ln__cells">
+                                {x.seasons.map((s) => (
+                                    <span
+                                        class:list={['c', { 'c--title': s.champion, 'c--part': s.part }]}
+                                        style={`${s.part ? `--a:${pct(s.part.a)};--b:${pct(s.part.b)};` : ''}grid-column:${s.year - L.first + 1}`}
+                                        tabindex="0"
+                                    >
+                                        <span class="tip">
+                                            <b>{s.year}</b>
+                                            {s.part && <>{fill(w.rounds, { rounds: span(s.part.first, s.part.last) })}<br /></>}
+                                            {s.pos ? `P${s.pos}` : '—'} · {plural(h.pts, s.pts, { n: n(s.pts) })}{s.wins > 0 && <> · {plural(h.winsN, s.wins, { n: n(s.wins) })}</>}
+                                            {s.champion && <><br />{h.champions}</>}
+                                        </span>
+                                    </span>
+                                ))}
+                            </span>
+                        </span>
+                        <span class="ln__n"><b>{x.seasons.length ? n(x.seasons.length) : '–'}</b><i>{w.seasons}</i></span>
+                        <span class="ln__n"><b>{x.wins ? n(x.wins) : '–'}</b><i>{w.winsCol}</i></span>
+                        <span class:list={['ln__n', { 'ln__n--red': x.titles }]}><b>{x.titles ? n(x.titles) : '–'}</b><i>{w.titlesCol}</i></span>
+                    </Tag>
+                );
+            })}
+        </div>
+    </div>
+</section>

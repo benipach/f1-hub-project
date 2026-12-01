@@ -1,0 +1,60 @@
+/* The team profile's hero (components/team/TeamHero.astro): what it adds to
+   the driver hero (hero.css + driver-hero.css). */
+
+/* ── top band: the logo where a driver has his number; the car on the right ── */
+.ident--team { grid-template-columns: minmax(0, 1fr) 520px; gap: 40px; min-height: 300px; }
+.ident--team.ident--nophoto { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.round--logo { background: var(--base-600); overflow: hidden; }
+.round--logo .team-mark { width: 78px; height: 78px; object-fit: contain; }
+.tag__pin { width: 30px; height: 40px; fill: var(--dim); flex: none; }
+.car { align-self: end; padding-bottom: 6px; }
+.car img { display: block; width: 100%; height: auto; }
+
+/* ── bottom band, on the grid: both cars' finishes ──────────────────────── */
+.row--cars { grid-template-columns: 26px minmax(0, 1fr) auto auto; }
+.row__cars { display: flex; gap: 6px; }
+.row__cars span { min-width: 34px; padding: 3px 0; border-radius: 4px; background: var(--base-600); font-weight: 700; font-size: 13px; color: #fff; text-align: center; }
+.row__cars .pod { background: rgba(255, 255, 255, .16); }
+.row__cars .out { font-size: 11px; color: var(--dim); }
+
+/* ── bottom band, off the grid: one bar a season; fits 1 or 70 of them ──── */
+.strip { margin-top: 14px; }
+.bars { display: flex; align-items: flex-end; gap: 3px; height: 96px; border-bottom: 1px solid var(--rule); }
+.sb { position: relative; flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: flex-end; outline: none; }
+.sb i { position: relative; display: block; width: 100%; border-radius: 2px 2px 0 0; background: rgba(255, 255, 255, .28); container-type: inline-size; }
+.sb--second i { background: rgba(255, 255, 255, .7); }
+.sb--title i { background: var(--red); }
+.sb:hover i, .sb:focus-visible i { background: #fff; }
+.sb--title:hover i, .sb--title:focus-visible i { background: rgb(255, 60, 50); }
+/* the place on the bar when it's tall enough, above it when it isn't; hidden on a bar too thin for it */
+.sb em { display: none; padding-top: 5px; font-weight: 700; font-size: 12px; line-height: 1; font-style: normal; color: #fff; text-align: center; }
+.sb em.above { position: absolute; inset: auto 0 100%; padding: 0 0 5px; }
+.sb--second em:not(.above) { color: var(--base-900); }
+@container (min-width: 26px) { .sb em { display: block; } }
+.tip {
+    position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: 2; display: none; transform: translateX(-50%);
+    padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--base-900);
+    white-space: nowrap; font-size: 12px; line-height: 1.4; text-transform: uppercase; color: var(--dim);
+}
+.tip b { display: block; font-size: 14px; color: #fff; }
+.sb:hover .tip, .sb:focus-visible .tip { display: block; }
+.axis { display: flex; justify-content: space-between; margin-top: 8px; font-weight: 700; font-size: 12px; color: var(--dim); }
+.axis__key { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; font-size: 11px; text-transform: uppercase; }
+.k { display: inline-block; width: 8px; height: 8px; margin-left: 8px; border-radius: 2px; }
+.k--title { background: var(--red); }
+.k--second { background: rgba(255, 255, 255, .7); }
+
+/* top drivers: flag, name and years, wins if any, races */
+.row--top { grid-template-columns: 26px minmax(0, 1fr) auto auto; }
+.row--top .row__wins { font-size: 12px; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+
+/* ── narrower screens ─────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+    .ident--team { grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; }
+}
+@media (max-width: 760px) {
+    .ident--team { grid-template-columns: minmax(0, 1fr); }
+    .ident--team .car { order: -1; padding: 0 0 18px; }
+    .round--logo .team-mark { width: 40px; height: 40px; }
+    .tag__pin { width: 24px; height: 32px; }
+}

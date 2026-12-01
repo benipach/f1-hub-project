@@ -1,0 +1,168 @@
+---
+// The team profile's hero (approved 30/11/2026, mockup in the owner's copy:
+// _design/team-f1/hero.html). The driver hero's shell (styles/hero.css and
+// driver-hero.css) with a team in it:
+// - top band: the logo in the circle where a driver has his number, the name,
+//   the team's nationality and its base (two different things: Cadillac is
+//   American, based at Silverstone), the record in five numbers, and the car
+//   side on, on the right, for a team on the grid;
+// - bottom band, on the grid: the season on now among constructors and the
+//   last five races with both cars;
+// - bottom band, off the grid: its whole time in F1, one bar a season (taller
+//   the better it finished; titles red, runner-up white; the place written on
+//   the bar, or above it when it's too short), and its top drivers by races.
+// The lineage isn't here: it gets its own section (owner, 30/11).
+import '../../styles/hero.css';
+import '../../styles/driver-hero.css';
+import '../../styles/team-hero.css';
+import TeamMark from '../TeamMark.astro';
+import { useI18n } from '../../i18n';
+import { featuredTeamSeason, type TeamProfile } from '../../lib/team';
+import { href } from '../../lib/paths';
+
+interface Props {
+    team: TeamProfile;
+}
+
+const { team: T } = Astro.props;
+const { t, fill, plural, ord, intl } = useI18n(Astro.currentLocale);
+const h = t.teamHero;
+const dh = t.driverHero;
+const f = t.team.figs;
+const num = new Intl.NumberFormat(intl);
+const n = (v: number) => num.format(v);
+const X = T.totals;
+const first = T.seasons[0]!.year, lastYear = T.seasons.at(-1)!.year;
+const span = (a: number, b: number) => (a === b ? `${a}` : `${a}–${b}`);
+const status = T.active ? null : first === lastYear ? fill(h.racedIn, { year: first }) : span(first, lastYear);
+
+// The record in numbers: the first five that aren't zero (more than four title years: the first … the last)
+const figs = [
+    X.titles && { v: n(X.titles), l: plural(f.titles, X.titles), note: X.titleYears.length > 4 ? `${X.titleYears[0]} … ${X.titleYears.at(-1)}` : X.titleYears.join(' · ') },
+    X.wins && { v: n(X.wins), l: plural(f.wins, X.wins) },
+    X.podiums && { v: n(X.podiums), l: plural(f.podiums, X.podiums) },
+    X.poles && { v: n(X.poles), l: plural(f.poles, X.poles) },
+    X.oneTwos && { v: n(X.oneTwos), l: plural(f.oneTwos, X.oneTwos) },
+    X.points && { v: n(X.points), l: f.points },
+    { v: n(X.races), l: plural(f.races, X.races) },
+    { v: n(X.seasons), l: plural(f.seasons, X.seasons) },
+].filter((x): x is { v: string; l: string; note?: string } => Boolean(x)).slice(0, 5);
+
+const S = featuredTeamSeason(T);
+const left = S.rounds - S.raced;
+const leads = S.pos === 1;
+const gap = S.rival ? (leads ? `+${n(Math.round((S.pts - S.rival.pts) * 10) / 10)}` : `−${n(Math.round((S.rival.pts - S.pts) * 10) / 10)}`) : null;
+
+// Off the grid: one bar a season, scaled from P1 to its worst finish (at least P3)
+const worst = Math.max(3, ...T.seasons.map((s) => s.pos ?? 0));
+const bars = T.seasons.map((s) => {
+    const height = s.pos ? 12 + (88 * (worst - s.pos)) / (worst - 1) : 4;
+    return { ...s, height, runnerUp: !s.champion && s.pos === 2 && s.done, inside: (height / 100) * 96 >= 22 };
+});
+const best = featuredTeamSeason({ active: false, seasons: T.seasons });
+---
+
+<section class="hero hero--driver hero--team">
+    <div class="wrap">
+        <div class:list={['ident', 'ident--driver', 'ident--team', { 'ident--nophoto': !T.car }]}>
+            <div class="who">
+                <span class="round round--logo"><TeamMark logo={T.logo} color={null} size={78} /></span>
+                <div class="name">
+                    <p class="kicker">
+                        {h.kicker} · {plural(h.drivers, T.drivers, { n: n(T.drivers) })} · {T.active ? <span class="on">{dh.onTheGrid}</span> : status}
+                    </p>
+                    <h1 class="gp" style={`--len:${T.name.length}`}>{T.name}</h1>
+                    <div class="tags">
+                        {T.nationality && (
+                            <div class="tag">
+                                {T.nationality.iso && <img class="tag__flag" src={href(`img/flags/${T.nationality.iso.toLowerCase()}.svg`)} alt="" width="60" height="40" />}
+                                <span><b>{T.nationality.name}</b><small>{h.nationality}</small></span>
+                            </div>
+                        )}
+                        {T.base && (
+                            <div class="tag">
+                                <svg class="tag__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" /></svg>
+                                <span><b>{T.base.city}</b><small>{fill(h.base, { country: T.base.country })}</small></span>
+                            </div>
+                        )}
+                    </div>
+                </div>
+                <dl class="facts">
+                    {figs.map((x) => <div><dd>{x.v}</dd><dt>{x.l}{x.note && <><br />{x.note}</>}</dt></div>)}
+                </dl>
+            </div>
+            {T.car && <div class="car"><img src={href(T.car)} alt={`${T.name} ${lastYear}`} width="1018" height="224" decoding="async" /></div>}
+        </div>
+
+        {T.active ? (
+            <div class="stage">
+                <div class="col">
+                    <p class="col-h"><span>{fill(dh.season, { year: S.year })}</span><span>{S.lineup.slice(0, 3).join(' · ')}</span></p>
+                    <div class="session">
+                        <h2>{S.pos ? `P${S.pos}` : '—'}<small>{S.champion ? h.champion : S.done && S.pos ? fill(h.place, { pos: ord(S.pos) }) : h.among}</small></h2>
+                        <div class="clock">{n(S.pts)}<small>{dh.points}</small></div>
+                    </div>
+                    {left > 0 && (
+                        <div class="rounds">
+                            <div class="bar bar--done"><i style={`width: ${(S.raced / S.rounds) * 100}%`}></i></div>
+                            <p class="part__lbl"><span>{fill(dh.round, { n: S.raced, total: S.rounds })}</span><span>{fill(dh.toGo, { n: left, pts: S.inPlay })}</span></p>
+                        </div>
+                    )}
+                    <div class="now">
+                        {gap && S.rival && <div><b>{gap}</b><span>{leads ? fill(dh.aheadOf, { name: S.rival.name }) : <>{dh.toLeader}<br />{S.rival.name}</>}</span></div>}
+                        <div><b>{S.wins}</b><span>{plural(f.wins, S.wins)}</span></div>
+                        <div><b>{S.podiums}</b><span>{plural(f.podiums, S.podiums)}</span></div>
+                        <div><b>{S.poles}</b><span>{plural(f.poles, S.poles)}</span></div>
+                    </div>
+                    <a class="btn btn--ghost" href={`#season-${S.year}`}>{dh.raceByRace} →</a>
+                </div>
+                <div class="col">
+                    <p class="col-h"><span>{dh.lastRaces}</span><span>{h.bothCars}</span></p>
+                    {T.last.map((r) => (
+                        <div class:list={['row', 'row--race', 'row--cars', { 'row--win': r.win }]}>
+                            {r.iso ? <img class="row__flag" src={href(`img/flags/${r.iso.toLowerCase()}.svg`)} alt="" width="26" height="18" loading="lazy" /> : <span></span>}
+                            <span class="row__drv">{fill(dh.gpShort, { name: r.short })}</span>
+                            <span class="row__cars">{r.cars.slice(0, 2).map((c) => <span class:list={[{ out: c.out, pod: !c.out && c.pos <= 3 }]}>{c.out ?? `${c.pos}°`}</span>)}</span>
+                            <span class="row__gap">{r.pts ? `+${n(r.pts)}` : '0'}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        ) : (
+            <div class="stage">
+                <div class="col">
+                    <p class="col-h"><span>{fill(h.seasonBySeason, { years: span(first, lastYear) })}</span><span>{h.constructors}</span></p>
+                    <div class="strip">
+                        <div class="bars">
+                            {bars.map((s) => (
+                                <div class:list={['sb', { 'sb--title': s.champion, 'sb--second': s.runnerUp }]} tabindex="0">
+                                    <i style={`height:${s.height.toFixed(1)}%`}>{s.pos && <em class:list={{ above: !s.inside }}>P{s.pos}</em>}</i>
+                                    <span class="tip"><b>{s.year}</b>{s.pos ? `P${s.pos}` : '—'} · {plural(h.pts, s.pts, { n: n(s.pts) })}{s.champion ? <><br />{h.champions}</> : s.runnerUp ? <><br />{h.runnerUp}</> : null}</span>
+                                </div>
+                            ))}
+                        </div>
+                        <div class="axis"><span>{first}</span><span class="axis__key"><i class="k k--title"></i>{h.title} <i class="k k--second"></i>{h.runnerUp}</span><span>{lastYear}</span></div>
+                    </div>
+                    <div class="now">
+                        <div><b>{best.pos ? `P${best.pos}` : '—'}</b><span>{h.bestFinish}<br />{best.year}</span></div>
+                        <div><b>{n(T.drivers)}</b><span>{plural(h.drivers, T.drivers, { n: '' }).trim()}</span></div>
+                        <div><b>{n(X.races)}</b><span>{plural(f.races, X.races)}</span></div>
+                        <div><b>{n(X.points)}</b><span>{f.points}</span></div>
+                    </div>
+                    <a class="btn btn--ghost" href="#seasons">{h.everySeason} →</a>
+                </div>
+                <div class="col">
+                    <p class="col-h"><span>{h.topDrivers}</span><span>{h.races}</span></p>
+                    {T.top.map((d) => (
+                        <div class="row row--race row--top">
+                            {d.iso ? <img class="row__flag" src={href(`img/flags/${d.iso.toLowerCase()}.svg`)} alt="" width="26" height="18" loading="lazy" /> : <span></span>}
+                            <span class="row__drv">{d.first.charAt(0)}. {d.last} <i>{d.from === d.to ? d.from : `${d.from}–${String(d.to).slice(2)}`}</i></span>
+                            <span class="row__wins">{d.wins ? plural(h.winsN, d.wins, { n: n(d.wins) }) : ''}</span>
+                            <span class="row__gap">{n(d.races)}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        )}
+    </div>
+</section>

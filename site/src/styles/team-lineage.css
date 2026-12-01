@@ -1,0 +1,75 @@
+/* The team profile's lineage (components/team/TeamLineage.astro). The header
+   (.sec-head) is f1.css's. One row per name, every season on one shared line
+   of years: --cols is how many years the family spans. */
+
+.lineage { padding: 72px 0 80px; border-top: 1px solid var(--line); }
+.ln-list { --id: 280px; --num: 84px; margin-top: 40px; }
+.ln { display: grid; grid-template-columns: var(--id) minmax(0, 1fr) repeat(3, var(--num)); align-items: center; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+.ln--axis { padding-bottom: 10px; border-top: 0; }
+.ln--axis .ln__track { height: 14px; }
+.ln--axis em { position: absolute; top: 0; font-weight: 700; font-size: 12px; font-style: normal; color: var(--dim); }
+.ln__h { font-size: 11px; text-transform: uppercase; color: var(--dim); text-align: right; }
+
+/* the name: logo, name, its years */
+.ln__id { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 16px 20px 16px 14px; border-left: 3px solid transparent; }
+.ln__id .team-mark { width: 32px; height: 32px; object-fit: contain; flex: none; }
+.ln__id b { display: block; font-weight: 700; font-size: 16px; line-height: 1.15; text-transform: uppercase; color: var(--text); }
+.ln__id small { display: block; margin-top: 4px; font-size: 13px; color: var(--dim); }
+
+/* the seasons: a square each on the shared line; a season shared with another
+   name fills only its part (--a to --b) */
+.ln__track { position: relative; align-self: stretch; display: flex; align-items: center; margin-right: 32px; }
+.ln__track > i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.ln__cells { position: relative; flex: 1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 2px; }
+.c { --fill: rgba(255, 255, 255, .28); position: relative; grid-row: 1; height: 18px; border-radius: 2px; background: var(--fill); outline: none; }
+.c--title { --fill: var(--red); }
+.c--part { background: linear-gradient(to right, transparent var(--a), var(--fill) var(--a), var(--fill) var(--b), transparent var(--b)); }
+.c:hover, .c:focus-visible { --fill: #fff; }
+.c--title:hover, .c--title:focus-visible { --fill: rgb(255, 60, 50); }
+.c .tip {
+    position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: 2; display: none; transform: translateX(-50%);
+    padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--base-900);
+    white-space: nowrap; font-size: 12px; line-height: 1.4; text-transform: uppercase; color: var(--dim);
+}
+.c .tip b { display: block; font-size: 14px; color: #fff; }
+.c:hover .tip, .c:focus-visible .tip { display: block; }
+
+/* the numbers */
+.ln__n { text-align: right; }
+.ln__n b { font-weight: 700; font-size: 20px; color: #fff; }
+.ln__n i { display: none; }
+.ln__n--red b { color: var(--red); }
+
+/* this page's name: the white edge, a lighter band, its seasons brighter */
+.ln--here { background: var(--base-700); }
+.ln--here .ln__id { border-left-color: #fff; }
+.ln--here .ln__id b { color: #fff; }
+.ln--here .c:not(.c--title) { --fill: rgba(255, 255, 255, .8); }
+.ln--here .c:not(.c--title):hover { --fill: #fff; }
+a.ln:hover { background: rgba(255, 255, 255, .03); }
+a.ln:hover .ln__id b { color: #fff; }
+a.ln:hover .c:not(.c--title) { --fill: rgba(255, 255, 255, .45); }
+a.ln:hover .c:not(.c--title):hover { --fill: #fff; }
+
+@media (max-width: 1100px) {
+    .ln-list { --id: 220px; --num: 64px; }
+}
+@media (max-width: 760px) {
+    .lineage { padding: 48px 0 56px; }
+    .lineage .sec-facts { display: grid; grid-template-columns: 1fr 1fr; row-gap: 12px; }
+    /* the name and its numbers on top, the seasons full width below */
+    .ln { grid-template-columns: minmax(0, 1fr) repeat(3, auto); column-gap: 16px; padding: 12px 0 14px 12px; border-left: 3px solid transparent; }
+    .ln--axis { grid-template-columns: minmax(0, 1fr); padding: 0 0 8px 15px; border-left: 0; }
+    .ln--axis > span:first-child, .ln__h { display: none; }
+    .ln--here { border-left-color: #fff; }
+    .ln__id { padding: 0; border-left: 0; gap: 10px; }
+    .ln__id .team-mark { width: 26px; height: 26px; }
+    .ln__id b { font-size: 14px; }
+    .ln__id small { font-size: 12px; }
+    .ln__track { grid-column: 1 / -1; grid-row: 2; margin: 12px 0 0; }
+    .ln__track > i { display: none; }
+    .ln__n b { font-size: 15px; }
+    .ln__n i { display: block; font-size: 10px; font-style: normal; text-transform: uppercase; color: var(--dim); }
+    .c { height: 10px; border-radius: 1px; }
+    .ln__cells { gap: 1px; }
+}
