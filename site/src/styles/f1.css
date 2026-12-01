@@ -67,6 +67,11 @@ img { display: block; }
 .sec-facts dd { margin: 0; font-weight: 700; font-size: 32px; color: #fff; }
 .sec-facts dd.red { color: var(--red); }
 .sec-facts dt { font-size: 12px; text-transform: uppercase; color: var(--dim); }
+/* hover: each number lights its own stretch of the rule above it in red */
+.sec-facts div { position: relative; }
+.sec-facts div::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.sec-facts div:not(:first-child)::before { left: -1px; }
+.sec-facts div:hover::before { transform: scaleX(1); }
 @media (max-width: 760px) {
     .sec-head { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .sec-head--intro { gap: 16px; }

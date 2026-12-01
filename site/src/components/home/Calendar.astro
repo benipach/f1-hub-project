@@ -42,9 +42,13 @@ const lines = (name: string) => {
             </dl>
         </div>
 
-        <div class="cal__strip" aria-hidden="true">
-            {calendar.rounds.map((r) => <i class={`st st--${r.status}`}></i>)}
-        </div>
+        <nav class="cal__strip" aria-label={`${c.season} ${calendar.season}`}>
+            {calendar.rounds.map((r) => (
+                <a class={`st st--${r.status}`} href={`#gp-${r.id}`}>
+                    <span class="st__tip"><b>{r.round === null ? '—' : `R${r.round}`}</b>{r.name}{r.city && <small>{r.city}</small>}</span>
+                </a>
+            ))}
+        </nav>
         <div class="cal__ends">
             <span>R1 · {first?.city} · {monthOf(first?.raceStart)}</span>
             <span>R{calendar.total} · {last?.city} · {monthOf(last?.raceStart)}</span>
@@ -52,7 +56,7 @@ const lines = (name: string) => {
 
         <div class="cal__grid">
             {calendar.rounds.map((r) => (
-                <article class={`rd rd--${r.status}`}>
+                <article class={`rd rd--${r.status}`} id={`gp-${r.id}`}>
                     {r.status !== 'cancelled' && <a class="rd__link" href={href(`grandsprix/grandprix.html?gp=${r.id}`)} aria-label={`${r.name} · ${t.heroF1.guide}`}></a>}
                     {r.status !== 'cancelled' && <span class="rd__glow" aria-hidden="true"></span>}
                     <div class="rd__head">
@@ -87,7 +91,7 @@ const lines = (name: string) => {
 
         <div class="cal__foot">
             <span>{c.localTime}</span>
-            <a href={href(`results.html?season=${calendar.season}`)}>{c.archive} →</a>
+            <a href={href(`results.html?season=${calendar.season}`)}>{c.archive} <span class="btn__arr" aria-hidden="true">→</span></a>
         </div>
     </div>
 </section>

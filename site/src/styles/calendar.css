@@ -12,7 +12,33 @@
 .cal__ends { margin-top: 8px; }
 .cal__foot { margin-top: 18px; }
 .cal__foot a { color: #fff; text-decoration: none; }
-.cal__foot a:hover { color: var(--red); }
+
+/* The strip: each mark links to its card. Hover: the other marks step back
+   and a card above the mark names the Grand Prix; clicking it scrolls to the
+   card, which stays lit (:target) the way it lights on hover. */
+.st { position: relative; display: block; transition: opacity .25s ease, filter .25s ease; }
+.st::before { content: ''; position: absolute; inset: -10px 0; }
+.cal__strip:has(.st:hover) .st:not(:hover) { opacity: .3; }
+.st--upcoming:hover, .st--cancelled:hover { filter: brightness(1.8); }
+.st__tip {
+    position: absolute; bottom: calc(100% + 14px); left: 50%; z-index: 3; display: none; transform: translateX(-50%);
+    padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--base-900);
+    white-space: nowrap; font-weight: 700; font-size: 13px; line-height: 1.4; text-transform: uppercase; color: #fff;
+}
+.st__tip b { margin-right: 8px; color: var(--red); }
+.st__tip small { display: block; font-weight: 400; font-size: 11px; color: var(--dim); }
+.st:hover .st__tip, .st:focus-visible .st__tip { display: block; }
+.st:first-child .st__tip { left: 0; transform: none; }
+.st:last-child .st__tip { left: auto; right: 0; transform: none; }
+.st:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.rd { scroll-margin-top: 120px; }
+
+/* the foot's link: the arrow runs ahead, a red underline grows */
+.cal__foot a { position: relative; }
+.cal__foot a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.cal__foot a:hover::after { transform: none; }
+.cal__foot .btn__arr { display: inline-block; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.cal__foot a:hover .btn__arr { transform: translateX(6px); }
 
 .cal__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
 .rd { position: relative; display: flex; flex-direction: column; padding: 18px 18px 16px; border-radius: 10px; background: var(--base-700); border: 1px solid var(--line); }
@@ -40,6 +66,12 @@
 .rd--next:has(.rd__link:hover) .rd__n { color: #fff; }
 .rd--next .rd__glow { background: linear-gradient(180deg, rgba(0, 0, 0, .22), rgba(0, 0, 0, 0) 55%); }
 .rd--next:has(.rd__link:hover) { border-color: rgba(255, 255, 255, .6); }
+/* reached from the strip: the card stays lit as on hover */
+.rd:target { border-color: rgba(255, 255, 255, .22); }
+.rd:target .rd__glow { opacity: 1; }
+.rd:target::before { transform: scaleX(1); }
+.rd:target .rd__trk { background-position: 0 0; opacity: 1; }
+.rd:target:not(.rd--next) .rd__n { color: var(--red); }
 .rd__head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
 .rd__n { font: 54px/.9 'F1 Black'; color: #fff; }
 .rd__trk { width: 170px; height: 92px; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
