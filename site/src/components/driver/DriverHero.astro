@@ -113,7 +113,7 @@ const last = D.seasons.flatMap((s) => s.rounds.filter((r) => !r.upcoming && !r.m
                     <div><b>{S.podiums}</b><span>{plural(f.podiums, S.podiums)}</span></div>
                     <div><b>{S.poles}</b><span>{plural(f.poles, S.poles)}</span></div>
                 </div>
-                <a class="btn btn--ghost" href={`#season-${S.year}`}>{D.active ? h.raceByRace : fill(h.yearRaceByRace, { year: S.year })} →</a>
+                <a class="btn btn--ghost" href={`#season-${S.year}`}>{D.active ? h.raceByRace : fill(h.yearRaceByRace, { year: S.year })} <span class="btn__arr" aria-hidden="true">→</span></a>
             </div>
             <div class="col">
                 <p class="col-h"><span>{D.active ? h.lastRaces : h.lastRacesEver}</span><span>{h.resultPoints}</span></p>

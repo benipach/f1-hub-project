@@ -40,7 +40,13 @@
     background: var(--red); color: #fff; font-weight: 700; font-size: 15px; text-transform: uppercase; text-decoration: none;
 }
 .btn--ghost { background: transparent; border: 1px solid rgba(255, 255, 255, .2); }
-.btn:hover { filter: brightness(1.15); }
+/* hover: the arrow runs ahead; the outlined button firms up its edge and
+   takes a faint fill, the red one deepens */
+.btn { transition: background-color .25s ease, border-color .25s ease; }
+.btn__arr { display: inline-block; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.btn:hover .btn__arr, .btn:focus-visible .btn__arr { transform: translateX(6px); }
+.btn:hover { background: rgb(196, 5, 0); }
+.btn--ghost:hover { border-color: rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .06); }
 
 /* countdown */
 .count { display: flex; gap: 10px; margin-top: 12px; }

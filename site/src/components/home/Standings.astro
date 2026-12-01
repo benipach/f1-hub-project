@@ -53,7 +53,7 @@ const columns: { head: string; rows: readonly StandingRow[] }[] = [
         </div>
 
         <div class="std__links">
-            <a class="btn" href={href(`results.html?season=${standings.season}`)}>{s.full} →</a>
+            <a class="btn" href={href(`results.html?season=${standings.season}`)}>{s.full} <span class="btn__arr" aria-hidden="true">→</span></a>
             <a class="btn btn--ghost" href={href('drivers.html')}>{s.driversLink}</a>
             <a class="btn btn--ghost" href={href('teams.html')}>{s.teamsLink}</a>
         </div>

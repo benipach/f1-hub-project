@@ -114,7 +114,7 @@ const best = featuredTeamSeason({ active: false, seasons: T.seasons });
                         <div><b>{S.podiums}</b><span>{plural(f.podiums, S.podiums)}</span></div>
                         <div><b>{S.poles}</b><span>{plural(f.poles, S.poles)}</span></div>
                     </div>
-                    <a class="btn btn--ghost" href={`#season-${S.year}`}>{dh.raceByRace} →</a>
+                    <a class="btn btn--ghost" href={`#season-${S.year}`}>{dh.raceByRace} <span class="btn__arr" aria-hidden="true">→</span></a>
                 </div>
                 <div class="col">
                     <p class="col-h"><span>{dh.lastRaces}</span><span>{h.bothCars}</span></p>
@@ -149,7 +149,7 @@ const best = featuredTeamSeason({ active: false, seasons: T.seasons });
                         <div><b>{n(X.races)}</b><span>{plural(f.races, X.races)}</span></div>
                         <div><b>{n(X.points)}</b><span>{f.points}</span></div>
                     </div>
-                    <a class="btn btn--ghost" href="#seasons">{h.everySeason} →</a>
+                    <a class="btn btn--ghost" href="#seasons">{h.everySeason} <span class="btn__arr" aria-hidden="true">→</span></a>
                 </div>
                 <div class="col">
                     <p class="col-h"><span>{h.topDrivers}</span><span>{h.races}</span></p>

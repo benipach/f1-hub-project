@@ -87,7 +87,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
                         <div class="count">
                             {units.map(([k, label]) => <div><b data-cd={k}>00</b><span>{label}</span></div>)}
                         </div>
-                        <a class="btn btn--ghost" href={href(`grandsprix/grandprix.html?gp=${next.id}`)}>{h.guide} →</a>
+                        <a class="btn btn--ghost" href={href(`grandsprix/grandprix.html?gp=${next.id}`)}>{h.guide} <span class="btn__arr" aria-hidden="true">→</span></a>
                     </div>
                     <HeroTimetable sessions={next.sessions} />
                 </div>
@@ -115,7 +115,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
                             <div><b data-v="track">{n?.track ?? dash}</b><span>{h.track}<br />{airBefore}<span data-v="air">{n?.air ?? dash}</span>{airAfter}</span></div>
                             <div><b data-v="wind">{n?.wind ?? dash}</b><span>{h.wind}<br /><span data-v="windFrom">{n?.windFrom ?? ''}</span></span></div>
                         </div>
-                        <a class="btn" href={href('live.html')}>{h.openLive} →</a>
+                        <a class="btn" href={href('live.html')}>{h.openLive} <span class="btn__arr" aria-hidden="true">→</span></a>
                     </div>
                     <div class="col tower" data-feed>
                         <p class="col-h"><span data-tower-h></span></p>
@@ -142,7 +142,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
                             <div><b data-v="track">{n?.track ?? dash}</b><span>{h.track}<br />{airBefore}<span data-v="air">{n?.air ?? dash}</span>{airAfter}</span></div>
                             <div><b data-v="wind">{n?.wind ?? dash}</b><span>{h.wind}<br /><span data-v="windFrom">{n?.windFrom ?? ''}</span></span></div>
                         </div>
-                        <a class="btn btn--ghost" href={href('live.html')}>{h.finalLaps} →</a>
+                        <a class="btn btn--ghost" href={href('live.html')}>{h.finalLaps} <span class="btn__arr" aria-hidden="true">→</span></a>
                     </div>
                     <div class="col tower" data-feed>
                         <p class="col-h"><span>{h.provisional}</span></p>
@@ -168,7 +168,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
                             <div><b>{last.classified} / {last.starters}</b><span>{h.classified}</span></div>
                             <div><b>{last.laps}</b><span>{h.laps}</span></div>
                         </div>
-                        <a class="btn btn--ghost" href={href(`results.html?season=${hero.season}`)}>{h.fullResults} →</a>
+                        <a class="btn btn--ghost" href={href(`results.html?season=${hero.season}`)}>{h.fullResults} <span class="btn__arr" aria-hidden="true">→</span></a>
                     </div>
                     <div class="col tower">
                         <p class="col-h"><span>{h.resultTable}</span></p>
