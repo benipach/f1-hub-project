@@ -7,6 +7,11 @@
 // moments taken from the data. What the live feed will send (the table, the
 // numbers row, tyres) is filled with sample data from the last race, so the
 // layout can be judged: it isn't real for the simulated session.
+//
+// With 'until' (pages/home-preview/[gp].astro), the season is seen as it
+// was before that Grand Prix: it and the ones after it count as not raced, in
+// the hero, the calendar and the standings. The panel links one of those
+// (the Italian GP, two days before its weekend) and back to now.
 import Calendar from './Calendar.astro';
 import Explore from './Explore.astro';
 import Hero, { type HeroLiveRow, type HeroNumbers } from './Hero.astro';
@@ -17,11 +22,19 @@ import { buildCalendar } from '../../lib/calendar';
 import { buildHomeHero } from '../../lib/home';
 import { buildStandings } from '../../lib/standings';
 import { useI18n } from '../../i18n';
+import { href } from '../../lib/paths';
+
+interface Props {
+    /** A Grand Prix id: see the homepage as it was just before it. */
+    until?: string | undefined;
+}
+
+const { until } = Astro.props;
 
 const i18n = useI18n(Astro.currentLocale);
-const hero = buildHomeHero(DATA_DIR, i18n);
-const calendar = buildCalendar(DATA_DIR, i18n);
-const standings = buildStandings(DATA_DIR);
+const hero = buildHomeHero(DATA_DIR, i18n, until);
+const calendar = buildCalendar(DATA_DIR, i18n, until);
+const standings = buildStandings(DATA_DIR, until);
 const at = (iso: string | undefined, minutes: number) =>
     iso ? new Date(Date.parse(iso) + minutes * 60_000).toISOString().replace(/\.\d{3}Z$/, 'Z') : null;
 
@@ -41,6 +54,10 @@ const moments = [
     { label: 'Results on the way', now: at(race?.end, 10) },
     { label: 'Race result', now: at(hero.last?.raceEnd, 120) },
 ].filter((m) => m.label === 'Now' || m.now);
+
+// A Grand Prix already raced, seen from before it: the Italian GP, two days before its weekend
+const past = calendar.rounds.find((r) => r.id === 'italian-gp');
+const pastAt = at(past?.weekendStart ?? undefined, -2 * 24 * 60);
 
 // Sample data where the feed goes: the last race's field, compounds made up
 const tyres = ['soft', 'soft', 'medium', 'soft', 'hard', 'medium', 'soft', 'soft', 'hard', 'soft'];
@@ -74,6 +91,8 @@ const numbers: HeroNumbers = {
     <nav class="moments" aria-label="Simulate a moment (preview only)">
         <span class="moments__k">Preview</span>
         {moments.map((m) => <a href={m.now ? `?now=${m.now}` : '?'}>{m.label}</a>)}
+        {until ? <a class="moments__past" href={href('home-preview/')}>Back to now</a>
+            : past && pastAt && <a class="moments__past" href={`${href(`home-preview/${past.id}/`)}?now=${pastAt}`}>{past.name} (past)</a>}
     </nav>
 </Site>
 
@@ -100,4 +119,5 @@ const numbers: HeroNumbers = {
     .moments__k { padding: 0 10px 0 8px; color: var(--dim); }
     .moments a { padding: 10px 12px; border-radius: 6px; color: #fff; text-decoration: none; }
     .moments a:hover { background: var(--red); }
+    .moments__past { border: 1px solid rgba(255, 255, 255, .3); }
 </style>

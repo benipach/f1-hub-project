@@ -204,8 +204,18 @@ function race(gp: GrandPrix): SessionOf<'race'> | undefined {
     return gp.sessions.find((s): s is SessionOf<'race'> => s.key === 'race');
 }
 
+/**
+ * Previews only: the Grands Prix to treat as not raced yet, from until (a GP id)
+ * to the end of the season, so the homepage can be seen as it was before it
+ * (home-preview/<gp id>/). Without until, none.
+ */
+export function notRacedFrom(gps: readonly GrandPrix[], until: string | undefined): ReadonlySet<string> {
+    const i = until ? gps.findIndex((gp) => gp.id === until) : -1;
+    return new Set(i < 0 ? [] : gps.slice(i).map((gp) => gp.id));
+}
+
 /** The homepage hero's data; session names and outcomes in the page's language. */
-export function buildHomeHero(dataDir: URL, i18n: I18n): HomeHero {
+export function buildHomeHero(dataDir: URL, i18n: I18n, until?: string): HomeHero {
     const repoRoot = new URL('../', dataDir);
     const season = loadLatestYear(dataDir);
     const teams = loadTeams(dataDir);
@@ -290,7 +300,8 @@ export function buildHomeHero(dataDir: URL, i18n: I18n): HomeHero {
         };
     };
 
-    const raced = (gp: GrandPrix) => (race(gp)?.results.length ?? 0) > 0;
+    const later = notRacedFrom(gps, until);
+    const raced = (gp: GrandPrix) => !later.has(gp.id) && (race(gp)?.results.length ?? 0) > 0;
     const running = gps.filter((gp) => !gp.cancelled);
     const next = running.find((gp) => !raced(gp));
     const last = [...running].reverse().find(raced);

@@ -40,7 +40,9 @@
 .cal__foot .btn__arr { display: inline-block; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
 .cal__foot a:hover .btn__arr { transform: translateX(6px); }
 
-.cal__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+/* every row as tall as the tallest card, so the next Grand Prix's card (two
+   columns, less to hold) fits any row it lands in */
+.cal__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; margin-top: 32px; }
 .rd { position: relative; display: flex; flex-direction: column; padding: 18px 18px 16px; border-radius: 10px; background: var(--base-700); border: 1px solid var(--line); }
 
 /* The card links to its Grand Prix guide (the whole card, a link laid over it).
@@ -60,18 +62,12 @@
 .rd:has(.rd__link:hover)::before, .rd:has(.rd__link:focus-visible)::before { transform: scaleX(1); }
 .rd:has(.rd__link:hover) .rd__trk, .rd:has(.rd__link:focus-visible) .rd__trk { background-position: 0 0; opacity: 1; }
 .rd:has(.rd__link:hover) .rd__n, .rd:has(.rd__link:focus-visible) .rd__n { color: var(--red); }
-/* the next one is red already: white line, a dark glow, the circuit fills dark, its number stays white */
-.rd--next::before { background: #fff; }
-.rd--next .rd__trk { background-image: linear-gradient(100deg, var(--base-900) 0 45%, #fff 55% 100%); }
-.rd--next:has(.rd__link:hover) .rd__n { color: #fff; }
-.rd--next .rd__glow { background: linear-gradient(180deg, rgba(0, 0, 0, .22), rgba(0, 0, 0, 0) 55%); }
-.rd--next:has(.rd__link:hover) { border-color: rgba(255, 255, 255, .6); }
 /* reached from the strip: the card stays lit as on hover */
 .rd:target { border-color: rgba(255, 255, 255, .22); }
 .rd:target .rd__glow { opacity: 1; }
 .rd:target::before { transform: scaleX(1); }
 .rd:target .rd__trk { background-position: 0 0; opacity: 1; }
-.rd:target:not(.rd--next) .rd__n { color: var(--red); }
+.rd:target .rd__n { color: var(--red); }
 .rd__head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
 .rd__n { font: 54px/.9 'F1 Black'; color: #fff; }
 .rd__trk { width: 170px; height: 92px; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
@@ -98,9 +94,6 @@
 .pd__t { color: var(--text); font-variant-numeric: tabular-nums; }
 
 /* states */
-.rd--next { background: var(--red); border-color: var(--red); }
-.rd--next .rd__tag, .rd--next .rd__meta dt, .rd--next .rd__foot .k { color: rgba(255, 255, 255, .75); }
-.rd--next .rd__meta, .rd--next .rd__meta div + div, .rd--next .rd__foot { border-color: rgba(255, 255, 255, .3); }
 .rd--upcoming .rd__trk { opacity: .55; }
 .rd--cancelled { background: repeating-linear-gradient(135deg, var(--base-700) 0 8px, var(--base-800) 8px 16px); }
 .rd--cancelled .rd__n, .rd--cancelled .rd__name { color: var(--dim); }
@@ -108,11 +101,83 @@
 .rd--cancelled .rd__trk { opacity: .3; }
 .rd--cancelled .rd__flag { opacity: .45; }
 
+/* The next Grand Prix, two columns wide, as the hero's title card: the F1
+   logo and the round with the countdown; the name between two pairs of red
+   bars cut on one slant (as tall as its first line, running out to the
+   card's edges); the flag, the weekend, the numbers and the layout. Behind,
+   the circuit's photo, faint. Hover as the other cards: the red line on top
+   and the red glow. */
+/* three rows, the outer two of equal height, so the title (with its bars) sits in the
+   card's middle whatever the top and the foot hold; the top keeps to the top, the foot to the foot */
+.rd--next { grid-column: span 2; display: grid; grid-template-rows: 1fr auto 1fr; gap: 22px; padding: 20px 24px 20px; border-color: rgba(255, 255, 255, .14); }
+.rd--next .rdn__top { align-self: start; }
+.rd--next .rdn__meta { align-self: end; }
+.rdn__photo {
+    position: absolute; inset: 0 -20px 0 0; z-index: -2; width: calc(100% + 20px); height: 100%; object-fit: cover; opacity: .22; pointer-events: none;
+    -webkit-mask: linear-gradient(to bottom, #000 30%, transparent); mask: linear-gradient(to bottom, #000 30%, transparent);
+}
+.rdn__top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.rdn__id { display: flex; align-items: center; gap: 12px; line-height: 14px; font-weight: 700; font-size: 12px; text-transform: uppercase; color: #fff; }
+/* the F1 logo over "Formula 1", as in the hero (logo 2.3 times the small type) */
+.rdn__logo { display: block; height: 28px; width: auto; }
+.rdn__id i { font-style: normal; color: var(--dim); }
+/* the countdown, styled as the round on the left */
+.rdn__cd { display: flex; align-items: center; gap: 10px; line-height: 14px; font-weight: 700; font-size: 12px; text-transform: uppercase; color: #fff; }
+/* "Formula 1" over the name and the year under it, as in the hero (same
+   type, the same spacing between letters); text boxes trimmed to the
+   capitals so the gaps are cap to cap */
+.rdn__title { display: flex; flex-direction: column; align-items: center; gap: 13px; text-align: center; }
+.rdn__small { padding-left: .1em; font-size: 13px; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: #fff; text-box: trim-both cap alphabetic; }
+.rdn__named { position: relative; }
+.rdn__name { font: 38px/36px 'F1 Black'; text-align: center; text-transform: uppercase; color: #fff; text-box: trim-both cap alphabetic; }
+.rdn__name span { display: block; }
+/* the bars: 11 + 3 + 11, the height of the name's first line (38px × .75 cap) */
+.rdn__bars { position: absolute; top: 0; width: 1000px; height: 28px; background: linear-gradient(var(--red) 0 12.5px, transparent 12.5px 15.5px, var(--red) 15.5px); }
+.rdn__bars--l { right: calc(100% + 22px); clip-path: polygon(0 0, 100% 0, calc(100% - 25px) 100%, 0 100%); }
+.rdn__bars--r { left: calc(100% + 22px); clip-path: polygon(25px 0, 100% 0, 100% 100%, 0 100%); }
+.rdn__meta { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 0 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.rdn__meta small { display: block; font-size: 11px; text-transform: uppercase; color: var(--dim); }
+.rdn__meta b { display: block; margin-top: 2px; font-weight: 700; font-size: 16px; color: #fff; }
+.rdn__meta > div + div { padding-left: 22px; border-left: 1px solid var(--line); }
+.rdn__where { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.rdn__where img { width: 48px; height: 32px; border-radius: 3px; object-fit: cover; flex: none; }
+.rdn__trk { width: 110px; height: 52px; background: #fff; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+
+/* Hover: the card clears out for its title. The rest is swept off toward
+   the nearest edge and fades: the round and the countdown up the corners,
+   the flag and the weekend down-left, the numbers and the layout down-right,
+   the rule above them gone; the title (logo, "Formula 1", the name between
+   its bars, the year) stays and grows as one, the photo brightens and pans
+   behind it. Leaving, it all comes back. Only transforms
+   and opacity, nothing to redraw; as the other cards, the red line on top. */
+.rdn__cd b { font-weight: 700; }
+.rdn__id, .rdn__cd, .rdn__meta > *, .rdn__title {
+    transition: translate .55s cubic-bezier(.2, .7, .2, 1), opacity .4s ease, scale .6s cubic-bezier(.2, .7, .2, 1);
+}
+.rdn__meta { transition: border-color .4s ease; }
+.rdn__photo { transition: opacity .6s ease, translate 1.2s cubic-bezier(.2, .7, .2, 1); }
+.rd--next:is(:has(.rd__link:hover), :has(.rd__link:focus-visible)) {
+    .rdn__id { translate: -40px -30px; opacity: 0; }
+    .rdn__cd { translate: 40px -30px; opacity: 0; }
+    .rdn__where { translate: -40px 30px; opacity: 0; }
+    .rdn__meta > :not(.rdn__where) { translate: 40px 30px; opacity: 0; }
+    .rdn__meta { border-top-color: transparent; }
+    .rdn__title { scale: 1.3; }
+    .rdn__photo { opacity: .38; translate: -14px 0; }
+}
+
 @media (max-width: 1100px) {
     .cal__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
     .cal { padding: 48px 0 56px; }
     .cal__grid { grid-template-columns: minmax(0, 1fr); }
+    .rd--next { grid-column: auto; padding-inline: 18px; }
+    .rdn__bars--l { right: calc(100% + 12px); }
+    .rdn__bars--r { left: calc(100% + 12px); }
+    .rdn__name { font-size: 28px; line-height: 27px; }
+    .rdn__bars { height: 21px; background: linear-gradient(var(--red) 0 9px, transparent 9px 12px, var(--red) 12px); }
+    .rdn__meta { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 12px; }
+    .rdn__trk { display: none; }
     .cal__ends span:last-child { text-align: right; }
 }

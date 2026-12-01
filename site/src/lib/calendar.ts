@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { loadCircuits, loadCities, loadCountries, loadDrivers, loadLatestYear, loadSeason, loadTeams } from '@f1hub/shared/data/load';
 import type { GrandPrix, SessionOf } from '@f1hub/shared/data/season';
 import type { useI18n } from '../i18n';
-import { layoutFile, namesIn, outcomeText, teamLogo } from './home';
+import { layoutFile, namesIn, notRacedFrom, outcomeText, teamLogo } from './home';
 
 type I18n = ReturnType<typeof useI18n>;
 
@@ -29,6 +29,8 @@ export type CalendarRound = {
     readonly flag: string | null;
     /** Thin-border layout SVG inside the site. */
     readonly layout: string | null;
+    /** The circuit's light photo (img/circuits/bg/<circuit id>.webp), when there is one: the next one's card shows it. */
+    readonly photo: string | null;
     readonly lengthKm: number | null;
     /** Race distance in laps (see raceLaps). */
     readonly laps: number | null;
@@ -55,7 +57,7 @@ function race(gp: GrandPrix): SessionOf<'race'> | undefined {
     return gp.sessions.find((s): s is SessionOf<'race'> => s.key === 'race');
 }
 
-export function buildCalendar(dataDir: URL, i18n: I18n): Calendar {
+export function buildCalendar(dataDir: URL, i18n: I18n, until?: string): Calendar {
     const repoRoot = new URL('../', dataDir);
     const season = loadLatestYear(dataDir);
     const teams = loadTeams(dataDir);
@@ -91,7 +93,8 @@ export function buildCalendar(dataDir: URL, i18n: I18n): Calendar {
         return laps || null;
     };
 
-    const raced = (gp: GrandPrix) => (race(gp)?.results.length ?? 0) > 0;
+    const later = notRacedFrom(gps, until);
+    const raced = (gp: GrandPrix) => !later.has(gp.id) && (race(gp)?.results.length ?? 0) > 0;
     const nextId = gps.find((gp) => !gp.cancelled && !raced(gp))?.id;
 
     const rounds = gps.map((gp): CalendarRound => {
@@ -112,6 +115,7 @@ export function buildCalendar(dataDir: URL, i18n: I18n): Calendar {
             city: circuit && city ? local.city(circuit.location.city, city.name) : null,
             flag,
             layout: layoutFile(repoRoot, gp.circuitId),
+            photo: gp.circuitId && existsSync(new URL(`img/circuits/bg/${gp.circuitId}.webp`, repoRoot)) ? `img/circuits/bg/${gp.circuitId}.webp` : null,
             lengthKm: layout?.length ?? null,
             laps: layout ? raceLaps(gp, layout.validFrom) : null,
             sprint: gp.sprint,

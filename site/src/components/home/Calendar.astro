@@ -55,7 +55,39 @@ const lines = (name: string) => {
         </div>
 
         <div class="cal__grid">
-            {calendar.rounds.map((r) => (
+            {calendar.rounds.map((r) => r.status === 'next' ? (
+                /* The next Grand Prix, two columns wide, as the hero's title card:
+                   the F1 logo and the round, the countdown; the name between the
+                   red bars; the flag, the weekend, the numbers and the layout */
+                <article class="rd rd--next" id={`gp-${r.id}`}>
+                    <a class="rd__link" href={href(`grandsprix/grandprix.html?gp=${r.id}`)} aria-label={`${r.name} · ${t.heroF1.guide}`}></a>
+                    {r.photo && <img class="rdn__photo" src={href(r.photo)} alt="" loading="lazy" decoding="async" />}
+                    <span class="rd__glow" aria-hidden="true"></span>
+                    <div class="rdn__top">
+                        <span class="rdn__id">{t.heroF1.round} {r.round}{r.sprint && <i> · {c.sprint}</i>}</span>
+                        <p class="rdn__cd"><span>{c.nextLightsOut}</span> <b data-cd-race={r.raceStart} data-cd-over={t.heroF1.onTheWay} data-cd-status={c.status}>—</b></p>
+                    </div>
+                    <div class="rdn__title">
+                        <img class="rdn__logo" src={href('img/f1-logo.png')} alt="Formula 1" width="640" height="160" />
+                        <p class="rdn__small">{t.heroF1.formula1}</p>
+                        <div class="rdn__named">
+                            <span class="rdn__bars rdn__bars--l" aria-hidden="true"></span>
+                            <h3 class="rdn__name">{lines(r.name).map((line) => <span>{line}</span>)}</h3>
+                            <span class="rdn__bars rdn__bars--r" aria-hidden="true"></span>
+                        </div>
+                        <p class="rdn__small">{calendar.season}</p>
+                    </div>
+                    <div class="rdn__meta">
+                        <div class="rdn__where">
+                            {r.flag && <img src={href(r.flag)} alt="" width="48" height="32" loading="lazy" />}
+                            <span><small>{r.city ?? ''}</small><b data-range-start={r.weekendStart} data-range-end={r.raceStart ?? r.weekendStart}>—</b></span>
+                        </div>
+                        <div><small>{c.laps}</small><b>{r.laps ?? '—'}</b></div>
+                        <div><small>{c.lapKm}</small><b>{r.lengthKm === null ? '—' : km.format(r.lengthKm)}</b></div>
+                        {r.layout && <span class="rdn__trk" style={`--src: url(${href(r.layout)})`} aria-hidden="true"></span>}
+                    </div>
+                </article>
+            ) : (
                 <article class={`rd rd--${r.status}`} id={`gp-${r.id}`}>
                     {r.status !== 'cancelled' && <a class="rd__link" href={href(`grandsprix/grandprix.html?gp=${r.id}`)} aria-label={`${r.name} · ${t.heroF1.guide}`}></a>}
                     {r.status !== 'cancelled' && <span class="rd__glow" aria-hidden="true"></span>}

@@ -1,0 +1,18 @@
+---
+// The homepage preview as it was before a Grand Prix of this season:
+// /home-preview/<gp id>/ (English only; out of search engines like the rest
+// of the preview). That Grand Prix and the ones after it count as not raced.
+import HomePreview from '../../components/home/HomePreview.astro';
+import { loadLatestYear, loadSeason } from '@f1hub/shared/data/load';
+import { DATA_DIR } from '../../lib/data';
+
+export function getStaticPaths() {
+    return loadSeason(DATA_DIR, loadLatestYear(DATA_DIR))
+        .filter((gp) => !gp.cancelled)
+        .map((gp) => ({ params: { gp: gp.id } }));
+}
+
+const { gp } = Astro.params;
+---
+
+<HomePreview until={gp} />

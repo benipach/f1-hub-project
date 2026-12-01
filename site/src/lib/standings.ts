@@ -4,7 +4,7 @@
 
 import { loadDrivers, loadLatestYear, loadSeason, loadTeams } from '@f1hub/shared/data/load';
 import type { GrandPrix, SessionOf } from '@f1hub/shared/data/season';
-import { teamLogo } from './home';
+import { notRacedFrom, teamLogo } from './home';
 
 export type StandingRow = {
     readonly pos: number;
@@ -36,7 +36,7 @@ type Tally = { points: number; wins: number; team: string };
 
 const rounded = (n: number) => Math.round(n * 10) / 10;
 
-export function buildStandings(dataDir: URL): Standings {
+export function buildStandings(dataDir: URL, until?: string): Standings {
     const repoRoot = new URL('../', dataDir);
     const season = loadLatestYear(dataDir);
     const teams = loadTeams(dataDir);
@@ -45,7 +45,8 @@ export function buildStandings(dataDir: URL): Standings {
 
     const results = (gp: GrandPrix, key: 'race' | 'sprintRace') =>
         gp.sessions.find((s): s is SessionOf<typeof key> => s.key === key)?.results ?? [];
-    const raced = gps.filter((gp) => results(gp, 'race').length > 0);
+    const later = notRacedFrom(gps, until);
+    const raced = gps.filter((gp) => !later.has(gp.id) && results(gp, 'race').length > 0);
 
     const byDriver = new Map<string, Tally>();
     const byTeam = new Map<string, Tally>();
