@@ -166,9 +166,12 @@ export default {
     },
 
     heroF1: {
-        kicker: 'Fórmula 1 · Ronda {n} / {total}',
         formula1: 'Fórmula 1',
         roundOf: 'Ronda {n} / {total}',
+        round: 'Ronda',
+        circuit: 'Circuito',
+        weekend: 'Fin de semana',
+        length: 'Largo de vuelta',
         kmLap: 'km por vuelta',
         turns: 'Curvas',
         laps: 'Vueltas',

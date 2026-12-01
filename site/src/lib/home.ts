@@ -46,6 +46,14 @@ export type HeroGrandPrix = {
     readonly circuit: string | null;
     /** "Austin · United States" */
     readonly place: string | null;
+    /** The country's flag inside the site ("img/flags/ae.svg"), when there is one. */
+    readonly flag: string | null;
+    /**
+     * A photo of the circuit for the hero's backdrop, when there is one: the
+     * light copy in img/circuits/bg/<circuit id>.webp (1920 wide), made once
+     * from img/circuits/<circuit id>.png (up to 4.6 MB) with sharp.
+     */
+    readonly photo: string | null;
     /**
      * The layout SVG file inside the site ("img/circuits/thin/cota-layout.svg").
      * The hero draws it as a CSS mask in currentColor, not inline: the same
@@ -264,6 +272,10 @@ export function buildHomeHero(dataDir: URL, i18n: I18n): HomeHero {
             place: circuit && city
                 ? [local.city(circuit.location.city, city.name), country && local.country(city.country, country.name)].filter(Boolean).join(' · ')
                 : null,
+            flag: country && existsSync(new URL(`img/flags/${country.isoCode.toLowerCase()}.svg`, repoRoot))
+                ? `img/flags/${country.isoCode.toLowerCase()}.svg`
+                : null,
+            photo: gp.circuitId && existsSync(new URL(`img/circuits/bg/${gp.circuitId}.webp`, repoRoot)) ? `img/circuits/bg/${gp.circuitId}.webp` : null,
             layout: layoutFile(repoRoot, gp.circuitId),
             length: layout?.length ?? null,
             turns: layout?.turns ?? null,

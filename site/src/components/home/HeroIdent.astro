@@ -1,10 +1,16 @@
 ---
-// The hero's top band, the same in every state (redesigned 01/12/2026 after
-// the owner's reference: a Grand Prix's own title card). Centered: the site's
-// logo, "Formula 1", the Grand Prix in two lines and the year, between two
-// pairs of red bars cut on a slant that run out to the edges of the screen.
-// Below, in three: the round and the weekend, the layout (a link to the
-// guide), and the circuit's numbers.
+// The hero, told before the page scrolls (redesigned 01/12/2026 after the
+// owner's reference, a Grand Prix's own title card; scrollytelling at his
+// request): a screen-sized stage stays put while the wheel plays two scenes
+// (hero.css), then the page lets go.
+// 1. The title card: the F1 logo, "Formula 1", the Grand Prix in two lines
+//    and the year, between two pairs of red bars cut on a slant; at its foot
+//    the weekend's spec sheet in one small row (a picture of scene 2, hidden
+//    from screen readers).
+// 2. The Grand Prix, large: the layout, and beside it
+//    the round, the circuit, where it is and its numbers.
+// After the stage, the state's own part, passed in as the slot (the
+// countdown and the timetable, the live session, the result).
 import { useI18n } from '../../i18n';
 import type { HeroGrandPrix } from '../../lib/home';
 import { href } from '../../lib/paths';
@@ -30,35 +36,81 @@ const year = last ? new Date(last).getUTCFullYear() : null;
 // "Las Vegas" / "Grand Prix" on two lines, "Gran Premio" / "de Las Vegas" in Spanish
 const split = gp.name.match(/^(.*\S)\s+(Grand Prix)$/) ?? gp.name.match(/^(Gran Premio)\s+(.*)$/);
 const lines = split ? [split[1]!, split[2]!] : [gp.name];
+// The circuit's name on two lines, the last word apart: "Yas Marina" / "Circuit"
+const circuitLines = gp.circuit && gp.circuit.includes(' ')
+    ? [gp.circuit.slice(0, gp.circuit.lastIndexOf(' ')), gp.circuit.slice(gp.circuit.lastIndexOf(' ') + 1)]
+    : [gp.circuit ?? ''];
+
 ---
 
+<div class="hx">
+<div class="hx__pin">
+<div class="hx__scene hx__scene--1">
+{gp.photo && <img class="hero__photo" src={href(gp.photo)} alt="" aria-hidden="true" decoding="async" />}
+<span class="hero__glow" aria-hidden="true"></span>
+{gp.flag && <img class="hero__flag" src={href(gp.flag)} alt="" aria-hidden="true" />}
 <div class="emblem">
     <div class="emblem__c">
         <img class="emblem__logo" src={href('img/f1-logo.png')} alt="Formula 1" width="640" height="160" />
         <p class="emblem__k">{h.formula1}</p>
         <div class="emblem__title">
             <span class="emblem__bars emblem__bars--l" aria-hidden="true"></span>
-            <h1 class="emblem__name">{lines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
+            <h1 class="emblem__name">{lines.map((line, i) => <span class:list={['emblem__line', { 'emblem__line--1': lines.length > 1 && i === 0, 'emblem__line--2': i === 1 }]}>{line}</span>)}</h1>
             <span class="emblem__bars emblem__bars--r" aria-hidden="true"></span>
         </div>
         {year && <p class="emblem__year">{year}</p>}
     </div>
 </div>
 
-<div class="ident ident--home">
-    <div class="ih__info">
-        <span class="round">{gp.round}</span>
-        <div>
-            <p class="kicker">{fill(h.roundOf, { n: gp.round, total: rounds })}</p>
-            {gp.circuit && <p class="ih__circuit">{gp.circuit}</p>}
-            {dates && <p class="ih__dates">{dates}</p>}
+<div class="spec" aria-hidden="true">
+    <dl class="spec__list">
+        <div class="spec__round"><dt>{h.round}</dt><dd>{gp.round}<small>/{rounds}</small></dd></div>
+        {gp.circuit && <div class="spec__wide"><dt>{h.circuit}</dt><dd>{gp.circuit}</dd></div>}
+        {dates && <div><dt>{h.weekend}</dt><dd>{dates}</dd></div>}
+        {gp.length !== null && <div><dt>{h.length}</dt><dd>{km.format(gp.length)}<small> km</small></dd></div>}
+        {gp.turns !== null && <div><dt>{h.turns}</dt><dd>{gp.turns}</dd></div>}
+        {gp.raceLaps !== null && <div><dt>{h.laps}</dt><dd>{gp.raceLaps}</dd></div>}
+        {gp.lapRecord && <div><dt>{h.lapRecord}</dt><dd>{gp.lapRecord.time}<small class="spec__by">{gp.lapRecord.driver} {gp.lapRecord.year}</small></dd></div>}
+    </dl>
+    {gp.layout && <span class="track" style={`--src: url(${href(gp.layout)})`}></span>}
+</div>
+</div>
+
+<div class="hx__scene hx__scene--2 gp2">
+    {gp.circuit && <span class="gp2__ghost" aria-hidden="true">{gp.circuit}</span>}
+    <div class="gp2__top">
+        <p class="gp2__k"><span class="gp2__chip">{fill(h.roundOf, { n: gp.round, total: rounds })}</span>{dates}{year && ` ${year}`}</p>
+    </div>
+    <div class="gp2__mid">
+        {gp.layout && <span class="gp2__layout"><span class="track gp2__track" style={`--src: url(${href(gp.layout)})`} role="img" aria-label={gp.circuit ?? gp.name}></span></span>}
+        <div class="gp2__id">
+            {gp.flag && <img class="gp2__flag" src={href(gp.flag)} alt="" width="240" height="160" />}
+            {gp.place && <p class="gp2__place">{gp.place}</p>}
+            {gp.circuit && <h2 class="gp2__circuit">{circuitLines.map((line) => <span>{line}</span>)}</h2>}
         </div>
     </div>
-    {gp.layout ? <a class="track" href={href(`grandsprix/grandprix.html?gp=${gp.id}`)} style={`--src: url(${href(gp.layout)})`} aria-label={`${gp.circuit ?? gp.name} · ${h.guide}`}></a> : <span />}
-    <dl class="facts">
-        {gp.length !== null && <div><dd>{km.format(gp.length)}</dd><dt>{h.kmLap}</dt></div>}
-        {gp.turns !== null && <div><dd>{gp.turns}</dd><dt>{h.turns}</dt></div>}
-        {gp.raceLaps !== null && <div><dd>{gp.raceLaps}</dd><dt>{h.laps}</dt></div>}
-        {gp.lapRecord && <div><dd>{gp.lapRecord.time}</dd><dt>{h.lapRecord}<br />{gp.lapRecord.driver} {gp.lapRecord.year}</dt></div>}
+    <dl class="gp2__stats">
+        {gp.length !== null && <div><dt>{h.length}</dt><dd>{km.format(gp.length)}<small>km</small></dd></div>}
+        {gp.turns !== null && <div><dt>{h.turns}</dt><dd>{gp.turns}</dd></div>}
+        {gp.raceLaps !== null && <div><dt>{h.laps}</dt><dd>{gp.raceLaps}</dd></div>}
+        {gp.lapRecord && <div><dt>{h.lapRecord}</dt><dd>{gp.lapRecord.time}<small>{gp.lapRecord.driver} · {gp.lapRecord.year}</small></dd></div>}
     </dl>
 </div>
+<span class="hero__lap" aria-hidden="true"></span>
+</div>
+</div>
+
+<slot />
+
+<script>
+    // Scene 1's animations exist only once the page has left the top
+    // (hero.css, :root[data-hx-run]). While a scroll-driven animation is
+    // attached, the browser keeps the name as a picture drawn for the zoom,
+    // and back at the top its letters came out jagged; with nothing attached
+    // at the top, it draws them as text again. Setting the attribute it
+    // already has changes nothing, so scrolling costs no extra work.
+    const root = document.documentElement;
+    const mark = () => root.toggleAttribute('data-hx-run', scrollY > 0);
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+</script>

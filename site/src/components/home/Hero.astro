@@ -80,7 +80,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
     {next && (
         <section class="hero" data-state="upcoming">
             <div class="wrap">
-                <HeroIdent gp={next} rounds={rounds} />
+                <HeroIdent gp={next} rounds={rounds}>
                 <div class="stage">
                     <div class="col">
                         <p class="state-label" data-next-label></p>
@@ -91,6 +91,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
                     </div>
                     <HeroTimetable sessions={next.sessions} />
                 </div>
+                </HeroIdent>
             </div>
         </section>
     )}
@@ -98,7 +99,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
     {next && (
         <section class="hero" data-state="live" hidden>
             <div class="wrap">
-                <HeroIdent gp={next} rounds={rounds} />
+                <HeroIdent gp={next} rounds={rounds}>
                 <div class="stage stage--live">
                     <div class="col">
                         <p class="state-label state-label--live"><span class="on">{h.live}</span></p>
@@ -123,6 +124,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
                     </div>
                     <div data-nofeed><HeroTimetable sessions={next.sessions} /></div>
                 </div>
+                </HeroIdent>
             </div>
         </section>
     )}
@@ -130,7 +132,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
     {next && (
         <section class="hero" data-state="pending" hidden>
             <div class="wrap">
-                <HeroIdent gp={next} rounds={rounds} />
+                <HeroIdent gp={next} rounds={rounds}>
                 <div class="stage">
                     <div class="col">
                         <p class="state-label">{h.chequered}{next.raceLaps && ` · ${next.raceLaps} / ${next.raceLaps} ${h.laps}`}</p>
@@ -150,6 +152,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
                     </div>
                     <div data-nofeed><HeroTimetable sessions={next.sessions} /></div>
                 </div>
+                </HeroIdent>
             </div>
         </section>
     )}
@@ -157,7 +160,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
     {last && (
         <section class="hero" data-state="result" hidden>
             <div class="wrap">
-                <HeroIdent gp={last.gp} rounds={rounds} />
+                <HeroIdent gp={last.gp} rounds={rounds}>
                 <div class="stage">
                     <div class="col">
                         <p class="state-label">{h.chequered} · {last.laps} {h.laps}</p>
@@ -181,6 +184,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
                         ))}
                     </div>
                 </div>
+                </HeroIdent>
             </div>
         </section>
     )}
