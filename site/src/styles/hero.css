@@ -5,6 +5,56 @@
 .hero::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--red); }
 .hero > .wrap { padding-top: 40px; padding-bottom: 44px; }
 
+/* ── the homepage's title card (HeroIdent.astro) ─────────────────────────
+   Measured on the owner's reference (a 1220 px wide Grand Prix title card):
+   --u is one of its pixels, scaled to the screen. Text boxes are trimmed to
+   the capitals (text-box), so every gap below is cap to cap as measured:
+   logo 42 tall, 21, "FORMULA 1" caps 15, 21, the name's caps 42 a line
+   every 51, 21, the year's caps 20 (spaced out to 94 wide); 51 above, 38
+   below. The bars: 19 + 3 + 19, the height of the name's first line, both
+   cut on the same "/" slant (37 across), the left one stopping 49 short of
+   the name's block, the right one starting 51 past it, both running out
+   to the screen's edges (the hero clips what overflows). */
+.hero { overflow-x: clip; }
+.hero > .wrap:has(> .emblem) { padding-top: 0; }
+.emblem { --u: clamp(.55px, calc(100vw / 1220), 1.6px); display: flex; justify-content: center; padding: calc(51 * var(--u)) 0 calc(38 * var(--u)); border-bottom: 1px solid var(--line); }
+.emblem__c { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.emblem__c > * { text-box: trim-both cap alphabetic; }
+.emblem__logo { display: block; height: calc(42 * var(--u)); width: auto; }
+.emblem__k { margin-top: calc(21 * var(--u)); font-family: 'F1', system-ui, sans-serif; font-weight: 400; font-size: calc(18 * var(--u)); line-height: 1; letter-spacing: .05em; padding-left: .05em; text-transform: uppercase; color: #fff; }
+.emblem__title { position: relative; margin-top: calc(21 * var(--u)); }
+.emblem__name { font: calc(56 * var(--u)) / calc(51 * var(--u)) 'F1 Black'; text-transform: uppercase; color: #fff; text-box: trim-both cap alphabetic; }
+.emblem__year { margin-top: calc(21 * var(--u)); padding-left: .24em; font-family: 'F1', system-ui, sans-serif; font-weight: 400; font-size: calc(24 * var(--u)); line-height: 1; letter-spacing: .24em; color: #fff; }
+.emblem__bars {
+    position: absolute; top: var(--u); width: 100vw; height: calc(41 * var(--u));
+    background: linear-gradient(var(--red) 0 calc(19 * var(--u)), transparent calc(19 * var(--u)) calc(22 * var(--u)), var(--red) calc(22 * var(--u)));
+}
+.emblem__bars--l { right: calc(100% + 49 * var(--u)); clip-path: polygon(0 0, 100% 0, calc(100% - 37 * var(--u)) 100%, 0 100%); }
+.emblem__bars--r { left: calc(100% + 51 * var(--u)); clip-path: polygon(calc(37 * var(--u)) 0, 100% 0, 100% 100%, 0 100%); }
+
+/* below the card, in three: the round and the weekend | the layout | the numbers */
+.ident.ident--home { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 40px; margin-top: 28px; }
+.ih__info { display: flex; align-items: center; gap: 22px; }
+.ident--home .round { width: 84px; height: 84px; margin: 0; font-size: 40px; }
+.ih__circuit { margin-top: 8px; font-weight: 700; font-size: 20px; color: #fff; }
+.ih__dates { margin-top: 4px; font-size: 16px; color: var(--dim); }
+.ident--home .track { width: 340px; height: 190px; }
+.ident--home .facts { grid-column: auto; justify-self: end; display: grid; grid-template-columns: auto auto; margin: 0; border-top: 0; row-gap: 14px; }
+.ident--home .facts div { padding: 10px 28px 0 14px; border-top: 1px solid var(--rule); }
+.ident--home .facts div:nth-child(odd) { padding-left: 0; border-left: 0; }
+.ident--home .facts div:nth-child(even) { border-left: 1px solid var(--rule); }
+
+@media (max-width: 1100px) {
+    .ident.ident--home { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .ident--home .track { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+}
+@media (max-width: 760px) {
+    .ident.ident--home { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .ident--home .track { width: 100%; height: 170px; }
+    .ident--home .round { width: 60px; height: 60px; font-size: 28px; }
+    .ident--home .facts { justify-self: stretch; }
+}
+
 /* ── top band: round, Grand Prix, circuit ─────────────────────────────── */
 .ident { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 48px; }
 .who { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 30px; }

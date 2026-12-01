@@ -180,6 +180,8 @@ export default {
     // The homepage hero (_design/hero-f1/index.html, approved 20/11/2026)
     heroF1: {
         kicker: 'Formula 1 · Round {n} / {total}',
+        formula1: 'Formula 1',
+        roundOf: 'Round {n} / {total}',
         kmLap: 'km lap',
         turns: 'Turns',
         laps: 'Laps',

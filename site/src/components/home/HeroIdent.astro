@@ -1,6 +1,10 @@
 ---
-// The hero's top band, the same in every state: the round, the Grand Prix,
-// its circuit with its numbers, and the layout (always the thin-border one).
+// The hero's top band, the same in every state (redesigned 01/12/2026 after
+// the owner's reference: a Grand Prix's own title card). Centered: the site's
+// logo, "Formula 1", the Grand Prix in two lines and the year, between two
+// pairs of red bars cut on a slant that run out to the edges of the screen.
+// Below, in three: the round and the weekend, the layout (a link to the
+// guide), and the circuit's numbers.
 import { useI18n } from '../../i18n';
 import type { HeroGrandPrix } from '../../lib/home';
 import { href } from '../../lib/paths';
@@ -15,32 +19,46 @@ const { t, fill, intl } = useI18n(Astro.currentLocale);
 const h = t.heroF1;
 const km = new Intl.NumberFormat(intl, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 
-// The weekend's dates: "19 – 22 Nov 2026"
+// The weekend's dates: "4 – 6 Dec"; the year apart, under the name
 const first = gp.sessions[0]?.start;
 const last = gp.sessions.at(-1)?.start;
 const day = new Intl.DateTimeFormat(intl, { day: 'numeric', timeZone: 'UTC' });
-const full = new Intl.DateTimeFormat(intl, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-const dates = first && last ? `${day.format(new Date(first))} – ${full.format(new Date(last))}` : '';
+const dayMonth = new Intl.DateTimeFormat(intl, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const dates = first && last ? `${day.format(new Date(first))} – ${dayMonth.format(new Date(last))}` : '';
+const year = last ? new Date(last).getUTCFullYear() : null;
 
 // "Las Vegas" / "Grand Prix" on two lines, "Gran Premio" / "de Las Vegas" in Spanish
 const split = gp.name.match(/^(.*\S)\s+(Grand Prix)$/) ?? gp.name.match(/^(Gran Premio)\s+(.*)$/);
 const lines = split ? [split[1]!, split[2]!] : [gp.name];
 ---
 
-<div class="ident">
-    <div class="who">
+<div class="emblem">
+    <div class="emblem__c">
+        <img class="emblem__logo" src={href('img/f1-logo.png')} alt="Formula 1" width="640" height="160" />
+        <p class="emblem__k">{h.formula1}</p>
+        <div class="emblem__title">
+            <span class="emblem__bars emblem__bars--l" aria-hidden="true"></span>
+            <h1 class="emblem__name">{lines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
+            <span class="emblem__bars emblem__bars--r" aria-hidden="true"></span>
+        </div>
+        {year && <p class="emblem__year">{year}</p>}
+    </div>
+</div>
+
+<div class="ident ident--home">
+    <div class="ih__info">
         <span class="round">{gp.round}</span>
         <div>
-            <p class="kicker">{fill(h.kicker, { n: gp.round, total: rounds })}{dates && ` · ${dates}`}</p>
-            <h1 class="gp">{lines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
-            {gp.circuit && <p class="circuit">{gp.circuit}</p>}
+            <p class="kicker">{fill(h.roundOf, { n: gp.round, total: rounds })}</p>
+            {gp.circuit && <p class="ih__circuit">{gp.circuit}</p>}
+            {dates && <p class="ih__dates">{dates}</p>}
         </div>
-        <dl class="facts">
-            {gp.length !== null && <div><dd>{km.format(gp.length)}</dd><dt>{h.kmLap}</dt></div>}
-            {gp.turns !== null && <div><dd>{gp.turns}</dd><dt>{h.turns}</dt></div>}
-            {gp.raceLaps !== null && <div><dd>{gp.raceLaps}</dd><dt>{h.laps}</dt></div>}
-            {gp.lapRecord && <div><dd>{gp.lapRecord.time}</dd><dt>{h.lapRecord}<br />{gp.lapRecord.driver} {gp.lapRecord.year}</dt></div>}
-        </dl>
     </div>
-    {gp.layout && <a class="track" href={href(`grandsprix/grandprix.html?gp=${gp.id}`)} style={`--src: url(${href(gp.layout)})`} aria-label={`${gp.circuit ?? gp.name} · ${h.guide}`}></a>}
+    {gp.layout ? <a class="track" href={href(`grandsprix/grandprix.html?gp=${gp.id}`)} style={`--src: url(${href(gp.layout)})`} aria-label={`${gp.circuit ?? gp.name} · ${h.guide}`}></a> : <span />}
+    <dl class="facts">
+        {gp.length !== null && <div><dd>{km.format(gp.length)}</dd><dt>{h.kmLap}</dt></div>}
+        {gp.turns !== null && <div><dd>{gp.turns}</dd><dt>{h.turns}</dt></div>}
+        {gp.raceLaps !== null && <div><dd>{gp.raceLaps}</dd><dt>{h.laps}</dt></div>}
+        {gp.lapRecord && <div><dd>{gp.lapRecord.time}</dd><dt>{h.lapRecord}<br />{gp.lapRecord.driver} {gp.lapRecord.year}</dt></div>}
+    </dl>
 </div>
