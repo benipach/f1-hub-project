@@ -1,0 +1,29 @@
+---
+// The homepage, in the page's language: pages/index.astro (English) and
+// pages/[lang]/index.astro. The sections approved one by one in November
+// (hero, calendar, standings, the site's sections); the hero takes the live
+// session from the relay. HomePreview.astro is the same page with the panel
+// to simulate other moments, kept for testing.
+import Calendar from './Calendar.astro';
+import Explore from './Explore.astro';
+import Hero from './Hero.astro';
+import Standings from './Standings.astro';
+import Site from '../../layouts/Site.astro';
+import { DATA_DIR } from '../../lib/data';
+import { buildCalendar } from '../../lib/calendar';
+import { buildHomeHero } from '../../lib/home';
+import { buildStandings } from '../../lib/standings';
+import { useI18n } from '../../i18n';
+
+const i18n = useI18n(Astro.currentLocale);
+const hero = buildHomeHero(DATA_DIR, i18n);
+const calendar = buildCalendar(DATA_DIR, i18n);
+const standings = buildStandings(DATA_DIR);
+---
+
+<Site title={i18n.t.home.title} description={i18n.t.home.description}>
+    <Hero hero={hero} />
+    <Calendar calendar={calendar} />
+    <Standings standings={standings} />
+    <Explore />
+</Site>

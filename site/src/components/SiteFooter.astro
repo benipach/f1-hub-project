@@ -15,7 +15,7 @@ const path = pathWithoutLocale(Astro.url.pathname);
 
 // In the site's one order (the same as the navbar and the index)
 const columns: { title: string; links: [label: string, path: string | null][] }[] = [
-    { title: f.season, links: [[s.calendar, `${href('home-preview')}#calendar`], [s.liveTiming, href('live.html')], [s.results, href('results.html')], [s.championship, href('championship.html')]] },
+    { title: f.season, links: [[s.calendar, `${href('')}#calendar`], [s.liveTiming, href('live.html')], [s.results, href('results.html')], [s.championship, href('championship.html')]] },
     { title: f.grid, links: [[s.drivers, href('drivers.html')], [s.teams, href('teams.html')]] },
     { title: f.history, links: [[s.archive, href('archive.html')], [s.hallOfFame, null]] },
 ];

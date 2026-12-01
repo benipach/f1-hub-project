@@ -11,6 +11,10 @@ export default {
         skip: 'Skip to content',
     },
 
+    home: {
+        title: 'F1 Hub | Formula 1 calendar, live timing, results and standings',
+        description: 'Every Grand Prix in one place: the calendar in your local time, live timing, results, standings and every driver and team.',
+    },
     // Section names, in the site's one order (DESIGN.md, "Site sections")
     sections: {
         calendar: 'Calendar',

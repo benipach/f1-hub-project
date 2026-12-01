@@ -9,6 +9,10 @@ export default {
         skip: 'Saltar al contenido',
     },
 
+    home: {
+        title: 'F1 Hub | Calendario, tiempos en vivo, resultados y posiciones de la Fórmula 1',
+        description: 'Cada Gran Premio en un solo lugar: el calendario en tu hora, tiempos en vivo, resultados, posiciones y cada piloto y equipo.',
+    },
     sections: {
         calendar: 'Calendario',
         live: 'En vivo',

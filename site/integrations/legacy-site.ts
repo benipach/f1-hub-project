@@ -15,7 +15,6 @@ import sirv from 'sirv';
 // file would land on a file Astro generated, so a forgotten entry can't
 // silently hide the new page.
 const LEGACY_PATHS = [
-    'index.html',
     'live.html',
     'drivers.html',
     'teams.html',
@@ -108,8 +107,7 @@ export default function legacySite(repoRoot: URL): AstroIntegration {
                     if (!url.startsWith(base + '/')) return next();
                     const path = url.slice(base.length);
                     const first = path.slice(1).split(/[/?#]/)[0] ?? '';
-                    const isLegacy = first === ''
-                        || LEGACY_PATHS.includes(first)
+                    const isLegacy = LEGACY_PATHS.includes(first)
                         || LEGACY_PATHS.includes(first + '.html');
                     if (!isLegacy) return next();
 

@@ -28,7 +28,7 @@ const sessions = (next?.sessions ?? []).flatMap((x) =>
     x.time?.kind === 'datetime' && x.time.end ? [[x.time.start, x.time.end]] : []);
 
 const links: [NavPage, string, string][] = [
-    ['calendar', s.calendar, `${href('home-preview')}#calendar`],
+    ['calendar', s.calendar, `${href('')}#calendar`],
     ['results', s.results, href('results.html')],
     ['championship', s.championship, href('championship.html')],
     ['drivers', s.drivers, href('drivers.html')],
