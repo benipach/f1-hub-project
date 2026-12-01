@@ -151,6 +151,10 @@ export const RawTeams = catalog(
     z.strictObject({
         id: slug,
         name: z.string().min(1),
+        // The team's own country (a countries.json id), as registered: Cadillac is
+        // American though its base is Silverstone. Not the base's country, which
+        // comes from `base` through cities.json.
+        nationality: slug,
         base: slug.optional(), // a cities.json id
         color: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(),
         // The lineage: the team this one took over, and the first season under

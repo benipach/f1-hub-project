@@ -2,11 +2,13 @@
   "ags": {
     "id": "ags",
     "name": "AGS",
+    "nationality": "france",
     "base": "gonfaron"
   },
   "alfa-romeo": {
     "id": "alfa-romeo",
     "name": "Alfa Romeo",
+    "nationality": "switzerland",
     "base": "hinwil",
     "color": "#9D2235",
     "predecessors": [{ "team": "sauber", "year": 2019 }]
@@ -14,6 +16,7 @@
   "alphatauri": {
     "id": "alphatauri",
     "name": "AlphaTauri",
+    "nationality": "italy",
     "base": "faenza",
     "color": "#00283F",
     "predecessors": [{ "team": "toro-rosso", "year": 2020 }]
@@ -21,6 +24,7 @@
   "alpine": {
     "id": "alpine",
     "name": "Alpine",
+    "nationality": "france",
     "base": "enstone",
     "color": "#006FBA",
     "predecessors": [{ "team": "renault", "year": 2021 }]
@@ -28,44 +32,53 @@
   "alta": {
     "id": "alta",
     "name": "Alta GP",
+    "nationality": "united-kingdom",
     "base": "surbiton"
   },
   "amon": {
     "id": "amon",
-    "name": "Amon Racing"
+    "name": "Amon Racing",
+    "nationality": "new-zealand"
   },
   "andrea-moda": {
     "id": "andrea-moda",
     "name": "Andrea Moda",
+    "nationality": "italy",
     "base": "civitanova-marche"
   },
   "anglo-american-racers": {
     "id": "anglo-american-racers",
     "name": "Anglo American Racers",
+    "nationality": "usa",
     "base": "rye"
   },
   "apollon": {
     "id": "apollon",
-    "name": "Apollon"
+    "name": "Apollon",
+    "nationality": "switzerland"
   },
   "arrows": {
     "id": "arrows",
     "name": "Arrows GP",
+    "nationality": "united-kingdom",
     "base": "leafield"
   },
   "arzani-volpini": {
     "id": "arzani-volpini",
     "name": "Arzani-Volpini",
+    "nationality": "italy",
     "base": "milan"
   },
   "aston-martin-1959": {
     "id": "aston-martin-1959",
     "name": "Aston Martin",
+    "nationality": "united-kingdom",
     "base": "newport-pagnell"
   },
   "aston-martin": {
     "id": "aston-martin",
     "name": "Aston Martin",
+    "nationality": "united-kingdom",
     "base": "silverstone",
     "color": "#229971",
     "predecessors": [{ "team": "racing-point", "year": 2021 }]
@@ -73,54 +86,64 @@
   "ats-1963": {
     "id": "ats-1963",
     "name": "ATS",
+    "nationality": "italy",
     "base": "bologna"
   },
   "ats": {
     "id": "ats",
     "name": "ATS",
+    "nationality": "italy",
     "base": "bad-durkheim"
   },
   "bar": {
     "id": "bar",
     "name": "BAR",
+    "nationality": "united-kingdom",
     "base": "brackley",
     "predecessors": [{ "team": "tyrrell", "year": 1999 }]
   },
   "bmw-sauber": {
     "id": "bmw-sauber",
     "name": "BMW Sauber",
+    "nationality": "germany",
     "base": "hinwil",
     "predecessors": [{ "team": "sauber", "year": 2006 }]
   },
   "benetton": {
     "id": "benetton",
     "name": "Benetton",
+    "nationality": "italy",
     "base": "enstone",
     "predecessors": [{ "team": "toleman", "year": 1986 }]
   },
   "bellasi": {
     "id": "bellasi",
     "name": "Bellasi",
+    "nationality": "switzerland",
     "base": "novara"
   },
   "bms-scuderia-italia": {
     "id": "bms-scuderia-italia",
     "name": "BMS Scuderia Italia",
+    "nationality": "italy",
     "base": "brescia"
   },
   "boro": {
     "id": "boro",
     "name": "Boro Racing",
+    "nationality": "netherlands",
     "base": "bovenkerk"
   },
   "brabham": {
     "id": "brabham",
     "name": "Brabham Racing",
+    "nationality": "united-kingdom",
     "base": "milton-keynes"
   },
   "brawn-gp": {
     "id": "brawn-gp",
     "name": "Brawn GP",
+    "nationality": "united-kingdom",
     "base": "brackley",
     "color": "#E9FF00",
     "predecessors": [{ "team": "honda", "year": 2009 }]
@@ -128,89 +151,106 @@
   "brm": {
     "id": "brm",
     "name": "BRM",
+    "nationality": "united-kingdom",
     "base": "bourne"
   },
   "brp": {
     "id": "brp",
     "name": "BRP",
+    "nationality": "united-kingdom",
     "base": "tring"
   },
   "bugatti": {
     "id": "bugatti",
     "name": "Bugatti",
+    "nationality": "france",
     "base": "molsheim"
   },
   "cadillac": {
     "id": "cadillac",
     "name": "Cadillac",
+    "nationality": "usa",
     "color": "#AAAAAD",
     "base": "silverstone"
   },
   "caterham": {
     "id": "caterham",
     "name": "Caterham",
+    "nationality": "malaysia",
     "base": "leafield",
     "predecessors": [{ "team": "lotus-racing", "year": 2012 }]
   },
   "coloni": {
     "id": "coloni",
     "name": "Coloni Racing",
+    "nationality": "italy",
     "base": "passignano-sul-trasimeno"
   },
   "cooper": {
     "id": "cooper",
     "name": "Cooper",
+    "nationality": "united-kingdom",
     "base": "surbiton"
   },
   "dallara": {
     "id": "dallara",
     "name": "Dallara",
+    "nationality": "italy",
     "base": "varano-de-melegari"
   },
   "de-tomaso": {
     "id": "de-tomaso",
     "name": "De Tomaso",
+    "nationality": "italy",
     "base": "modena"
   },
   "derrington-francis": {
     "id": "derrington-francis",
-    "name": "Derrington-Francis"
+    "name": "Derrington-Francis",
+    "nationality": "united-kingdom"
   },
   "eagle": {
     "id": "eagle",
     "name": "Eagle",
+    "nationality": "usa",
     "base": "rye"
   },
   "ensign": {
     "id": "ensign",
     "name": "Ensign",
+    "nationality": "united-kingdom",
     "base": "burntwood"
   },
   "eurobrun": {
     "id": "eurobrun",
     "name": "EuroBrun",
+    "nationality": "italy",
     "base": "senago"
   },
   "ferrari": {
     "id": "ferrari",
     "name": "Ferrari",
+    "nationality": "italy",
     "base": "maranello",
     "color": "#FF0019"
   },
   "fittipaldi": {
     "id": "fittipaldi",
     "name": "Fittipaldi",
+    "nationality": "brazil",
     "base": "reading"
   },
   "fondmetal": {
     "id": "fondmetal",
     "name": "Fondmetal",
+    "nationality": "italy",
     "base": "bergamo",
     "predecessors": [{ "team": "osella", "year": 1991 }]
   },
   "force-india": {
     "id": "force-india",
     "name": "Force India",
+    "nationality": "india",
     "base": "silverstone",
     "color": "#F07D00",
     "predecessors": [{ "team": "spyker", "year": 2008 }]
@@ -218,37 +258,44 @@
   "forti": {
     "id": "forti",
     "name": "Forti",
+    "nationality": "italy",
     "base": "alessandria"
   },
   "gordini": {
     "id": "gordini",
     "name": "Gordini",
+    "nationality": "france",
     "base": "paris"
   },
   "haas": {
     "id": "haas",
     "name": "Haas",
+    "nationality": "usa",
     "base": "kannapolis",
     "color": "#DEE1E2"
   },
   "hesketh": {
     "id": "hesketh",
     "name": "Hesketh",
+    "nationality": "united-kingdom",
     "base": "easton-neston"
   },
   "hill": {
     "id": "hill",
     "name": "Hill",
+    "nationality": "united-kingdom",
     "base": "feltham"
   },
   "honda-1964": {
     "id": "honda-1964",
     "name": "Honda",
+    "nationality": "japan",
     "base": "tokyo"
   },
   "honda": {
     "id": "honda",
     "name": "Honda",
+    "nationality": "japan",
     "base": "brackley",
     "color": "#EBEBE1",
     "predecessors": [{ "team": "bar", "year": 2006 }]
@@ -256,112 +303,133 @@
   "hrt": {
     "id": "hrt",
     "name": "HRT",
+    "nationality": "spain",
     "base": "madrid"
   },
   "iso-marlboro": {
     "id": "iso-marlboro",
     "name": "Iso-Marlboro",
+    "nationality": "united-kingdom",
     "base": "reading"
   },
   "jaguar": {
     "id": "jaguar",
     "name": "Jaguar",
+    "nationality": "united-kingdom",
     "base": "milton-keynes",
     "predecessors": [{ "team": "stewart", "year": 2000 }]
   },
   "jordan": {
     "id": "jordan",
     "name": "Jordan",
+    "nationality": "ireland",
     "base": "silverstone"
   },
   "klenk": {
     "id": "klenk",
-    "name": "Klenk"
+    "name": "Klenk",
+    "nationality": "germany"
   },
   "kojima": {
     "id": "kojima",
     "name": "Kojima",
+    "nationality": "japan",
     "base": "kyoto"
   },
   "kurtis-kraft": {
     "id": "kurtis-kraft",
     "name": "Kurtis Kraft",
+    "nationality": "usa",
     "base": "glendale"
   },
   "larrousse": {
     "id": "larrousse",
     "name": "Larrousse",
+    "nationality": "france",
     "base": "signes"
   },
   "leyton-house": {
     "id": "leyton-house",
     "name": "Leyton House",
+    "nationality": "united-kingdom",
     "base": "bicester",
     "predecessors": [{ "team": "march", "year": 1990 }]
   },
   "ligier": {
     "id": "ligier",
     "name": "Ligier",
+    "nationality": "france",
     "base": "magny-cours"
   },
   "lola": {
     "id": "lola",
     "name": "Lola",
+    "nationality": "united-kingdom",
     "base": "huntingdon"
   },
   "lotus": {
     "id": "lotus",
     "name": "Team Lotus",
+    "nationality": "united-kingdom",
     "base": "hethel"
   },
   "lotus-racing": {
     "id": "lotus-racing",
     "name": "Lotus Racing",
+    "nationality": "malaysia",
     "base": "hingham"
   },
   "lotus-f1-team": {
     "id": "lotus-f1-team",
     "name": "Lotus F1 Team",
+    "nationality": "united-kingdom",
     "base": "enstone",
     "predecessors": [{ "team": "renault", "year": 2012 }]
   },
   "march": {
     "id": "march",
     "name": "March",
+    "nationality": "united-kingdom",
     "base": "bicester",
     "predecessors": [{ "team": "leyton-house", "year": 1992 }]
   },
   "manor": {
     "id": "manor",
     "name": "Manor",
+    "nationality": "united-kingdom",
     "base": "banbury",
     "predecessors": [{ "team": "marussia", "year": 2015 }]
   },
   "marussia": {
     "id": "marussia",
     "name": "Marussia",
+    "nationality": "russia",
     "base": "banbury",
     "predecessors": [{ "team": "virgin", "year": 2012 }]
   },
   "maserati": {
     "id": "maserati",
     "name": "Maserati",
+    "nationality": "italy",
     "base": "modena"
   },
   "matra": {
     "id": "matra",
     "name": "Matra",
+    "nationality": "france",
     "base": "velizy-villacoublay"
   },
   "mclaren": {
     "id": "mclaren",
     "name": "McLaren",
+    "nationality": "united-kingdom",
     "base": "woking",
     "color": "#FF7F00"
   },
   "mercedes": {
     "id": "mercedes",
     "name": "Mercedes-AMG",
+    "nationality": "germany",
     "base": "brackley",
     "color": "#2BFFDB",
     "predecessors": [{ "team": "brawn-gp", "year": 2010 }]
@@ -369,63 +437,75 @@
   "midland": {
     "id": "midland",
     "name": "Midland",
+    "nationality": "russia",
     "base": "silverstone",
     "predecessors": [{ "team": "jordan", "year": 2006 }]
   },
   "minardi": {
     "id": "minardi",
     "name": "Minardi",
+    "nationality": "italy",
     "base": "faenza"
   },
   "modena": {
     "id": "modena",
     "name": "Modena",
+    "nationality": "italy",
     "base": "modena"
   },
   "maki": {
     "id": "maki",
     "name": "Maki",
+    "nationality": "japan",
     "base": "tokyo"
   },
   "martini": {
     "id": "martini",
     "name": "Martini",
+    "nationality": "france",
     "base": "magny-cours"
   },
   "onyx": {
     "id": "onyx",
     "name": "Onyx",
+    "nationality": "united-kingdom",
     "base": "westergate"
   },
   "osella": {
     "id": "osella",
     "name": "Osella",
+    "nationality": "italy",
     "base": "volpiano"
   },
   "pacific": {
     "id": "pacific",
     "name": "Pacific",
+    "nationality": "united-kingdom",
     "base": "thetford"
   },
   "penske": {
     "id": "penske",
     "name": "Penske",
+    "nationality": "usa",
     "base": "poole"
   },
   "porsche": {
     "id": "porsche",
     "name": "Porsche",
+    "nationality": "germany",
     "base": "zuffenhausen"
   },
   "prost": {
     "id": "prost",
     "name": "Prost GP",
+    "nationality": "france",
     "base": "guyancourt",
     "predecessors": [{ "team": "ligier", "year": 1997 }]
   },
   "racing-point": {
     "id": "racing-point",
     "name": "Racing Point",
+    "nationality": "united-kingdom",
     "base": "silverstone",
     "color": "#FF8EBC",
     "predecessors": [{ "team": "force-india", "year": 2019 }]
@@ -433,6 +513,7 @@
   "racing-bulls": {
     "id": "racing-bulls",
     "name": "Racing Bulls",
+    "nationality": "italy",
     "base": "faenza",
     "color": "#667DFF",
     "predecessors": [{ "team": "alphatauri", "year": 2024 }]
@@ -440,6 +521,7 @@
   "red-bull-racing": {
     "id": "red-bull-racing",
     "name": "Red Bull Racing",
+    "nationality": "austria",
     "base": "milton-keynes",
     "color": "#22477A",
     "predecessors": [{ "team": "jaguar", "year": 2005 }]
@@ -447,6 +529,7 @@
   "renault": {
     "id": "renault",
     "name": "Renault",
+    "nationality": "france",
     "base": "enstone",
     "color": "#FFCD2C",
     "predecessors": [{ "team": "benetton", "year": 2002 }, { "team": "lotus-f1-team", "year": 2016 }]
@@ -454,22 +537,26 @@
   "rial": {
     "id": "rial",
     "name": "Rial",
+    "nationality": "germany",
     "base": "fussgonheim"
   },
   "rob-walker-racing": {
     "id": "rob-walker-racing",
     "name": "Rob Walker Racing",
+    "nationality": "united-kingdom",
     "base": "dorking"
   },
   "sauber": {
     "id": "sauber",
     "name": "Sauber",
+    "nationality": "switzerland",
     "base": "hinwil",
     "predecessors": [{ "team": "bmw-sauber", "year": 2010 }]
   },
   "kick-sauber": {
     "id": "kick-sauber",
     "name": "Kick Sauber",
+    "nationality": "switzerland",
     "base": "hinwil",
     "color": "#5AFF21",
     "predecessors": [{ "team": "alfa-romeo", "year": 2024 }]
@@ -477,6 +564,7 @@
   "audi": {
     "id": "audi",
     "name": "Audi",
+    "nationality": "germany",
     "base": "hinwil",
     "color": "#FF2E2E",
     "predecessors": [{ "team": "kick-sauber", "year": 2026 }]
@@ -484,52 +572,62 @@
   "shadow": {
     "id": "shadow",
     "name": "Shadow",
+    "nationality": "united-kingdom",
     "base": "northampton"
   },
   "simtek": {
     "id": "simtek",
     "name": "Simtek",
+    "nationality": "united-kingdom",
     "base": "banbury"
   },
   "spyker": {
     "id": "spyker",
     "name": "Spyker",
+    "nationality": "netherlands",
     "base": "silverstone",
     "predecessors": [{ "team": "midland", "year": 2006 }]
   },
   "spirit": {
     "id": "spirit",
     "name": "Spirit",
+    "nationality": "united-kingdom",
     "base": "slough"
   },
   "stewart": {
     "id": "stewart",
     "name": "Stewart",
+    "nationality": "united-kingdom",
     "base": "milton-keynes"
   },
   "super-aguri": {
     "id": "super-aguri",
     "name": "Super Aguri",
+    "nationality": "japan",
     "base": "leafield"
   },
   "surtees": {
     "id": "surtees",
     "name": "Surtees",
+    "nationality": "united-kingdom",
     "base": "edenbridge"
   },
   "theodore": {
     "id": "theodore",
     "name": "Theodore",
+    "nationality": "hong-kong",
     "base": "hong-kong"
   },
   "toleman": {
     "id": "toleman",
     "name": "Toleman",
+    "nationality": "united-kingdom",
     "base": "witney"
   },
   "toro-rosso": {
     "id": "toro-rosso",
     "name": "Toro Rosso",
+    "nationality": "italy",
     "base": "faenza",
     "color": "#161793",
     "predecessors": [{ "team": "minardi", "year": 2006 }]
@@ -537,37 +635,44 @@
   "toyota": {
     "id": "toyota",
     "name": "Toyota",
+    "nationality": "japan",
     "base": "cologne"
   },
   "tyrrell": {
     "id": "tyrrell",
     "name": "Tyrrell",
+    "nationality": "united-kingdom",
     "base": "ockham"
   },
   "vanwall": {
     "id": "vanwall",
     "name": "Vanwall",
+    "nationality": "united-kingdom",
     "base": "acton"
   },
   "virgin": {
     "id": "virgin",
     "name": "Virgin",
+    "nationality": "united-kingdom",
     "base": "dinnington"
   },
   "williams": {
     "id": "williams",
     "name": "Williams",
+    "nationality": "united-kingdom",
     "base": "grove",
     "color": "#1C7AFF"
   },
   "wolf": {
     "id": "wolf",
     "name": "Wolf",
+    "nationality": "canada",
     "base": "reading"
   },
   "zakspeed": {
     "id": "zakspeed",
     "name": "Zakspeed",
+    "nationality": "germany",
     "base": "niederzissen"
   }
 }

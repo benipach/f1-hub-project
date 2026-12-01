@@ -43,6 +43,13 @@ describe('catalogs', () => {
         ['careers.json', RawCareers],
         ['seasons-index.json', RawSeasonsIndex],
     ] as const)('%s', (path, schema) => expectValid(schema, path));
+
+    it("every team's nationality is a country and its base a city", () => {
+        const teams = RawTeams.parse(readJson('teams.json'));
+        const countries = readJson('countries.json') as Record<string, unknown>;
+        const cities = readJson('cities.json') as Record<string, unknown>;
+        expect(Object.values(teams).filter((t) => !(t.nationality in countries) || (t.base && !(t.base in cities))).map((t) => t.id)).toEqual([]);
+    });
 });
 
 describe('seasons', () => {
