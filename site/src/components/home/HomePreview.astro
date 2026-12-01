@@ -55,9 +55,13 @@ const moments = [
     { label: 'Race result', now: at(hero.last?.raceEnd, 120) },
 ].filter((m) => m.label === 'Now' || m.now);
 
-// A Grand Prix already raced, seen from before it: the Italian GP, two days before its weekend
-const past = calendar.rounds.find((r) => r.id === 'italian-gp');
-const pastAt = at(past?.weekendStart ?? undefined, -2 * 24 * 60);
+// Grands Prix already raced, seen from before them, two days before their weekend:
+// the Italian GP and the Spanish GP (Madrid)
+const past = ['italian-gp', 'spanish-gp'].flatMap((id) => {
+    const r = calendar.rounds.find((x) => x.id === id);
+    const now = at(r?.weekendStart ?? undefined, -2 * 24 * 60);
+    return r && now ? [{ label: r.city ? `${r.name} · ${r.city}` : r.name, href: `${href(`home-preview/${r.id}/`)}?now=${now}` }] : [];
+});
 
 // Sample data where the feed goes: the last race's field, compounds made up
 const tyres = ['soft', 'soft', 'medium', 'soft', 'hard', 'medium', 'soft', 'soft', 'hard', 'soft'];
@@ -92,7 +96,7 @@ const numbers: HeroNumbers = {
         <span class="moments__k">Preview</span>
         {moments.map((m) => <a href={m.now ? `?now=${m.now}` : '?'}>{m.label}</a>)}
         {until ? <a class="moments__past" href={href('home-preview/')}>Back to now</a>
-            : past && pastAt && <a class="moments__past" href={`${href(`home-preview/${past.id}/`)}?now=${pastAt}`}>{past.name} (past)</a>}
+            : past.map((p) => <a class="moments__past" href={p.href}>{p.label} (past)</a>)}
     </nav>
 </Site>
 
