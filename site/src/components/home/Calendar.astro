@@ -53,6 +53,8 @@ const lines = (name: string) => {
         <div class="cal__grid">
             {calendar.rounds.map((r) => (
                 <article class={`rd rd--${r.status}`}>
+                    {r.status !== 'cancelled' && <a class="rd__link" href={href(`grandsprix/grandprix.html?gp=${r.id}`)} aria-label={`${r.name} · ${t.heroF1.guide}`}></a>}
+                    {r.status !== 'cancelled' && <span class="rd__glow" aria-hidden="true"></span>}
                     <div class="rd__head">
                         <span class="rd__n">{r.round === null ? '—' : String(r.round).padStart(2, '0')}</span>
                         {r.layout ? <span class="rd__trk" style={`--src: url(${href(r.layout)})`} aria-hidden="true"></span> : <span />}

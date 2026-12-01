@@ -15,10 +15,34 @@
 .cal__foot a:hover { color: var(--red); }
 
 .cal__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
-.rd { display: flex; flex-direction: column; padding: 18px 18px 16px; border-radius: 10px; background: var(--base-700); border: 1px solid var(--line); }
+.rd { position: relative; display: flex; flex-direction: column; padding: 18px 18px 16px; border-radius: 10px; background: var(--base-700); border: 1px solid var(--line); }
+
+/* The card links to its Grand Prix guide (the whole card, a link laid over it).
+   Hover: nothing moves or grows. A red line runs along the top, a red glow
+   rises from it, the circuit fills red from left to right and the number
+   turns red. */
+.rd__link { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.rd__link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.rd { overflow: hidden; isolation: isolate; transition: border-color .35s ease; }
+.rd__glow { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(225, 6, 0, .14), rgba(225, 6, 0, 0) 55%); opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+.rd::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.rd__trk { background: linear-gradient(100deg, var(--red) 0 45%, #fff 55% 100%) 100% 0 / 240% 100% no-repeat; transition: background-position .9s cubic-bezier(.3, .6, .2, 1), opacity .35s ease; }
+
+.rd__n { transition: color .3s ease; }
+.rd:has(.rd__link:hover), .rd:has(.rd__link:focus-visible) { border-color: rgba(255, 255, 255, .22); }
+.rd:has(.rd__link:hover) .rd__glow, .rd:has(.rd__link:focus-visible) .rd__glow { opacity: 1; }
+.rd:has(.rd__link:hover)::before, .rd:has(.rd__link:focus-visible)::before { transform: scaleX(1); }
+.rd:has(.rd__link:hover) .rd__trk, .rd:has(.rd__link:focus-visible) .rd__trk { background-position: 0 0; opacity: 1; }
+.rd:has(.rd__link:hover) .rd__n, .rd:has(.rd__link:focus-visible) .rd__n { color: var(--red); }
+/* the next one is red already: white line, a dark glow, the circuit fills dark, its number stays white */
+.rd--next::before { background: #fff; }
+.rd--next .rd__trk { background-image: linear-gradient(100deg, var(--base-900) 0 45%, #fff 55% 100%); }
+.rd--next:has(.rd__link:hover) .rd__n { color: #fff; }
+.rd--next .rd__glow { background: linear-gradient(180deg, rgba(0, 0, 0, .22), rgba(0, 0, 0, 0) 55%); }
+.rd--next:has(.rd__link:hover) { border-color: rgba(255, 255, 255, .6); }
 .rd__head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
 .rd__n { font: 54px/.9 'F1 Black'; color: #fff; }
-.rd__trk { width: 170px; height: 92px; background: #fff; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+.rd__trk { width: 170px; height: 92px; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 .rd__tag { grid-column: 1 / -1; min-height: 16px; margin-top: 14px; font-weight: 700; font-size: 11px; text-transform: uppercase; color: var(--dim); }
 .rd__name { grid-column: 1 / -1; margin-top: 2px; padding-right: 70px; font: 20px/1.05 'F1 Black'; text-transform: uppercase; color: #fff; }
 /* As tall as the name's two lines (20px × 1.05 × 2) */
