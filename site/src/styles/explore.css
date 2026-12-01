@@ -10,10 +10,22 @@
 .idx__n { font-weight: 700; font-size: 15px; color: var(--dim); }
 .idx__name { font: 40px/1 'F1 Black'; text-transform: uppercase; color: #fff; }
 .idx__text { font-size: 16px; color: var(--dim); }
-.idx__go { justify-self: end; font-size: 28px; color: #fff; transition: transform .15s ease, color .15s ease; }
-a.idx__row:hover { background: var(--base-700); }
-a.idx__row:hover .idx__go { color: var(--red); transform: translateX(4px); }
-a.idx__row:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.idx__go { justify-self: end; font-size: 28px; color: #fff; }
+a.idx__row:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+/* hover: a red panel wipes in from the left behind the row, the name slides
+   in, the number and the text turn white, the arrow runs ahead; the other
+   rows step back */
+a.idx__row { position: relative; isolation: isolate; transition: opacity .3s ease; }
+a.idx__row::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.7, 0, .2, 1); }
+.idx__name, .idx__go { transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.idx__n, .idx__text { transition: color .3s ease; }
+.idx__list:has(a.idx__row:hover) .idx__row:not(:hover) { opacity: .35; }
+a.idx__row:hover::before, a.idx__row:focus-visible::before { transform: scaleX(1); }
+a.idx__row:hover .idx__name, a.idx__row:focus-visible .idx__name { transform: translateX(16px); }
+a.idx__row:hover .idx__n, a.idx__row:hover .idx__text, a.idx__row:focus-visible .idx__n, a.idx__row:focus-visible .idx__text { color: #fff; }
+a.idx__row:hover .idx__go, a.idx__row:focus-visible .idx__go { transform: translateX(-8px); }
+a.idx__row:hover .idx__live { background: #fff; }
 .idx__row--soon .idx__name { color: var(--dim); }
 .idx__soon { justify-self: end; font-weight: 700; font-size: 12px; text-transform: uppercase; color: var(--dim); }
 .idx__live {
