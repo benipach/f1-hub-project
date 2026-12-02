@@ -82,7 +82,8 @@
 @keyframes emblem-part-down { to { translate: 0 .32em; } }
 @keyframes emblem-photo { to { scale: 1.18; opacity: 0; } }
 @keyframes emblem-glow { 50% { opacity: 1; } to { opacity: 0; } }
-@keyframes emblem-flag { from { opacity: 0; scale: .6; } 45% { opacity: .38; scale: 1.15; } to { opacity: 0; scale: 3.2; } }
+@keyframes emblem-flag-zoom { from { scale: .6; } to { scale: 3.2; } }
+@keyframes emblem-flag-fade { from { opacity: 0; } 45% { opacity: .38; } to { opacity: 0; } }
 @keyframes emblem-rule-off { to { border-bottom-color: transparent; } }
 @keyframes spec-away { to { scale: 1.12; translate: 0 -24px; opacity: 0; } }
 @keyframes hx-lap { to { transform: scaleX(1); } }
@@ -126,7 +127,9 @@
             .emblem__line--2 { animation-name: emblem-part-down; animation-range: 6vh 96vh; }
             .hero__photo { animation-name: emblem-photo; animation-range: 1vh 100vh; }
             .hero__glow { animation-name: emblem-glow; animation-range: 10vh 106vh; }
-            .hero__flag { animation-name: emblem-flag; animation-range: 22vh 106vh; animation-timing-function: cubic-bezier(.45, 0, .8, .45); }
+            /* one zoom from start to end (its own curve) and a fade in and out over it:
+               in a single animation the 45% keyframe made the zoom stop and start again */
+            .hero__flag { animation-name: emblem-flag-zoom, emblem-flag-fade; animation-range: 22vh 106vh; animation-timing-function: cubic-bezier(.45, 0, .8, .45), ease-in-out; }
             .spec { animation-name: spec-away; animation-range: 16vh 72vh; }
             .emblem { animation-name: emblem-rule-off; animation-range: 16vh 72vh; }
         }
