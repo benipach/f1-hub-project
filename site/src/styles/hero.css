@@ -19,7 +19,7 @@
 .hero > .wrap:has(.emblem) { padding-top: 0; }
 .hx ~ .stage { margin-top: 40px; }
 /* The hero tells its start before the page scrolls (scrollytelling): a
-   block 260vh taller than the screen holds a screen-sized stage that stays
+   block 200vh taller than the screen holds a screen-sized stage that stays
    put (sticky) while the wheel drives two scenes, then lets go and the page
    scrolls on to the state's part (the countdown, the live session...).
    Scene 1: the title card, at its foot the weekend's spec sheet in a row.
@@ -57,7 +57,7 @@
 }
 .hero__lap { position: absolute; left: calc(50% - 50vw); bottom: 0; z-index: 3; width: 100vw; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: left; }
 
-/* The sequence, tied to the scroll from 0 to 260vh (scrolling back up plays
+/* The sequence, tied to the scroll from 0 to 200vh (scrolling back up plays
    it backwards). It only moves while the visitor scrolls.
 
    Scene 1, like a start: the bars launch off to the sides, gathering speed
@@ -97,8 +97,8 @@
 
 @supports (animation-timeline: scroll()) {
     @media (min-width: 761px) {
-        /* the stage stays put while the block's extra 260vh scroll by */
-        .hx { height: calc(100svh - 64px + 260vh); }
+        /* the stage stays put while the block's extra 200vh scroll by */
+        .hx { height: calc(100svh - 64px + 200vh); }
         .hx__pin { position: sticky; top: 64px; height: calc(100svh - 64px); overflow-y: clip; }
         .hx__scene { position: absolute; inset: 0; }
         .hx__scene--1 { min-height: 0; }
@@ -138,7 +138,7 @@
            before their range too (fill both) */
         .hx {
             :is(.gp2__layout, .gp2__top, .gp2__flag, .gp2__place, .gp2__circuit span, .gp2__stats, .gp2__stats > div) { animation-fill-mode: both; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-            .gp2__ghost { animation-name: gp2-drift; animation-timing-function: linear; animation-fill-mode: both; animation-range: 86vh 260vh; }
+            .gp2__ghost { animation-name: gp2-drift; animation-timing-function: linear; animation-fill-mode: both; animation-range: 86vh 200vh; }
             .gp2__layout { animation-name: gp2-grow; animation-range: 88vh 141vh; }
             .gp2__top { animation-name: gp2-drop; animation-range: 100vh 131vh; }
             .gp2__flag { animation-name: gp2-flag; animation-range: 108vh 140vh; }
@@ -150,7 +150,7 @@
             .gp2__stats > div:nth-child(2) { animation-name: gp2-rise; animation-range: 135vh 165vh; }
             .gp2__stats > div:nth-child(3) { animation-name: gp2-rise; animation-range: 142vh 172vh; }
             .gp2__stats > div:nth-child(4) { animation-name: gp2-rise; animation-range: 149vh 179vh; }
-            .hero__lap { animation-name: hx-lap; animation-timing-function: linear; animation-fill-mode: both; animation-range: 0 260vh; }
+            .hero__lap { animation-name: hx-lap; animation-timing-function: linear; animation-fill-mode: both; animation-range: 0 200vh; }
         }
     }
 }
