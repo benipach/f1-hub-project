@@ -88,7 +88,7 @@
 @keyframes hx-lap { to { transform: scaleX(1); } }
 @keyframes gp2-grow { from { scale: .45; opacity: 0; } }
 @keyframes gp2-drop { from { translate: 0 -30px; opacity: 0; } }
-@keyframes gp2-flag { from { translate: 0 50px; scale: .6; rotate: -6deg; opacity: 0; } }
+@keyframes gp2-flag { from { translate: 0 50px; scale: .6; opacity: 0; } }
 @keyframes gp2-reveal { from { clip-path: inset(0 0 100% 0); translate: 0 40px; } to { clip-path: inset(0 0 -10% 0); } }
 @keyframes gp2-rule { from { border-top-color: transparent; } }
 @keyframes gp2-rise { from { translate: 0 60px; opacity: 0; } }
