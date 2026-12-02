@@ -113,8 +113,8 @@ const lines = (name: string) => {
                             </div>
                         ))}
                         {r.status === 'cancelled' && <><span class="k">{c.status}</span><span class="v">{c.cancelled}</span></>}
-                        {(r.status === 'next' || r.status === 'upcoming') && (
-                            <><span class="k">{r.status === 'next' ? c.nextLightsOut : c.lightsOutIn}</span><span class="v" data-cd-race={r.raceStart} data-cd-over={t.heroF1.onTheWay} data-cd-status={c.status}>—</span></>
+                        {r.status === 'upcoming' && (
+                            <><span class="k">{c.lightsOutIn}</span><span class="v" data-cd-race={r.raceStart} data-cd-over={t.heroF1.onTheWay} data-cd-status={c.status}>—</span></>
                         )}
                     </div>
                 </article>
