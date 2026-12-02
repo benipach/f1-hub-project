@@ -8,7 +8,11 @@
 //    the weekend's spec sheet in one small row (a picture of scene 2, hidden
 //    from screen readers).
 // 2. The Grand Prix, large: the layout, and beside it
-//    the round, the circuit, where it is and its numbers.
+//    the round, the circuit, where it is and its numbers. On a wide screen,
+//    when there's an aerial view of the circuit (data/aerial.json), the
+//    layout is the real one: the satellite photo behind it all, turned like
+//    the layout drawing; it darkens and a light runs the lap, the asphalt
+//    lighting up behind it between two hairlines (hero.css).
 // After the stage, the state's own part, passed in as the slot (the
 // countdown and the timetable, the live session, the result).
 import { useI18n } from '../../i18n';
@@ -37,6 +41,13 @@ const year = last ? new Date(last).getUTCFullYear() : null;
 const split = gp.name.match(/^(.*\S)\s+(Grand Prix)$/) ?? gp.name.match(/^(Gran Premio)\s+(.*)$/);
 const lines = split ? [split[1]!, split[2]!] : [gp.name];
 // The circuit's name on two lines, the last word apart: "Yas Marina" / "Circuit"
+const air = gp.aerial;
+// Hero.astro draws this block once per state (upcoming, live, pending, result)
+// and hides all but one; url(#id) finds the first element with that id, so
+// each copy names its filters and masks apart, or a hidden copy's would be used
+// and the browser leaves the masks out (the lap a solid white band)
+const uid = crypto.randomUUID().slice(0, 8);
+const id = (name: string) => `air-${name}-${uid}`;
 const circuitLines = gp.circuit && gp.circuit.includes(' ')
     ? [gp.circuit.slice(0, gp.circuit.lastIndexOf(' ')), gp.circuit.slice(gp.circuit.lastIndexOf(' ') + 1)]
     : [gp.circuit ?? ''];
@@ -76,7 +87,42 @@ const circuitLines = gp.circuit && gp.circuit.includes(' ')
 </div>
 </div>
 
-<div class="hx__scene hx__scene--2 gp2">
+<div class:list={['hx__scene hx__scene--2 gp2', { 'gp2--air': air }]}>
+    {air && <>
+        <svg class="gp2__air" viewBox="0 0 2560 1440" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+            <defs>
+                <filter id={id("soft")} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" /></filter>
+                <filter id={id("blur")} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12" /></filter>
+                <!-- the shade covers all but the lap, as far as the light has run -->
+                <mask id={id("keep")} maskUnits="userSpaceOnUse" x="0" y="0" width="2560" height="1440">
+                    <rect width="2560" height="1440" fill="#fff" />
+                    <path class="air__keep" d={air.d} pathLength="1" filter={`url(#${id("soft")})`} />
+                </mask>
+                <!-- the hairlines: a wide stroke with its middle taken out -->
+                <mask id={id("hollow")} maskUnits="userSpaceOnUse" x="0" y="0" width="2560" height="1440">
+                    <rect width="2560" height="1440" fill="#fff" />
+                    <path d={air.d} fill="none" stroke="#000" stroke-width="30" />
+                </mask>
+            </defs>
+            <g class="air__zoom">
+                <image href={air.src} width="2560" height="1440" preserveAspectRatio="none" />
+                <rect class="air__shade" width="2560" height="1440" mask={`url(#${id("keep")})`} />
+                <path class="air__lift" d={air.d} filter={`url(#${id("soft")})`} pathLength="1" />
+                <g mask={`url(#${id("hollow")})`}>
+                    <path class="air__edge" d={air.d} pathLength="1" />
+                    <path class="air__edgeglow" d={air.d} filter={`url(#${id("blur")})`} />
+                </g>
+                <g class="air__runner">
+                    <path class="air__tail1" d={air.d} filter={`url(#${id("blur")})`} pathLength="1" />
+                    <path class="air__tail2" d={air.d} filter={`url(#${id("soft")})`} pathLength="1" />
+                    <path class="air__core" d={air.d} pathLength="1" />
+                </g>
+                <circle class="air__start" cx={air.start[0]} cy={air.start[1]} r="9" />
+            </g>
+        </svg>
+        <span class="gp2__veil" aria-hidden="true"></span>
+        <p class="gp2__credit">© <a href="https://www.mapbox.com/about/maps/">Mapbox</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © Maxar</p>
+    </>}
     {gp.circuit && <span class="gp2__ghost" aria-hidden="true">{gp.circuit}</span>}
     <div class="gp2__top">
         <p class="gp2__k"><span class="gp2__chip">{fill(h.roundOf, { n: gp.round, total: rounds })}</span>{dates}{year && ` ${year}`}</p>
@@ -84,7 +130,7 @@ const circuitLines = gp.circuit && gp.circuit.includes(' ')
     <div class="gp2__mid">
         {gp.layout && <span class="gp2__layout"><span class="track gp2__track" style={`--src: url(${href(gp.layout)})`} role="img" aria-label={gp.circuit ?? gp.name}></span></span>}
         <div class="gp2__id">
-            {gp.flag && <img class="gp2__flag" src={href(gp.flag)} alt="" width="240" height="160" />}
+            {(gp.flagFull ?? gp.flag) && <img class="gp2__flag" src={href((gp.flagFull ?? gp.flag)!)} alt="" />}
             {gp.place && <p class="gp2__place">{gp.place}</p>}
             {gp.circuit && <h2 class="gp2__circuit">{circuitLines.map((line) => <span>{line}</span>)}</h2>}
         </div>

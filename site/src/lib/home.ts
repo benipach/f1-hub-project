@@ -8,7 +8,7 @@
 //   - last: the most recent one whose race has results.
 // and the browser picks the state from the current time (hero-state.ts).
 
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { loadCircuits, loadCities, loadCountries, loadDrivers, loadLatestYear, loadNames, loadSeason, loadTeams } from '@f1hub/shared/data/load';
 import { formatLapTime, type RaceOutcome } from '@f1hub/shared/data/results';
 import type { GrandPrix, SessionKey, SessionOf } from '@f1hub/shared/data/season';
@@ -48,6 +48,8 @@ export type HeroGrandPrix = {
     readonly place: string | null;
     /** The country's flag inside the site ("img/flags/ae.svg"), when there is one. */
     readonly flag: string | null;
+    /** The same flag at its own proportions ("img/flags/full/us.svg", 19:10), for scene 2 of the hero. */
+    readonly flagFull: string | null;
     /**
      * A photo of the circuit for the hero's backdrop, when there is one: the
      * light copy in img/circuits/bg/<circuit id>.webp (1920 wide), made once
@@ -61,6 +63,12 @@ export type HeroGrandPrix = {
      * was 81 KB of the page; 16/10).
      */
     readonly layout: string | null;
+    /**
+     * The circuit from the air (scene 2 of the hero), when data/aerial.json has
+     * it (scripts/aerial.ts): the satellite photo's address at Mapbox and the
+     * lap over it, an SVG path in the photo's 2560 × 1440 pixels.
+     */
+    readonly aerial: HeroAerial | null;
     /** Lap length in km and turns, for the layout valid that year. */
     readonly length: number | null;
     readonly turns: number | null;
@@ -71,6 +79,37 @@ export type HeroGrandPrix = {
     readonly sprint: boolean;
     readonly sessions: readonly HeroSession[];
 };
+
+export type HeroAerial = {
+    readonly src: string;
+    readonly d: string;
+    /** Where the lap starts (the timing line), in the photo's pixels */
+    readonly start: readonly [number, number];
+};
+
+/**
+ * Mapbox's public token for the satellite photos (account benipach). A public
+ * token is made to sit in a web page; what limits it is the list of sites it
+ * works on, set in Mapbox (account → tokens).
+ */
+const MAPBOX_TOKEN = 'pk.eyJ1IjoiYmVuaXBhY2giLCJhIjoiY214Njk5eTczMGYxajJ6b2kwZHp1Y3R4YSJ9.uYwPJuLQmLxktJP6ZLmenA';
+
+type AerialEntry = { center: [number, number]; zoom: number; bearing: number; d: string };
+
+/** The circuits in data/aerial.json, as the hero draws them. */
+function loadAerial(dataDir: URL): Map<string, HeroAerial> {
+    const file = new URL('aerial.json', dataDir);
+    if (!existsSync(file)) return new Map();
+    const entries = JSON.parse(readFileSync(file, 'utf8')) as Record<string, AerialEntry>;
+    return new Map(Object.entries(entries).map(([id, a]) => {
+        const start = a.d.match(/^M([d.]+) ([d.]+)/);
+        return [id, {
+            src: `https://api.mapbox.com/styles/v1/mapbox/satellite-v9/static/${a.center.join(',')},${a.zoom},${a.bearing}/1280x720@2x?attribution=false&logo=false&access_token=${MAPBOX_TOKEN}`,
+            d: a.d,
+            start: [Number(start?.[1] ?? 0), Number(start?.[2] ?? 0)],
+        }];
+    }));
+}
 
 export type HeroRow = {
     readonly pos: number;
@@ -225,6 +264,7 @@ export function buildHomeHero(dataDir: URL, i18n: I18n, until?: string): HomeHer
     const cities = loadCities(dataDir);
     const countries = loadCountries(dataDir);
     const local = namesIn(dataDir, i18n.locale);
+    const aerial = loadAerial(dataDir);
 
     // Every season the stats below may read, loaded once.
     const seasons = new Map<number, GrandPrix[]>([[season, gps]]);
@@ -285,8 +325,12 @@ export function buildHomeHero(dataDir: URL, i18n: I18n, until?: string): HomeHer
             flag: country && existsSync(new URL(`img/flags/${country.isoCode.toLowerCase()}.svg`, repoRoot))
                 ? `img/flags/${country.isoCode.toLowerCase()}.svg`
                 : null,
+            flagFull: country && existsSync(new URL(`img/flags/full/${country.isoCode.toLowerCase()}.svg`, repoRoot))
+                ? `img/flags/full/${country.isoCode.toLowerCase()}.svg`
+                : null,
             photo: gp.circuitId && existsSync(new URL(`img/circuits/bg/${gp.circuitId}.webp`, repoRoot)) ? `img/circuits/bg/${gp.circuitId}.webp` : null,
             layout: layoutFile(repoRoot, gp.circuitId),
+            aerial: (gp.circuitId && aerial.get(gp.circuitId)) || null,
             length: layout?.length ?? null,
             turns: layout?.turns ?? null,
             ...(gp.circuitId && layout
