@@ -62,6 +62,9 @@ const lines = (name: string) => {
                 <article class="rd rd--next" id={`gp-${r.id}`}>
                     <a class="rd__link" href={href(`grandsprix/grandprix.html?gp=${r.id}`)} aria-label={`${r.name} · ${t.heroF1.guide}`}></a>
                     {r.photo && <img class="rdn__photo" src={href(r.photo)} alt="" loading="lazy" decoding="async" />}
+                    {/* only the hover shows them, as in the hero: a red glow, the flag coming at you */}
+                    <span class="rdn__burst" aria-hidden="true"></span>
+                    {r.flag && <img class="rdn__bigflag" src={href(r.flag)} alt="" loading="lazy" aria-hidden="true" />}
                     <span class="rd__glow" aria-hidden="true"></span>
                     <div class="rdn__top">
                         <span class="rdn__id">{t.heroF1.round} {r.round}{r.sprint && <i> · {c.sprint}</i>}</span>
@@ -72,7 +75,7 @@ const lines = (name: string) => {
                         <p class="rdn__small">{t.heroF1.formula1}</p>
                         <div class="rdn__named">
                             <span class="rdn__bars rdn__bars--l" aria-hidden="true"></span>
-                            <h3 class="rdn__name">{lines(r.name).map((line) => <span>{line}</span>)}</h3>
+                            <h3 class="rdn__name"><span class="rdn__nm">{lines(r.name).map((line) => <span>{line}</span>)}</span><span class="rdn__nm rdn__nm--red" aria-hidden="true">{lines(r.name).map((line) => <span>{line}</span>)}</span></h3>
                             <span class="rdn__bars rdn__bars--r" aria-hidden="true"></span>
                         </div>
                         <p class="rdn__small">{calendar.season}</p>
@@ -86,6 +89,23 @@ const lines = (name: string) => {
                         <div><small>{c.lapKm}</small><b>{r.lengthKm === null ? '—' : km.format(r.lengthKm)}</b></div>
                         {r.layout && <span class="rdn__trk" style={`--src: url(${href(r.layout)})`} aria-hidden="true"></span>}
                     </div>
+                    {r.sessions.length > 0 && (
+                        /* on hover, once the title has gone through: the weekend in the visitor's time */
+                        <div class="rdn__times">
+                            <p class="rdn__tk">{t.footer.localTime}</p>
+                            <table>
+                                <tbody>
+                                    {r.sessions.map((x) => (
+                                        <tr class:list={{ 'is-race': x.race }}>
+                                            <th scope="row">{x.name}</th>
+                                            <td data-at={x.start} data-show="day">—</td>
+                                            <td data-at={x.start}>—</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
                 </article>
             ) : (
                 <article class={`rd rd--${r.status}`} id={`gp-${r.id}`}>
@@ -135,13 +155,92 @@ const lines = (name: string) => {
     const day = new Intl.DateTimeFormat(intl, { day: 'numeric' });
     const mon = new Intl.DateTimeFormat(intl, { month: 'short' });
     const m = (d: Date) => mon.format(d).replace('.', '');
+    const at = (iso: string | undefined) => {
+        const d = new Date(iso ?? '');
+        return Number.isNaN(d.getTime()) ? null : d;
+    };
     document.querySelectorAll<HTMLElement>('[data-range-start]').forEach((el) => {
-        const a = new Date(el.dataset['rangeStart'] ?? '');
-        const b = new Date(el.dataset['rangeEnd'] ?? '');
-        if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return;
+        const a = at(el.dataset['rangeStart']);
+        const b = at(el.dataset['rangeEnd']);
+        if (!a || !b) return;
         el.textContent = a.getMonth() === b.getMonth()
             ? `${day.format(a)}–${day.format(b)} ${m(b)}`
             : `${day.format(a)} ${m(a)}–${day.format(b)} ${m(b)}`;
+    });
+    // The next one's sessions: "Fri 5" and "13:30"
+    const wday = new Intl.DateTimeFormat(intl, { weekday: 'short', day: 'numeric' });
+    const clock = new Intl.DateTimeFormat(intl, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    document.querySelectorAll<HTMLElement>('[data-at]').forEach((el) => {
+        const d = at(el.dataset['at']);
+        if (d) el.textContent = el.dataset['show'] === 'day' ? wday.format(d).replace('.', '') : clock.format(d);
+    });
+    // The next one's card plays the hero's opening on hover (scene 1 of
+    // hero.css, its curves, in time instead of on the scroll), then the
+    // weekend's times. Every part runs over the same span (TOTAL: an end
+    // delay fills each one out to it), so the way back is the very same
+    // sequence played backwards from wherever it has got: leaving midway, it
+    // turns there; coming back in, it turns again. Transforms, opacity and a
+    // blur, which the browser runs off the main thread.
+    const TOTAL = 1620;
+    const launch = 'cubic-bezier(.6, 0, .9, .4)';
+    const through = 'cubic-bezier(.55, 0, .85, .35)';
+    const rise = 'cubic-bezier(.2, .7, .3, 1)';
+    const slow = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.01 : 1;
+    type Part = [selector: string, keyframes: Keyframe[], delay: number, duration: number, easing?: string];
+    const parts: Part[] = [
+        // the bars launch off to the sides, gathering speed and a motion blur
+        ['.rdn__bars--l', [{}, { translate: '-900px 0', filter: 'blur(8px)' }], 11, 800, launch],
+        ['.rdn__bars--r', [{}, { translate: '900px 0', filter: 'blur(8px)' }], 11, 800, launch],
+        // the logo and "Formula 1" lift away, the year drops, the photo swells and fades
+        ['.rdn__logo, .rdn__small:first-of-type', [{}, { translate: '0 -48px', opacity: 0 }], 11, 341],
+        ['.rdn__small:last-of-type', [{}, { translate: '0 38px', opacity: 0 }], 11, 308],
+        ['.rdn__photo', [{}, { scale: 1.18, opacity: 0 }], 11, 760],
+        // the name comes at you until you go through it, its lines parting, turning red
+        ['.rdn__name', [{ scale: 1, opacity: 1, easing: through }, { offset: .35, opacity: 1, easing: through }, { offset: .75, opacity: .9, easing: through }, { scale: 7, opacity: 0 }], 66, 700],
+        ['.rdn__nm--red', [{ easing: through }, { offset: .35, opacity: 0, easing: through }, { offset: .75, opacity: 1 }, { opacity: 1 }], 66, 700],
+        ['.rdn__nm > span:first-child:not(:last-child)', [{}, { translate: '0 -.32em' }], 66, 700],
+        ['.rdn__nm > span:nth-child(2)', [{}, { translate: '0 .32em' }], 66, 700],
+        // a red glow and the country's flag swell and die behind it
+        ['.rdn__burst', [{}, { opacity: 1 }, { opacity: 0 }], 80, 720],
+        ['.rdn__bigflag', [{ scale: .6 }, { scale: 3.2 }], 170, 620, 'cubic-bezier(.45, 0, .8, .45)'],
+        ['.rdn__bigflag', [{ opacity: 0 }, { offset: .45, opacity: .38 }, { opacity: 0 }], 170, 620, 'ease-in-out'],
+        // the round, the countdown and the numbers go as the hero's spec row does
+        ['.rdn__top, .rdn__meta', [{}, { scale: 1.12, translate: '0 -24px', opacity: 0 }], 120, 450],
+        // then the times rise, a row after another
+        ['.rdn__tk', [{ translate: '0 40px', opacity: 0 }, { opacity: 1 }], 660, 600, rise],
+        ...[0, 1, 2, 3, 4, 5].map((i): Part => [`.rdn__times tr:nth-child(${i + 1})`, [{ translate: '0 40px', opacity: 0 }, { opacity: 1 }], 720 + 60 * i, 600, rise]),
+    ];
+    document.querySelectorAll<HTMLElement>('.rd--next').forEach((card) => {
+        const link = card.querySelector<HTMLElement>('.rd__link');
+        if (!link) return;
+        let anims: Animation[] | null = null;
+        // back at the start, the animations go and the card is its plain self again
+        const done = () => {
+            if (anims?.[0]?.playbackRate !== -1) return;
+            anims.forEach((a) => a.cancel());
+            anims = null;
+        };
+        const run = (rate: 1 | -1) => {
+            if (!anims) {
+                anims = parts.flatMap(([sel, keyframes, delay, duration, easing = 'linear']) =>
+                    [...card.querySelectorAll<HTMLElement>(sel)].map((el) => {
+                        const a = el.animate(keyframes, {
+                            delay: delay * slow, duration: duration * slow, endDelay: (TOTAL - delay - duration) * slow, easing, fill: 'both',
+                        });
+                        a.pause();
+                        return a;
+                    }));
+                anims[0]?.addEventListener('finish', done);
+            }
+            for (const a of anims) {
+                a.updatePlaybackRate(rate);
+                if (a.playState !== 'running') a.play();
+            }
+        };
+        link.addEventListener('mouseenter', () => run(1));
+        link.addEventListener('mouseleave', () => { if (anims) run(-1); });
+        link.addEventListener('focus', () => { if (link.matches(':focus-visible')) run(1); });
+        link.addEventListener('blur', () => { if (anims) run(-1); });
     });
     const pad = (n: number) => String(n).padStart(2, '0');
     const countdowns = [...document.querySelectorAll<HTMLElement>('[data-cd-race]')];

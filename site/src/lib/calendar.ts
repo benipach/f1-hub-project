@@ -40,6 +40,8 @@ export type CalendarRound = {
     readonly weekendStart: string | null;
     readonly raceStart: string | null;
     readonly podium: readonly CalendarPodiumRow[];
+    /** The next one only (its card shows them on hover): each timed session, UTC start, in order. */
+    readonly sessions: readonly { readonly name: string; readonly start: string; readonly race: boolean }[];
 };
 
 export type Calendar = {
@@ -122,6 +124,9 @@ export function buildCalendar(dataDir: URL, i18n: I18n, until?: string): Calenda
             status: gp.cancelled ? 'cancelled' : raced(gp) ? 'done' : gp.id === nextId ? 'next' : 'upcoming',
             weekendStart: starts[0] ?? null,
             raceStart: raceTime?.kind === 'datetime' ? raceTime.start : null,
+            sessions: gp.id === nextId
+                ? gp.sessions.flatMap((s) => (s.time?.kind === 'datetime' ? [{ name: i18n.t.sessions[s.key], start: s.time.start, race: s.key === 'race' }] : []))
+                : [],
             podium: results.filter((r) => r.pos <= 3).map((r) => ({
                 pos: r.pos,
                 code: drivers[r.driver]?.shortName ?? r.driver.slice(0, 3).toUpperCase(),

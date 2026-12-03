@@ -123,14 +123,16 @@
 .rdn__id i { font-style: normal; color: var(--dim); }
 /* the countdown, styled as the round on the left */
 .rdn__cd { display: flex; align-items: center; gap: 10px; line-height: 14px; font-weight: 700; font-size: 12px; text-transform: uppercase; color: #fff; }
+.rdn__cd b { font-weight: 700; }
 /* "Formula 1" over the name and the year under it, as in the hero (same
    type, the same spacing between letters); text boxes trimmed to the
    capitals so the gaps are cap to cap */
 .rdn__title { display: flex; flex-direction: column; align-items: center; gap: 13px; text-align: center; }
 .rdn__small { padding-left: .1em; font-size: 13px; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: #fff; text-box: trim-both cap alphabetic; }
 .rdn__named { position: relative; }
-.rdn__name { font: 38px/36px 'F1 Black'; text-align: center; text-transform: uppercase; color: #fff; text-box: trim-both cap alphabetic; }
-.rdn__name span { display: block; }
+.rdn__name { position: relative; font: 38px/36px 'F1 Black'; text-align: center; text-transform: uppercase; color: #fff; text-box: trim-both cap alphabetic; }
+.rdn__nm > span { display: block; }
+.rdn__nm--red { position: absolute; inset: 0; color: var(--red); opacity: 0; text-box: trim-both cap alphabetic; }
 /* the bars: 11 + 3 + 11, the height of the name's first line (38px × .75 cap) */
 .rdn__bars { position: absolute; top: 0; width: 1000px; height: 28px; background: linear-gradient(var(--red) 0 12.5px, transparent 12.5px 15.5px, var(--red) 15.5px); }
 .rdn__bars--l { right: calc(100% + 22px); clip-path: polygon(0 0, 100% 0, calc(100% - 25px) 100%, 0 100%); }
@@ -143,28 +145,34 @@
 .rdn__where img { width: 48px; height: 32px; border-radius: 3px; object-fit: cover; flex: none; }
 .rdn__trk { width: 110px; height: 52px; background: #fff; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 
-/* Hover: the card clears out for its title. The rest is swept off toward
-   the nearest edge and fades: the round and the countdown up the corners,
-   the flag and the weekend down-left, the numbers and the layout down-right,
-   the rule above them gone; the title (logo, "Formula 1", the name between
-   its bars, the year) stays and grows as one, the photo brightens and pans
-   behind it. Leaving, it all comes back. Only transforms
-   and opacity, nothing to redraw; as the other cards, the red line on top. */
-.rdn__cd b { font-weight: 700; }
-.rdn__id, .rdn__cd, .rdn__meta > *, .rdn__title {
-    transition: translate .55s cubic-bezier(.2, .7, .2, 1), opacity .4s ease, scale .6s cubic-bezier(.2, .7, .2, 1);
+/* Hover: the hero's opening (hero.css, scene 1), the same sequence and
+   curves, played in time instead of on the scroll, then the weekend's times
+   (the sequence itself is in Calendar.astro's script). Here, the parts it
+   moves at rest: the red glow and the big flag that only show midway, the
+   times waiting unseen, and the name's red copy that fades in over it as
+   it turns red (an opacity, rather than a colour change repainting the
+   grown letters every frame). */
+.rdn__burst {
+    position: absolute; left: 50%; top: 45%; z-index: -1; width: 140%; aspect-ratio: 2; translate: -50% -50%;
+    background: radial-gradient(closest-side, rgba(225, 6, 0, .55), rgba(225, 6, 0, .18) 45%, transparent 75%);
+    opacity: 0; pointer-events: none;
 }
-.rdn__meta { transition: border-color .4s ease; }
-.rdn__photo { transition: opacity .6s ease, translate 1.2s cubic-bezier(.2, .7, .2, 1); }
-.rd--next:is(:has(.rd__link:hover), :has(.rd__link:focus-visible)) {
-    .rdn__id { translate: -40px -30px; opacity: 0; }
-    .rdn__cd { translate: 40px -30px; opacity: 0; }
-    .rdn__where { translate: -40px 30px; opacity: 0; }
-    .rdn__meta > :not(.rdn__where) { translate: 40px 30px; opacity: 0; }
-    .rdn__meta { border-top-color: transparent; }
-    .rdn__title { scale: 1.3; }
-    .rdn__photo { opacity: .38; translate: -14px 0; }
+.rdn__bigflag {
+    position: absolute; left: 50%; top: 45%; z-index: -1; width: 92%; aspect-ratio: 3 / 2; translate: -50% -50%;
+    object-fit: cover; opacity: 0; pointer-events: none;
+    -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent);
 }
+.rdn__times { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; gap: 14px; pointer-events: none; }
+.rdn__tk, .rdn__times tr { opacity: 0; }
+.rdn__tk { font-weight: 700; font-size: 12px; line-height: 1; text-transform: uppercase; color: var(--dim); text-align: center; }
+.rdn__times table { border-spacing: 0; min-width: min(340px, calc(100vw - 80px)); }
+/* the rules on the cells, so each comes in with its row */
+.rdn__times tr + tr > * { border-top: 1px solid var(--line); }
+.rdn__times :is(th, td) { padding: 8px 0; font-size: 15px; line-height: 1.2; white-space: nowrap; }
+.rdn__times th { padding-right: 32px; font-weight: 400; text-align: left; color: #fff; }
+.rdn__times td { padding-left: 20px; color: var(--dim); text-align: right; }
+.rdn__times td + td { font-weight: 700; color: #fff; }
+.rdn__times .is-race :is(th, td + td) { font-weight: 700; color: var(--red); }
 
 @media (max-width: 1100px) {
     .cal__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
