@@ -194,9 +194,14 @@
     .spec__list dd { white-space: normal; }
 }
 @media (max-width: 760px) {
-    .spec__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .spec__list dd { font-size: 18px; }
-    .spec .track { width: 100%; height: 150px; }
+    /* the title card as one, 70 % of the size the screen's width alone would give it */
+    .emblem { --u: clamp(.4px, 100vw / 470 * .57, 3px); padding: 64px 0 48px; }
+    /* the year, which at that size went down to 8 px */
+    .emblem__year { font-size: calc(28 * var(--u)); }
+    /* on a phone the two scenes stack, so scene 1 is the title alone over
+       its photo and the numbers are told once, by scene 2 */
+    .emblem { border-bottom: 0; }
+    .spec { display: none; }
 }
 
 /* ── scene 2: the Grand Prix, as a poster ─────────────────────────────────
@@ -458,7 +463,8 @@
 }
 @media (max-width: 760px) {
     .hero > .wrap { padding-top: 28px; padding-bottom: 32px; }
-    .hx__scene--1 { min-height: calc(100svh - 56px); }
+    /* the title alone over its photo (the numbers are in scene 2, below) */
+    .hx__scene--1 { min-height: 58svh; }
     .who { column-gap: 16px; }
     .round { width: 64px; height: 64px; margin-top: 24px; font-size: 30px; }
     .gp { font-size: 40px; }
