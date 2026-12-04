@@ -180,7 +180,6 @@ export default {
         units: { d: 'días', h: 'h', m: 'min', s: 'seg' },
         guide: 'Guía del Gran Premio',
         timetable: 'Horarios',
-        yourTime: 'Tu hora · {zone}',
         live: 'En vivo',
         remaining: 'Restante',
         leftIn: 'Quedan en {part}',

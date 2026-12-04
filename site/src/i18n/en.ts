@@ -193,7 +193,6 @@ export default {
         units: { d: 'days', h: 'hrs', m: 'mins', s: 'secs' },
         guide: 'Grand Prix guide',
         timetable: 'Timetable',
-        yourTime: 'Your time · {zone}',
         live: 'Live',
         remaining: 'Remaining',
         leftIn: 'Left in {part}',

@@ -406,10 +406,18 @@
 .count span { font-size: 11px; text-transform: uppercase; color: var(--dim); }
 
 /* timetable */
-.sess { display: grid; grid-template-columns: 48px 1fr auto; align-items: baseline; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); }
-.sess__day { font-weight: 700; font-size: 12px; text-transform: uppercase; color: var(--dim); }
-.sess__name { font-size: 16px; color: var(--text); }
-.sess__time { font-weight: 700; font-size: 22px; line-height: 1; color: #fff; }
+/* each session: its name over its day and time, what is left on the right */
+.sess {
+    display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: 'name name left' 'day time left';
+    align-items: baseline; column-gap: 6px; row-gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+/* the row is a link to the Grand Prix page */
+a.sess { text-decoration: none; color: inherit; }
+.sess__name { grid-area: name; font-size: 16px; color: var(--text); }
+.sess__day { grid-area: day; font-weight: 700; font-size: 12px; text-transform: uppercase; color: var(--dim); }
+.sess__time { grid-area: time; font-size: 12px; color: var(--dim); }
+.sess__left { grid-area: left; align-self: center; font-weight: 700; font-size: 14px; color: #fff; font-variant-numeric: tabular-nums; }
+.sess--next .sess__left, .sess--live .sess__left { color: var(--red); }
 .sess--race .sess__name { font-weight: 700; }
 .sess--done { opacity: .4; }
 .sess--next .sess__name, .sess--live .sess__name { color: #fff; font-weight: 700; }
@@ -420,12 +428,12 @@
 .sess::before, .sess::after { content: ''; position: absolute; pointer-events: none; }
 .sess::before { left: 0; top: 50%; width: 3px; height: 0; border-radius: 2px; background: var(--red); transform: translateY(-50%); transition: height .25s cubic-bezier(.2, .7, .2, 1); }
 .sess::after { inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(225, 6, 0, .16), rgba(225, 6, 0, 0) 75%); opacity: 0; transition: opacity .25s ease; }
-.sess__day, .sess__name { transition: transform .25s cubic-bezier(.2, .7, .2, 1), color .2s ease; }
-.sess__time { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
-.sess:hover::before { height: calc(100% - 14px); }
-.sess:hover::after { opacity: 1; }
-.sess:hover .sess__day, .sess:hover .sess__name { transform: translateX(14px); color: #fff; }
-.sess:hover .sess__time { transform: translateX(-6px); }
+.sess__day, .sess__name, .sess__time { transition: transform .25s cubic-bezier(.2, .7, .2, 1), color .2s ease; }
+.sess__left { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.sess:is(:hover, :focus-visible)::before { height: calc(100% - 14px); }
+.sess:is(:hover, :focus-visible)::after { opacity: 1; }
+.sess:hover .sess__day, .sess:hover .sess__name, .sess:hover .sess__time { transform: translateX(14px); color: #fff; }
+.sess:hover .sess__left { transform: translateX(-6px); }
 .sess--done:hover { opacity: .75; }
 
 /* live session: name, clock, progress */
@@ -500,4 +508,8 @@
     .clock { font-size: 38px; }
     .now { grid-auto-flow: row; grid-template-columns: 1fr 1fr; column-gap: 14px; border-top: 0; }
     .now div { padding: 10px 0 0; border-left: 0; border-top: 1px solid var(--rule); }
+    /* the guide link: a quiet full-width row, label left, arrow right */
+    .stage .btn { display: flex; justify-content: space-between; margin-top: 20px; padding: 12px 16px; font-size: 13px; }
+    .sess__name { font-size: 15px; }
+    .sess__left { font-size: 13px; }
 }

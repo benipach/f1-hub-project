@@ -25,7 +25,7 @@ type Row = { pos: number; name: string; logo: string | null; gap: string; tyre: 
 type Words = {
     leftIn: string; nextPart: string; partDone: string; minutes: string; remaining: string; lap: string;
     towerBest: string; towerThrough: string; towerInterval: string; eliminated: string; leader: string;
-    yourTime: string; startsIn: string;
+    live: string; startsIn: string;
     track: Record<'green' | 'yellow' | 'sc' | 'vsc' | 'red', string>;
     compass: string[];
 };
@@ -106,9 +106,7 @@ export function startHero() {
 
     // Times in the visitor's zone, written once
     const zone = (Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC').split('/').pop()!.replace(/_/g, ' ');
-    const offsetH = -new Date().getTimezoneOffset() / 60;
-    const gmt = `GMT${offsetH >= 0 ? '+' : '−'}${Math.abs(offsetH)}`;
-    qa('[data-zone]').forEach((el) => setText(el, fill(w.yourTime, { zone: `${zone} · ${gmt}` })));
+    qa('[data-zone]').forEach((el) => setText(el, zone));
     qa('[data-at]').forEach((el) => {
         const at = new Date(el.dataset['at']!);
         setText(el, el.dataset['fmt'] === 'day' ? weekday.format(at) : time.format(at));
@@ -336,10 +334,22 @@ export function startHero() {
         const next = sessions.find((s) => s.startMs > t);
         timetable.forEach((row) => {
             const s = sessions.find((x) => x.key === row.dataset['session']);
-            row.classList.toggle('sess--done', Boolean(s && s.endMs <= t));
-            row.classList.toggle('sess--live', Boolean(s && s.startMs <= t && t < s.endMs));
+            if (!s) return;
+            const done = s.endMs <= t, live = s.startMs <= t && !done;
+            row.classList.toggle('sess--done', done);
+            row.classList.toggle('sess--live', live);
             row.classList.toggle('sess--next', s === next);
+            setText(row.querySelector('.sess__left'), done ? w.partDone : live ? w.live : leftText(s.startMs - t));
         });
+    }
+
+    /** "2d 05h", "16h 47m", "47m 12s", "12s": what is left until a session, in its two largest units. */
+    function leftText(ms: number) {
+        const sec = Math.ceil(ms / 1000);
+        const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+        if (d) return `${d}d ${pad(h)}h`;
+        if (h) return `${h}h ${pad(m)}m`;
+        return m ? `${m}m ${pad(s)}s` : `${s}s`;
     }
 
     function upcomingTick(t: number) {

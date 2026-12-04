@@ -6,19 +6,22 @@ import type { HeroSession } from '../../lib/home';
 
 interface Props {
     sessions: readonly HeroSession[];
+    /** The Grand Prix page: every session row opens it. */
+    link: string;
 }
 
-const { sessions } = Astro.props;
+const { sessions, link } = Astro.props;
 const { t } = useI18n(Astro.currentLocale);
 ---
 
 <div class="col timetable">
     <p class="col-h"><span>{t.heroF1.timetable}</span><span data-zone></span></p>
     {sessions.map((s) => (
-        <div class:list={['sess', { 'sess--race': s.key === 'race' }]} data-session={s.key}>
+        <a class:list={['sess', { 'sess--race': s.key === 'race' }]} href={link} data-session={s.key}>
             <span class="sess__day" data-at={s.start} data-fmt="day"></span>
             <span class="sess__name">{s.name}</span>
             <span class="sess__time" data-at={s.start}></span>
-        </div>
+            <span class="sess__left"></span>
+        </a>
     ))}
 </div>

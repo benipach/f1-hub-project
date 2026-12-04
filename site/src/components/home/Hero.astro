@@ -64,7 +64,7 @@ const state = {
     words: {
         leftIn: h.leftIn, nextPart: h.nextPart, partDone: h.partDone, minutes: h.minutes, remaining: h.remaining,
         lap: h.lap, towerBest: h.towerBest, towerThrough: h.towerThrough, towerInterval: h.towerInterval,
-        eliminated: h.eliminated, leader: h.leader, yourTime: h.yourTime, startsIn: h.startsIn,
+        eliminated: h.eliminated, leader: h.leader, live: h.live, startsIn: h.startsIn,
         track: h.trackWords, compass: h.compass,
     },
     preview: preview ? { rows: preview.rows, laps: preview.laps } : null,
@@ -89,7 +89,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
                         </div>
                         <a class="btn btn--ghost" href={href(`grandsprix/grandprix.html?gp=${next.id}`)}>{h.guide} <span class="btn__arr" aria-hidden="true">→</span></a>
                     </div>
-                    <HeroTimetable sessions={next.sessions} />
+                    <HeroTimetable sessions={next.sessions} link={href(`grandsprix/grandprix.html?gp=${next.id}`)} />
                 </div>
                 </HeroIdent>
             </div>
@@ -122,7 +122,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
                         <p class="col-h"><span data-tower-h></span></p>
                         <div data-tower-rows></div>
                     </div>
-                    <div data-nofeed><HeroTimetable sessions={next.sessions} /></div>
+                    <div data-nofeed><HeroTimetable sessions={next.sessions} link={href(`grandsprix/grandprix.html?gp=${next.id}`)} /></div>
                 </div>
                 </HeroIdent>
             </div>
@@ -150,7 +150,7 @@ const units = [['d', h.units.d], ['h', h.units.h], ['m', h.units.m], ['s', h.uni
                         <p class="col-h"><span>{h.provisional}</span></p>
                         <div data-pending-rows></div>
                     </div>
-                    <div data-nofeed><HeroTimetable sessions={next.sessions} /></div>
+                    <div data-nofeed><HeroTimetable sessions={next.sessions} link={href(`grandsprix/grandprix.html?gp=${next.id}`)} /></div>
                 </div>
                 </HeroIdent>
             </div>
