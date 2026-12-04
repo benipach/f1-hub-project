@@ -46,6 +46,9 @@ export type HeroGrandPrix = {
     readonly circuit: string | null;
     /** "Austin · United States" */
     readonly place: string | null;
+    /** The same, apart: the city and the country (scene 2 sets them on two lines on a phone). */
+    readonly city: string | null;
+    readonly country: string | null;
     /** The country's flag inside the site ("img/flags/ae.svg"), when there is one. */
     readonly flag: string | null;
     /** The same flag at its own proportions ("img/flags/full/us.svg", 19:10), for scene 2 of the hero. */
@@ -253,6 +256,13 @@ export function notRacedFrom(gps: readonly GrandPrix[], until: string | undefine
     return new Set(i < 0 ? [] : gps.slice(i).map((gp) => gp.id));
 }
 
+/** Where a Grand Prix is: "Abu Dhabi · United Arab Emirates", and its two parts. */
+const placeOf = (city: string | null, country: string | null) => ({
+    place: city ? [city, country].filter(Boolean).join(' · ') : null,
+    city,
+    country: city ? country : null,
+});
+
 /** The homepage hero's data; session names and outcomes in the page's language. */
 export function buildHomeHero(dataDir: URL, i18n: I18n, until?: string): HomeHero {
     const repoRoot = new URL('../', dataDir);
@@ -319,9 +329,7 @@ export function buildHomeHero(dataDir: URL, i18n: I18n, until?: string): HomeHer
             round: gp.round ?? 0,
             name: local.gp(gp.id, gp.name),
             circuit: circuit?.name ?? null,
-            place: circuit && city
-                ? [local.city(circuit.location.city, city.name), country && local.country(city.country, country.name)].filter(Boolean).join(' · ')
-                : null,
+            ...placeOf(circuit && city ? local.city(circuit.location.city, city.name) : null, city && country ? local.country(city.country, country.name) : null),
             flag: country && existsSync(new URL(`img/flags/${country.isoCode.toLowerCase()}.svg`, repoRoot))
                 ? `img/flags/${country.isoCode.toLowerCase()}.svg`
                 : null,

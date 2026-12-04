@@ -131,7 +131,7 @@ const circuitLines = gp.circuit && gp.circuit.includes(' ')
         {gp.layout && <span class="gp2__layout"><span class="track gp2__track" style={`--src: url(${href(gp.layout)})`} role="img" aria-label={gp.circuit ?? gp.name}></span></span>}
         <div class="gp2__id">
             {(gp.flagFull ?? gp.flag) && <img class="gp2__flag" src={href((gp.flagFull ?? gp.flag)!)} alt="" />}
-            {gp.place && <p class="gp2__place">{gp.place}</p>}
+            {gp.city && <p class="gp2__place"><span>{gp.city}</span>{gp.country && <span class="gp2__country">{gp.country}</span>}</p>}
             {gp.circuit && <h2 class="gp2__circuit">{circuitLines.map((line) => <span>{line}</span>)}</h2>}
         </div>
     </div>
@@ -139,7 +139,7 @@ const circuitLines = gp.circuit && gp.circuit.includes(' ')
         {gp.length !== null && <div><dt>{h.length}</dt><dd>{km.format(gp.length)}<small>km</small></dd></div>}
         {gp.turns !== null && <div><dt>{h.turns}</dt><dd>{gp.turns}</dd></div>}
         {gp.raceLaps !== null && <div><dt>{h.laps}</dt><dd>{gp.raceLaps}</dd></div>}
-        {gp.lapRecord && <div><dt>{h.lapRecord}</dt><dd>{gp.lapRecord.time}<small>{gp.lapRecord.driver} · {gp.lapRecord.year}</small></dd></div>}
+        {gp.lapRecord && <div class="gp2__rec"><dt>{h.lapRecord}</dt><dd>{gp.lapRecord.time}<small>{gp.lapRecord.driver} · {gp.lapRecord.year}</small></dd></div>}
     </dl>
 </div>
 <span class="hero__lap" aria-hidden="true"></span>
