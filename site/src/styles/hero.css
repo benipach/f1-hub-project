@@ -30,7 +30,7 @@
 .hx__scene { position: relative; isolation: isolate; }
 .hx__scene--1 { display: flex; flex-direction: column; min-height: calc(100svh - 64px); }
 .emblem {
-    --u: clamp(.55px, min(100vw / 470, (100svh - 300px) / 300) * .81, 3px);
+    --u: clamp(.55px, min(100vw / 470, (100svh - 300px) / 300) * .54, 3px);
     flex: 1; display: flex; align-items: center; justify-content: center;
     padding: calc(51 * var(--u)) 0 calc(38 * var(--u)); border-bottom: 1px solid var(--line);
 }
@@ -38,7 +38,7 @@
    page's colour at the top and the foot */
 .hero__photo {
     position: absolute; top: 0; left: calc(50% - 50vw); z-index: -2; width: 100vw; height: 100%;
-    object-fit: cover; opacity: .24; pointer-events: none;
+    object-fit: cover; opacity: .52; pointer-events: none;
     -webkit-mask: linear-gradient(to bottom, transparent, #000 18%, #000 62%, transparent);
     mask: linear-gradient(to bottom, transparent, #000 18%, #000 62%, transparent);
 }
@@ -76,14 +76,14 @@
 @keyframes emblem-through {
     35% { color: #fff; opacity: 1; }
     75% { color: var(--red); opacity: .9; }
-    to { scale: 7; color: var(--red); opacity: 0; }
+    to { scale: 10.5; color: var(--red); opacity: 0; }
 }
 @keyframes emblem-part-up { to { translate: 0 -.32em; } }
 @keyframes emblem-part-down { to { translate: 0 .32em; } }
 @keyframes emblem-photo { to { scale: 1.18; opacity: 0; } }
 @keyframes emblem-glow { 50% { opacity: 1; } to { opacity: 0; } }
 @keyframes emblem-flag-zoom { from { scale: .6; } to { scale: 3.2; } }
-@keyframes emblem-flag-fade { from { opacity: 0; } 45% { opacity: .38; } to { opacity: 0; } }
+@keyframes emblem-flag-fade { from { opacity: 0; } 50% { opacity: .38; } to { opacity: 0; } }
 @keyframes emblem-rule-off { to { border-bottom-color: transparent; } }
 @keyframes spec-away { to { scale: 1.12; translate: 0 -24px; opacity: 0; } }
 @keyframes hx-lap { to { transform: scaleX(1); } }
@@ -129,7 +129,7 @@
             .hero__glow { animation-name: emblem-glow; animation-range: 10vh 106vh; }
             /* one zoom from start to end (its own curve) and a fade in and out over it:
                in a single animation the 45% keyframe made the zoom stop and start again */
-            .hero__flag { animation-name: emblem-flag-zoom, emblem-flag-fade; animation-range: 22vh 106vh; animation-timing-function: cubic-bezier(.45, 0, .8, .45), ease-in-out; }
+            .hero__flag { animation-name: emblem-flag-zoom, emblem-flag-fade; animation-range: 6vh 106vh; animation-timing-function: cubic-bezier(.45, 0, .8, .45), ease-in-out; }
             .spec { animation-name: spec-away; animation-range: 16vh 72vh; }
             .emblem { animation-name: emblem-rule-off; animation-range: 16vh 72vh; }
         }
@@ -324,7 +324,7 @@
            and only then the lap runs */
         .hx:has(.gp2--air) { height: calc(100svh - 64px + 360vh); }
         [data-hx-run] .hx:has(.gp2--air) .hero__lap { animation-range: 0 360vh; }
-        .hx :is(.gp2__air, .gp2__veil) { animation-name: air-in; animation-range: 84vh 104vh; }
+        .hx :is(.gp2__air, .gp2__veil) { animation-name: air-in; animation-range: 56vh 106vh; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
         .hx .air__zoom { animation-name: air-zoom; animation-range: 86vh 360vh; }
         .hx .air__shade { animation-name: air-shade; animation-range: 230vh 265vh; animation-timing-function: ease-in-out; }
         .hx :is(.air__keep, .air__lift, .air__edge, .air__tail1, .air__tail2, .air__core) { animation-range: 280vh 345vh; animation-timing-function: cubic-bezier(.3, 0, .7, 1); }
