@@ -98,8 +98,8 @@ const lines = (name: string) => {
                                     {r.sessions.map((x) => (
                                         <tr class:list={{ 'is-race': x.race }}>
                                             <th scope="row">{x.name}</th>
-                                            <td data-at={x.start} data-show="day">—</td>
-                                            <td data-at={x.start}>—</td>
+                                            <td data-sess-at={x.start} data-show="day">—</td>
+                                            <td data-sess-at={x.start}>—</td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -170,8 +170,8 @@ const lines = (name: string) => {
     // The next one's sessions: "Fri 5" and "13:30"
     const wday = new Intl.DateTimeFormat(intl, { weekday: 'short', day: 'numeric' });
     const clock = new Intl.DateTimeFormat(intl, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-    document.querySelectorAll<HTMLElement>('[data-at]').forEach((el) => {
-        const d = at(el.dataset['at']);
+    document.querySelectorAll<HTMLElement>('[data-sess-at]').forEach((el) => {
+        const d = at(el.dataset['sessAt']);
         if (d) el.textContent = el.dataset['show'] === 'day' ? wday.format(d).replace('.', '') : clock.format(d);
     });
     // The next one's card plays the hero's opening on hover (scene 1 of
