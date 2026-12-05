@@ -57,8 +57,8 @@ const links: [NavPage, string, string][] = [
         </div>
     </div>
     <nav class="menu" id="nav-menu" aria-label={t.nav.main}>
-        {links.map(([key, name, url]) => (
-            <a href={url} aria-current={key === current ? 'page' : undefined} data-live-link={key === 'live' ? '' : undefined}>{name}<span aria-hidden="true">→</span></a>
+        {links.map(([key, name, url], i) => (
+            <a href={url} style={`--i: ${i}`} aria-current={key === current ? 'page' : undefined} data-live-link={key === 'live' ? '' : undefined}>{name}<span aria-hidden="true">→</span></a>
         ))}
     </nav>
     <script type="application/json" data-nav-sessions set:html={JSON.stringify(sessions)}></script>
@@ -152,9 +152,20 @@ const links: [NavPage, string, string][] = [
         .brand img { height: 26px; }
         .nav > .wrap > nav { display: none; }
         .right { display: flex; }
-        .open .menu {
+        /* the menu unrolls down from the bar and its sections come in one after
+           another; closing, it all rolls back up, quicker. Hidden, it is out of
+           reach (visibility), so the keyboard skips it. */
+        .menu {
             display: block; position: absolute; top: 100%; left: 0; right: 0;
             padding: 4px var(--gut) 16px; background: var(--base-900); border-bottom: 1px solid var(--line);
+            visibility: hidden; clip-path: inset(0 0 100% 0);
+            transition: clip-path .3s cubic-bezier(.4, 0, .6, 1), visibility 0s linear .3s;
         }
+        .open .menu { visibility: visible; clip-path: inset(0 0 -1px 0); transition: clip-path .45s cubic-bezier(.2, .7, .2, 1), visibility 0s; }
+        .menu a { opacity: 0; translate: 0 -12px; transition: opacity .2s ease, translate .2s ease; }
+        .open .menu a { opacity: 1; translate: 0 0; transition: opacity .35s ease, translate .45s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(80ms + var(--i) * 45ms); }
+    }
+    @media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+        .menu, .open .menu, .menu a, .open .menu a { transition: none; }
     }
 </style>
