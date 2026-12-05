@@ -34,7 +34,7 @@
     --gut: 32px;
 }
 @media (max-width: 760px) {
-    :root { --gut: 16px; }
+    :root { --gut: 10px; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }

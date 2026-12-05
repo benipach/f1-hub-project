@@ -181,7 +181,8 @@
 @media (max-width: 760px) {
     .cal { padding: 48px 0 56px; }
     .cal__grid { grid-template-columns: minmax(0, 1fr); }
-    .rd--next { grid-column: auto; padding-inline: 18px; }
+    .rd--next { grid-column: auto; padding-inline: 12px; }
+    .rd { padding: 12px 12px 10px; }
     .rdn__bars--l { right: calc(100% + 12px); }
     .rdn__bars--r { left: calc(100% + 12px); }
     .rdn__name { font-size: 28px; line-height: 27px; }
