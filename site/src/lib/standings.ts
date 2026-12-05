@@ -26,12 +26,6 @@ export type Standings = {
     readonly season: number;
     readonly drivers: readonly StandingRow[];
     readonly teams: readonly StandingRow[];
-    /** Rounds run, and in the season (cancelled ones don't count). */
-    readonly raced: number;
-    readonly rounds: number;
-    /** The leader's last name and their lead over P2. */
-    readonly leader: string | null;
-    readonly lead: number;
 };
 
 type Tally = { points: number; wins: number; team: string };
@@ -95,9 +89,5 @@ export function buildStandings(dataDir: URL, until?: string): Standings {
         season,
         drivers: driverRows,
         teams: teamRows,
-        raced: raced.length,
-        rounds: gps.length,
-        leader: driverRows[0]?.name ?? null,
-        lead: rounded((driverRows[0]?.points ?? 0) - (driverRows[1]?.points ?? 0)),
     };
 }
