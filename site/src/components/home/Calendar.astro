@@ -196,7 +196,8 @@ const lines = (name: string) => {
     const launch = 'cubic-bezier(.6, 0, .9, .4)';
     const through = 'cubic-bezier(.55, 0, .85, .35)';
     const rise = 'cubic-bezier(.2, .7, .3, 1)';
-    const slow = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.01 : 1;
+    // every time below scaled by it: .85 plays the sequence 15 % faster than its numbers
+    const pace = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.01 : 0.85;
     type Part = [selector: string, keyframes: Keyframe[], delay: number, duration: number, easing?: string];
     const parts: Part[] = [
         // the bars launch off to the sides, gathering speed and a motion blur
@@ -225,18 +226,22 @@ const lines = (name: string) => {
         const link = card.querySelector<HTMLElement>('.rd__link');
         if (!link) return;
         let anims: Animation[] | null = null;
+        // The way back is the same sequence backwards, but quicker: at the same
+        // speed the times' gentle landing turned into a slow start and the whole
+        // thing dragged.
+        const BACK = -1.6;
         // back at the start, the animations go and the card is its plain self again
         const done = () => {
-            if (anims?.[0]?.playbackRate !== -1) return;
+            if (!anims || (anims[0]?.playbackRate ?? 1) > 0) return;
             anims.forEach((a) => a.cancel());
             anims = null;
         };
-        const run = (rate: 1 | -1) => {
+        const run = (rate: number) => {
             if (!anims) {
                 anims = parts.flatMap(([sel, keyframes, delay, duration, easing = 'linear']) =>
                     [...card.querySelectorAll<HTMLElement>(sel)].map((el) => {
                         const a = el.animate(keyframes, {
-                            delay: delay * slow, duration: duration * slow, endDelay: (TOTAL - delay - duration) * slow, easing, fill: 'both',
+                            delay: delay * pace, duration: duration * pace, endDelay: (TOTAL - delay - duration) * pace, easing, fill: 'both',
                         });
                         a.pause();
                         return a;
@@ -249,9 +254,9 @@ const lines = (name: string) => {
             }
         };
         link.addEventListener('mouseenter', () => run(1));
-        link.addEventListener('mouseleave', () => { if (anims) run(-1); });
+        link.addEventListener('mouseleave', () => { if (anims) run(BACK); });
         link.addEventListener('focus', () => { if (link.matches(':focus-visible')) run(1); });
-        link.addEventListener('blur', () => { if (anims) run(-1); });
+        link.addEventListener('blur', () => { if (anims) run(BACK); });
     });
     const pad = (n: number) => String(n).padStart(2, '0');
     const countdowns = [...document.querySelectorAll<HTMLElement>('[data-cd-race]')];
