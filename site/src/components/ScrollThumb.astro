@@ -4,6 +4,11 @@
 // width from the layout, and browsers no longer offer a scrollbar that floats
 // over the page. This thumb floats over it instead, and can be dragged.
 // Desktop only: on touch screens the browser's own indicator is enough.
+// Used by both shells: the poster's (layouts/Base.astro, base.css) and the new
+// pages' (layouts/Site.astro, f1.css), which set where it starts and its
+// colours through --thumb-top, --thumb, --thumb-on and --thumb-radius.
+// A pinned scroll scene marked data-thumb-after (the homepage hero) keeps it
+// away until the scene lets go of the page (owner's call, 04/12).
 //
 // Performance (the owner's Celeron is the floor): scrolling only moves the
 // thumb with a transform; the page and window sizes are measured on resize
@@ -24,11 +29,13 @@
         let range = 0;    // how far the page scrolls
         let travel = 0;   // how far the thumb moves
         let frame = 0;
+        let after = 0;    // the scroll where it shows (0: from the top)
 
         function place() {
             frame = 0;
             const y = range > 0 ? (window.scrollY / range) * travel : 0;
             bar.style.transform = `translateY(${y}px)`;
+            thumb!.classList.toggle('thumb--wait', window.scrollY < after);
         }
         function measure() {
             view = window.innerHeight;
@@ -42,6 +49,13 @@
             const height = Math.max(MIN, (view / page) * track);
             bar.style.height = `${height}px`;
             travel = track - height;
+            // the end of the pinned scene, if its stage is pinned (sticky);
+            // the one shown (the hero's other states are display: none)
+            const scene = [...document.querySelectorAll<HTMLElement>('[data-thumb-after]')].find((el) => el.offsetHeight > 0);
+            const pin = scene?.firstElementChild as HTMLElement | null | undefined;
+            after = scene && pin && getComputedStyle(pin).position === 'sticky'
+                ? scene.getBoundingClientRect().bottom + window.scrollY - view - 1
+                : 0;
             place();
         }
 
@@ -75,7 +89,7 @@
 <style>
     .thumb {
         position: fixed;
-        top: var(--nav);
+        top: var(--thumb-top, var(--nav));
         right: 0;
         bottom: 0;
         z-index: 60;
@@ -95,16 +109,20 @@
         pointer-events: auto;
         will-change: transform;
     }
+    /* waiting for a pinned scene to end: out of sight and out of reach */
+    .thumb b { transition: opacity .3s ease; }
+    .thumb--wait b { opacity: 0; pointer-events: none; }
     .thumb i {
         display: block;
         width: 4px;
-        /* A mid gray, visible on paper, ink and the live red alike */
-        background-color: rgba(128, 124, 116, .6);
+        /* By default a mid gray, visible on paper, ink and the live red alike */
+        border-radius: var(--thumb-radius, 0);
+        background-color: var(--thumb, rgba(128, 124, 116, .6));
         transition: all .2s ease;
     }
     .thumb b:hover i,
     .thumb--drag i {
         width: 6px;
-        background-color: rgba(128, 124, 116, .9);
+        background-color: var(--thumb-on, rgba(128, 124, 116, .9));
     }
 </style>

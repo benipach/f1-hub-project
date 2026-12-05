@@ -39,6 +39,17 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: dark; }
+/* Computers: no native scrollbar, so its track takes no width from the page;
+   a thin bar floats over the right edge instead (components/ScrollThumb.astro),
+   from under the navbar down. Touch screens keep the browser's own indicator. */
+@media (pointer: fine) {
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+    :root { --thumb-top: 64px; --thumb: rgba(255, 255, 255, .3); --thumb-on: rgba(255, 255, 255, .6); --thumb-radius: 3px; }
+}
+@media (pointer: fine) and (max-width: 860px) {
+    :root { --thumb-top: 56px; }
+}
 body {
     margin: 0;
     background: var(--base-800);

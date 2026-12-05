@@ -3,6 +3,7 @@
 // its Formula 1 type, one content width (styles/f1.css) and the new navbar
 // (components/SiteNav.astro). Pages are rebuilt on it section by section.
 import '../styles/f1.css';
+import ScrollThumb from '../components/ScrollThumb.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteNav, { type NavPage } from '../components/SiteNav.astro';
 import { href } from '../lib/paths';
@@ -39,5 +40,6 @@ const { locale } = useI18n(Astro.currentLocale);
         <slot />
     </main>
     <SiteFooter />
+    <ScrollThumb />
 </body>
 </html>
