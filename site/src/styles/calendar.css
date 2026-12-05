@@ -10,6 +10,7 @@
 .st--cancelled { background: repeating-linear-gradient(135deg, var(--base-600) 0 3px, transparent 3px 6px); }
 .cal__ends, .cal__foot { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; font-size: 12px; text-transform: uppercase; color: var(--dim); }
 .cal__ends { margin-top: 8px; }
+.cal__count { display: none; }
 .cal__foot { margin-top: 18px; }
 .cal__foot a { color: #fff; text-decoration: none; }
 
@@ -188,4 +189,11 @@
     .rdn__meta { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 12px; }
     .rdn__trk { display: none; }
     .cal__ends span:last-child { text-align: right; }
+    /* the header's three numbers and the strip said the same twice: one line over the strip */
+    .cal .sec-facts { display: none; }
+    .cal__strip { margin-top: 0; }
+    .cal__count { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 28px 0 10px; font-weight: 700; font-size: 12px; text-transform: uppercase; color: var(--dim); }
+    .cal__count b { font-size: 20px; color: #fff; }
+    .cal__togo, .cal__togo b { color: var(--red); }
+    .cal__month { display: none; }
 }

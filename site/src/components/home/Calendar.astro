@@ -42,6 +42,11 @@ const lines = (name: string) => {
             </dl>
         </div>
 
+        {/* phones: the header's three numbers, told once over the strip (the header hides them) */}
+        <p class="cal__count">
+            <span><b>{calendar.raced}</b> / {calendar.total} {c.raced}</span>
+            <span class="cal__togo"><b>{calendar.toGo}</b> {c.toGo}</span>
+        </p>
         <nav class="cal__strip" aria-label={`${c.season} ${calendar.season}`}>
             {calendar.rounds.map((r) => (
                 <a class={`st st--${r.status}`} href={`#gp-${r.id}`}>
@@ -50,8 +55,8 @@ const lines = (name: string) => {
             ))}
         </nav>
         <div class="cal__ends">
-            <span>R1 · {first?.city} · {monthOf(first?.raceStart)}</span>
-            <span>R{calendar.total} · {last?.city} · {monthOf(last?.raceStart)}</span>
+            <span>R1 · {first?.city}<span class="cal__month"> · {monthOf(first?.raceStart)}</span></span>
+            <span>R{calendar.total} · {last?.city}<span class="cal__month"> · {monthOf(last?.raceStart)}</span></span>
         </div>
 
         <div class="cal__grid">
