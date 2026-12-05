@@ -16,7 +16,7 @@
 
 /* The strip: each mark links to its card. Hover: the other marks step back
    and a card above the mark names the Grand Prix; clicking it scrolls to the
-   card, which stays lit (:target) the way it lights on hover. */
+   card (the next one's stays lit, :target, as on hover). */
 .st { position: relative; display: block; transition: opacity .25s ease, filter .25s ease; }
 .st::before { content: ''; position: absolute; inset: -10px 0; }
 .cal__strip:has(.st:hover) .st:not(:hover) { opacity: .3; }
@@ -46,29 +46,21 @@
 .cal__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; margin-top: 32px; }
 .rd { position: relative; display: flex; flex-direction: column; padding: 18px 18px 16px; border-radius: 10px; background: var(--base-700); border: 1px solid var(--line); }
 
-/* The card links to its Grand Prix guide (the whole card, a link laid over it).
-   Hover: nothing moves or grows. A red line runs along the top, a red glow
-   rises from it, the circuit fills red from left to right and the number
-   turns red. */
+/* The card links to its Grand Prix guide (the whole card, a link laid over
+   it). The race cards have no hover for now; the next one's below. */
 .rd__link { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 .rd__link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.rd { overflow: hidden; isolation: isolate; transition: border-color .35s ease; }
-.rd__glow { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(225, 6, 0, .14), rgba(225, 6, 0, 0) 55%); opacity: 0; transition: opacity .4s ease; pointer-events: none; }
-.rd::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
-.rd__trk { background: linear-gradient(100deg, var(--red) 0 45%, #fff 55% 100%) 100% 0 / 240% 100% no-repeat; transition: background-position .9s cubic-bezier(.3, .6, .2, 1), opacity .35s ease; }
+.rd { overflow: hidden; isolation: isolate; }
+.rd__trk { background: #fff; }
 
-.rd__n { transition: color .3s ease; }
-.rd:has(.rd__link:hover), .rd:has(.rd__link:focus-visible) { border-color: rgba(255, 255, 255, .22); }
-.rd:has(.rd__link:hover) .rd__glow, .rd:has(.rd__link:focus-visible) .rd__glow { opacity: 1; }
-.rd:has(.rd__link:hover)::before, .rd:has(.rd__link:focus-visible)::before { transform: scaleX(1); }
-.rd:has(.rd__link:hover) .rd__trk, .rd:has(.rd__link:focus-visible) .rd__trk { background-position: 0 0; opacity: 1; }
-.rd:has(.rd__link:hover) .rd__n, .rd:has(.rd__link:focus-visible) .rd__n { color: var(--red); }
-/* reached from the strip: the card stays lit as on hover */
-.rd:target { border-color: rgba(255, 255, 255, .22); }
-.rd:target .rd__glow { opacity: 1; }
-.rd:target::before { transform: scaleX(1); }
-.rd:target .rd__trk { background-position: 0 0; opacity: 1; }
-.rd:target .rd__n { color: var(--red); }
+/* The next one: a red line runs along the top and a red glow rises from it
+   (on hover, and when reached from the strip) */
+.rd--next { transition: border-color .35s ease; }
+.rd__glow { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(225, 6, 0, .14), rgba(225, 6, 0, 0) 55%); opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+.rd--next::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.rd--next:is(:has(.rd__link:hover), :has(.rd__link:focus-visible), :target) { border-color: rgba(255, 255, 255, .22); }
+.rd--next:is(:has(.rd__link:hover), :has(.rd__link:focus-visible), :target) .rd__glow { opacity: 1; }
+.rd--next:is(:has(.rd__link:hover), :has(.rd__link:focus-visible), :target)::before { transform: scaleX(1); }
 .rd__head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
 .rd__n { font: 54px/.9 'F1 Black'; color: #fff; }
 .rd__trk { width: 170px; height: 92px; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
@@ -86,6 +78,30 @@
 .rd__foot .k { font-size: 11px; text-transform: uppercase; color: var(--dim); }
 .rd__foot .v { font-weight: 700; font-size: 15px; color: #fff; }
 .rd--done .rd__foot { gap: 0; }
+
+/* A raced card, hovered (pointers that hover, and the keyboard): its table
+   rises from where it sits to the top ten, the rest of the card going away
+   above it, and the link to the full results comes in at the foot.
+   The whole table is always there, anchored to the foot's bottom; at rest it
+   sits lower by what is under the podium (--hide: rows 4–10 of 28 px and the
+   link's 44) and that part is clipped off, so only the podium shows. Hovered,
+   the move and the clip go to 0 together: one transform, nothing re-laid out. */
+.rd--done .rd__foot { position: relative; min-height: 97px; padding-top: 0; border-top: 0; }
+.rd__res {
+    --hide: calc(var(--more) * 28px + 44px);
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-top: 12px; border-top: 1px solid var(--line); background: var(--base-700);
+    transform: translateY(var(--hide)); clip-path: inset(0 0 var(--hide) 0);
+    transition: transform .7s cubic-bezier(.3, .7, .2, 1), clip-path .7s cubic-bezier(.3, .7, .2, 1);
+}
+.rd__cta { display: flex; justify-content: space-between; align-items: center; height: 34px; margin-top: 10px; padding: 0 12px; border-radius: 8px; background: var(--red); font-weight: 700; font-size: 12px; text-transform: uppercase; color: #fff; }
+.rd--done :is(.rd__head, .rd__meta) { transition: transform .7s cubic-bezier(.3, .7, .2, 1), opacity .5s ease; }
+@media (hover: hover) {
+    .rd--done:has(.rd__link:hover) .rd__res { transform: none; clip-path: inset(0); }
+    .rd--done:has(.rd__link:hover) :is(.rd__head, .rd__meta) { transform: translateY(-40px); opacity: 0; }
+    .rd--done:has(.rd__link:hover) .btn__arr { transform: translateX(4px); }
+}
+.rd--done:has(.rd__link:focus-visible) .rd__res { transform: none; clip-path: inset(0); }
+.rd--done:has(.rd__link:focus-visible) :is(.rd__head, .rd__meta) { transform: translateY(-40px); opacity: 0; }
 
 /* the podium */
 .pd { display: grid; grid-template-columns: 18px 20px 1fr auto; align-items: center; gap: 10px; height: 28px; font-weight: 700; font-size: 15px; color: #fff; }

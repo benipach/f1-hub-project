@@ -10,12 +10,12 @@ import { layoutFile, namesIn, notRacedFrom, outcomeText, teamLogo } from './home
 
 type I18n = ReturnType<typeof useI18n>;
 
-export type CalendarPodiumRow = {
+export type CalendarResultRow = {
     readonly pos: number;
     /** "VER" */
     readonly code: string;
     readonly teamLogo: string | null;
-    /** Race time for the winner, the gap for the rest. */
+    /** Race time for the winner, the gap for the rest, to tenths ("1:23:06.8", "+3.0s"). */
     readonly result: string;
 };
 
@@ -39,7 +39,8 @@ export type CalendarRound = {
     /** UTC: the first session's start and the race's, for the dates and the countdown. */
     readonly weekendStart: string | null;
     readonly raceStart: string | null;
-    readonly podium: readonly CalendarPodiumRow[];
+    /** The race's top ten (the card shows the podium; hovered, the ten). */
+    readonly top10: readonly CalendarResultRow[];
     /** The next one only (its card shows them on hover): each timed session, UTC start, in order. */
     readonly sessions: readonly { readonly name: string; readonly start: string; readonly race: boolean }[];
 };
@@ -127,11 +128,11 @@ export function buildCalendar(dataDir: URL, i18n: I18n, until?: string): Calenda
             sessions: gp.id === nextId
                 ? gp.sessions.flatMap((s) => (s.time?.kind === 'datetime' ? [{ name: i18n.t.sessions[s.key], start: s.time.start, race: s.key === 'race' }] : []))
                 : [],
-            podium: results.filter((r) => r.pos <= 3).map((r) => ({
+            top10: results.filter((r) => r.pos <= 10).map((r) => ({
                 pos: r.pos,
                 code: drivers[r.driver]?.shortName ?? r.driver.slice(0, 3).toUpperCase(),
                 teamLogo: teamLogo(repoRoot, r.teamId),
-                result: outcomeText(r.outcome, i18n),
+                result: outcomeText(r.outcome, i18n, 1),
             })),
         };
     });

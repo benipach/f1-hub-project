@@ -239,6 +239,7 @@ export default {
         lapKm: 'Lap km',
         lightsOutIn: 'Lights out in',
         nextLightsOut: 'Next · lights out in',
+        fullResults: 'See the full results',
         cancelled: 'Cancelled',
         status: 'Status',
         localTime: 'Dates in your local time',

@@ -224,6 +224,7 @@ export default {
         lapKm: 'Km por vuelta',
         lightsOutIn: 'Se larga en',
         nextLightsOut: 'Próxima · se larga en',
+        fullResults: 'Ver los resultados completos',
         cancelled: 'Cancelado',
         status: 'Estado',
         localTime: 'Fechas en tu hora local',

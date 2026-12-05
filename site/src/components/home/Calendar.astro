@@ -115,7 +115,6 @@ const lines = (name: string) => {
             ) : (
                 <article class={`rd rd--${r.status}`} id={`gp-${r.id}`}>
                     {r.status !== 'cancelled' && <a class="rd__link" href={href(`grandsprix/grandprix.html?gp=${r.id}`)} aria-label={`${r.name} · ${t.heroF1.guide}`}></a>}
-                    {r.status !== 'cancelled' && <span class="rd__glow" aria-hidden="true"></span>}
                     <div class="rd__head">
                         <span class="rd__n">{r.round === null ? '—' : String(r.round).padStart(2, '0')}</span>
                         {r.layout ? <span class="rd__trk" style={`--src: url(${href(r.layout)})`} aria-hidden="true"></span> : <span />}
@@ -129,14 +128,21 @@ const lines = (name: string) => {
                         <div><dt>{c.lapKm}</dt><dd>{r.lengthKm === null ? '—' : km.format(r.lengthKm)}</dd></div>
                     </dl>
                     <div class="rd__foot">
-                        {r.status === 'done' && r.podium.map((p) => (
-                            <div class="pd">
-                                <span class="pd__pos">{p.pos}</span>
-                                {p.teamLogo ? <img src={href(p.teamLogo)} alt="" width="20" height="20" loading="lazy" /> : <span />}
-                                <span>{p.code}</span>
-                                <span class="pd__t">{p.result}</span>
+                        {r.status === 'done' && (
+                            /* the whole top ten and the link, of which the podium
+                               shows (calendar.css); --more: the rows under it */
+                            <div class="rd__res" style={`--more: ${Math.max(0, r.top10.length - 3)}`}>
+                                {r.top10.map((p) => (
+                                    <div class="pd">
+                                        <span class="pd__pos">{p.pos}</span>
+                                        {p.teamLogo ? <img src={href(p.teamLogo)} alt="" width="20" height="20" loading="lazy" /> : <span />}
+                                        <span>{p.code}</span>
+                                        <span class="pd__t">{p.result}</span>
+                                    </div>
+                                ))}
+                                <span class="rd__cta" aria-hidden="true">{c.fullResults} <span class="btn__arr">→</span></span>
                             </div>
-                        ))}
+                        )}
                         {r.status === 'cancelled' && <><span class="k">{c.status}</span><span class="v">{c.cancelled}</span></>}
                         {r.status === 'upcoming' && (
                             <><span class="k">{c.lightsOutIn}</span><span class="v" data-cd-race={r.raceStart} data-cd-over={t.heroF1.onTheWay} data-cd-status={c.status}>—</span></>

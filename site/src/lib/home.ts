@@ -191,10 +191,12 @@ export type SeasonPoster = {
 };
 
 /** "+7.335s", "+1:08.358", "+2 Laps", "DNF", in the page's language. */
-export function outcomeText(outcome: RaceOutcome, { t, plural }: I18n): string {
+export function outcomeText(outcome: RaceOutcome, { t, plural }: I18n, digits: 1 | 3 = 3): string {
+    // to tenths, rounded: "1:23:06.801" → "1:23:06.8", "+2.974s" → "+3.0s"
+    const clock = (ms: number) => digits === 3 ? formatLapTime(ms) : formatLapTime(Math.round(ms / 100) * 100).slice(0, -2);
     switch (outcome.kind) {
-        case 'time': return formatLapTime(outcome.time);
-        case 'gap': return outcome.gap < 60_000 ? `+${formatLapTime(outcome.gap)}s` : `+${formatLapTime(outcome.gap)}`;
+        case 'time': return clock(outcome.time);
+        case 'gap': return outcome.gap < 60_000 ? `+${clock(outcome.gap)}s` : `+${clock(outcome.gap)}`;
         case 'lapped': return plural(t.outcome.lapped, outcome.laps);
         case 'dnf': return t.outcome.dnf;
         case 'dns': return t.outcome.dns;
