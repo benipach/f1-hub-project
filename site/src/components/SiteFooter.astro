@@ -41,14 +41,18 @@ const social: [label: string, url: string][] = [
             {columns.map((col) => (
                 <nav class="ft__col" aria-label={col.title}>
                     <h3>{col.title}</h3>
-                    {col.links.map(([label, url]) => url
-                        ? <a href={url}>{label}</a>
-                        : <span>{label} <small>{s.soon}</small></span>)}
+                    <div class="ft__links">
+                        {col.links.map(([label, url]) => url
+                            ? <a href={url}>{label}</a>
+                            : <span>{label} <small>{s.soon}</small></span>)}
+                    </div>
                 </nav>
             ))}
             <nav class="ft__col" aria-label={f.resources}>
                 <h3>{f.resources}</h3>
-                {resources.map(([label, url]) => <a class="ext" href={url} target="_blank" rel="noopener">{label}</a>)}
+                <div class="ft__links">
+                    {resources.map(([label, url]) => <a class="ext" href={url} target="_blank" rel="noopener">{label}</a>)}
+                </div>
             </nav>
         </div>
 
@@ -149,8 +153,29 @@ const social: [label: string, url: string][] = [
         .ft__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .ft__top > :first-child { grid-column: 1 / -1; }
     }
+    /* phones: each group one row, its name small at the left and its links
+       running on beside it; the language as a two-way switch; the credits
+       and the links at the foot */
     @media (max-width: 760px) {
-        .ft__top { gap: 28px; padding: 40px 0 32px; }
-        .ft__mid, .ft__bottom { flex-direction: column; align-items: flex-start; }
+        .ft__top { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 36px 0 28px; }
+        .ft__top > :first-child { margin-bottom: 24px; }
+        .ft__logo { height: 32px; }
+        .ft__tag { margin-top: 14px; font-size: 14px; }
+        .ft__col { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+        .ft__col:last-child { border-bottom: 1px solid var(--line); }
+        .ft__col h3 { margin: 0; padding: 3px 0 0; border: 0; font-size: 11px; color: var(--dim); }
+        .ft__links { display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 6px; }
+        .ft__col a, .ft__col span { display: inline-flex; gap: 6px; padding: 0; border: 0; font-size: 15px; }
+        .ft__col a::before, .ft__col a:not(.ext)::after { display: none; }
+        .ft__col .ext::after { font-size: 11px; }
+
+        .ft__mid { flex-direction: column; align-items: stretch; gap: 12px; padding: 0 0 20px; border: 0; font-size: 11px; line-height: 1.5; }
+        .ft__lang { padding: 3px; border-radius: 8px; background: var(--base-700); }
+        .ft__lang a { flex: 1; text-align: center; }
+        .ft__legal { padding: 18px 0; border-top: 1px solid var(--line); font-size: 11px; }
+        .ft__bottom { flex-direction: column; align-items: stretch; gap: 14px; font-size: 12px; }
+        .ft__social { gap: 18px; }
+        .ft__social [data-ft-top] { flex-basis: 100%; margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; }
+        .ft__social [data-ft-top]::after { display: none; }
     }
 </style>
